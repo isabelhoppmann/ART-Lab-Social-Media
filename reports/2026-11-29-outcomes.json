@@ -1,0 +1,310 @@
+{
+  "scored": [
+    {
+      "name": "Meme 1 — 2026-11-23",
+      "post_type": "Meme",
+      "format": "name_the_feeling",
+      "platform": "IG",
+      "value": 269,
+      "ratio": 0.82,
+      "outcome": "Neutral"
+    },
+    {
+      "name": "Carousel 1 — 2026-11-23",
+      "post_type": "Carousel",
+      "format": "things_no_one_told_you",
+      "platform": "IG",
+      "value": 385,
+      "ratio": 1.18,
+      "outcome": "Neutral"
+    },
+    {
+      "name": "Text Card 2 — 2026-11-16",
+      "post_type": "Text Card",
+      "format": "finish_the_sentence",
+      "platform": "IG",
+      "value": 260,
+      "ratio": 0.8,
+      "outcome": "Neutral"
+    },
+    {
+      "name": "Repost 1 — 2026-11-16",
+      "post_type": "Repost",
+      "format": "confession_then_turn",
+      "platform": "IG",
+      "value": 54,
+      "ratio": 0.15,
+      "outcome": "Underperformed"
+    },
+    {
+      "name": "Text Card 1 — 2026-11-16",
+      "post_type": "Text Card",
+      "format": "send_this_text",
+      "platform": "IG",
+      "value": 587,
+      "ratio": 1.79,
+      "outcome": "Interesting"
+    },
+    {
+      "name": "Carousel 1 — 2026-11-16",
+      "post_type": "Carousel",
+      "format": "unsent_story",
+      "platform": "IG",
+      "value": 529,
+      "ratio": 1.88,
+      "outcome": "Interesting"
+    },
+    {
+      "name": "Reel 1 — 2026-11-16",
+      "post_type": "Reel",
+      "format": "pov_reel",
+      "platform": "IG",
+      "value": 143,
+      "ratio": 0.49,
+      "outcome": "Underperformed"
+    },
+    {
+      "name": "Meme 1 — 2026-11-16",
+      "post_type": "Meme",
+      "format": "relatable_spiral",
+      "platform": "IG",
+      "value": 361,
+      "ratio": 1.21,
+      "outcome": "Neutral"
+    },
+    {
+      "name": "Repost 2 — 2026-11-02",
+      "post_type": "Repost",
+      "format": "confession_then_turn",
+      "platform": "IG",
+      "value": 158,
+      "ratio": 0.54,
+      "outcome": "Underperformed"
+    },
+    {
+      "name": "Quote 2 — 2026-11-02",
+      "post_type": "Quote Image",
+      "format": "prompt_card",
+      "platform": "IG",
+      "value": 546,
+      "ratio": 1.93,
+      "outcome": "Interesting"
+    },
+    {
+      "name": "Meme 2 — 2026-11-02",
+      "post_type": "Meme",
+      "format": "confession_then_turn",
+      "platform": "IG",
+      "value": 372,
+      "ratio": 1.32,
+      "outcome": "Interesting"
+    }
+  ],
+  "reads": {
+    "format": {
+      "confession_then_turn": {
+        "n": 3,
+        "verdict": "no read yet"
+      },
+      "finish_the_sentence": {
+        "n": 1,
+        "verdict": "no read yet"
+      },
+      "name_the_feeling": {
+        "n": 1,
+        "verdict": "no read yet"
+      },
+      "pov_reel": {
+        "n": 1,
+        "verdict": "no read yet"
+      },
+      "prompt_card": {
+        "n": 1,
+        "verdict": "no read yet"
+      },
+      "relatable_spiral": {
+        "n": 1,
+        "verdict": "no read yet"
+      },
+      "send_this_text": {
+        "n": 1,
+        "verdict": "no read yet"
+      },
+      "things_no_one_told_you": {
+        "n": 1,
+        "verdict": "no read yet"
+      },
+      "unsent_story": {
+        "n": 1,
+        "verdict": "no read yet"
+      }
+    },
+    "post_type": {
+      "Carousel": {
+        "n": 2,
+        "verdict": "no read yet"
+      },
+      "Meme": {
+        "n": 3,
+        "verdict": "no read yet"
+      },
+      "Quote Image": {
+        "n": 1,
+        "verdict": "no read yet"
+      },
+      "Reel": {
+        "n": 1,
+        "verdict": "no read yet"
+      },
+      "Repost": {
+        "n": 2,
+        "verdict": "no read yet"
+      },
+      "Text Card": {
+        "n": 2,
+        "verdict": "no read yet"
+      }
+    }
+  },
+  "unmatched": [
+    "Reel 2 — 2026-11-23",
+    "",
+    "Reel 2 — 2026-11-09",
+    "Repost 1 — 2026-11-09",
+    "Text Card 1 — 2026-11-09",
+    "Carousel 1 — 2026-11-09",
+    "Reel 1 — 2026-11-09",
+    "Meme 1 — 2026-11-09",
+    "Meme 1 — 2026-11-02",
+    "Repost 2 — 2026-10-19",
+    "Quote 1 — 2026-10-19",
+    "Quote 2 — 2026-10-19",
+    "Repost 1 — 2026-10-19",
+    "Repost 1 — 2026-10-12",
+    "Repost 1 — 2026-10-05",
+    "Repost 2 — 2026-10-05",
+    "Quote 1 — 2026-10-05",
+    "Quote 1 — 2026-09-28",
+    "Quote 2 — 2026-09-28",
+    "Quote 2 — 2026-09-21",
+    "Repost 1 — 2026-09-21",
+    "Quote 1 — 2026-09-21",
+    "Repost 2 — 2026-09-21",
+    "Quote 1 — 2026-09-14",
+    "Repost 1 — 2026-09-14",
+    "Repost 2 — 2026-09-14",
+    "Quote 2 — 2026-09-14",
+    "Meme 2 — 2026-08-31",
+    "Meme 1 — 2026-08-31",
+    "Quote 1 — 2026-08-31",
+    "Quote 2 — 2026-08-31",
+    "Repost 1 — 2026-08-31",
+    "Repost 2 — 2026-08-31",
+    "Meme 2 — 2026-08-24",
+    "Meme 1 — 2026-08-24",
+    "Repost 2 — 2026-08-24",
+    "Quote 2 — 2026-08-24",
+    "Repost 1 — 2026-08-24",
+    "Meme 2 — 2026-08-10",
+    "Meme 1 — 2026-08-10",
+    "Repost 1 — 2026-08-10",
+    "Meme 2 — 2026-07-27",
+    "Meme 1 — 2026-07-27",
+    "Repost 2 — 2026-07-27",
+    "Quote 2 — 2026-07-27",
+    "Quote 1 — 2026-07-27",
+    "Repost 1 — 2026-07-27",
+    "Repost 2 — 2026-06-29",
+    "Repost 1 — 2026-06-29",
+    "Meme 1 — 2026-06-22",
+    "Meme 1 — 2026-06-15",
+    "Quote 1 — 2026-06-15",
+    "Meme 2 — 2026-06-15",
+    "Meme 2 — 2026-05-25",
+    "Meme 1 — 2026-05-25",
+    "Quote 2 — 2026-05-25",
+    "Quote 2 — 2026-05-18",
+    "Meme 1 — 2026-05-18",
+    "Quote 2 — 2026-05-12",
+    "Meme 2 — 2026-05-12",
+    "Meme 1 — 2026-05-12",
+    "Meme 2 — 2026-05-09",
+    "Meme 1 — 2026-05-09",
+    "Quote 2 — 2026-05-09",
+    "Meme 2 — 2026-05-09",
+    "Meme 1 — 2026-05-09",
+    "Quote 2 — 2026-05-09",
+    "Quote 1 — 2026-05-09",
+    "Quote 2 — 2026-05-08",
+    "Meme 2 — 2026-05-08",
+    "Meme 1 — 2026-05-08",
+    "Quote 1 — 2026-05-07",
+    "Quote 2 — 2026-05-07",
+    "Meme 2 — 2026-05-07",
+    "Meme 1 — 2026-05-07",
+    "Quote 2 — 2026-05-07",
+    "Meme 2 — 2026-05-07",
+    "Quote 1 — 2026-05-07",
+    "Quote 1 — 2026-05-07",
+    "Meme 2 — 2026-05-07",
+    "Quote 2 — 2026-05-07",
+    "Meme 1 — 2026-05-07",
+    "Quote 2 — 2026-05-07",
+    "Meme 1 — 2026-05-07",
+    "Meme 2 — 2026-05-07",
+    "Quote 2 — 2026-05-06",
+    "Meme 1 — 2026-05-06",
+    "Meme 2 — 2026-05-06",
+    "Quote 2 — 2026-05-04",
+    "Meme 2 — 2026-05-04",
+    "Quote 2 — 2026-05-01",
+    "Meme 2 — 2026-05-01",
+    "Meme 1 — 2026-05-01",
+    "Quote 1 — 2026-04-28",
+    "Meme 1 — 2026-04-28",
+    "Quote 2 — 2026-04-28",
+    "Meme 2 — 2026-04-28",
+    "Test Post — 2026-04-27",
+    "Meme 2 — 2026-04-28",
+    "Meme 1 — 2026-04-28",
+    "Quote 2 — 2026-04-28",
+    "Quote 1 — 2026-04-28"
+  ],
+  "no_baseline": [
+    "Quote 2 — 2026-10-05",
+    "Quote 1 — 2026-09-07",
+    "Quote 2 — 2026-09-07",
+    "Quote 1 — 2026-08-24",
+    "Quote 1 — 2026-08-17",
+    "Quote 2 — 2026-08-17",
+    "Quote 2 — 2026-08-03",
+    "Quote 1 — 2026-08-03",
+    "Quote 2 — 2026-07-20",
+    "Quote 1 — 2026-07-20",
+    "Quote 1 — 2026-07-13",
+    "Quote 2 — 2026-07-13",
+    "Quote 2 — 2026-07-06",
+    "Quote 1 — 2026-07-06",
+    "Quote 2 — 2026-06-29",
+    "Quote 1 — 2026-06-29",
+    "Quote 1 — 2026-06-22",
+    "Quote 2 — 2026-06-22",
+    "Quote 2 — 2026-06-15",
+    "Quote 2 — 2026-06-08",
+    "Quote 1 — 2026-06-08",
+    "Quote 1 — 2026-05-25",
+    "Quote 1 — 2026-05-18",
+    "Quote 1 — 2026-05-12",
+    "Quote 1 — 2026-05-09",
+    "Quote 1 — 2026-05-08",
+    "Quote 1 — 2026-05-07",
+    "Quote 1 — 2026-05-06",
+    "Meme 1 — 2026-05-04",
+    "Quote 1 — 2026-05-04",
+    "Quote 1 — 2026-05-01"
+  ],
+  "too_fresh": [
+    "Repost 1 — 2026-11-23",
+    "Text Card 1 — 2026-11-23"
+  ]
+}
