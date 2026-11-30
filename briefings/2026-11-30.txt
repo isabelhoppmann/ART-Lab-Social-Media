@@ -1,0 +1,16 @@
+Morning Briefing November 30, 2026
+=== ROBOTICS & AI ===
+- NVIDIA announced a new chief compliance officer and chief security officer on November 30 and will require all non-US neocloud customers to run its Fleet Intelligence tracking software, as CEO Jensen Huang prepares to testify before Congress on December 1 over export-control concerns. https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements
+- Anthropic pushed pretraining of its next model generation from November to at least January 2027, a delay of at least six weeks, while CEO Dario Amodei published an essay proposing legislation requiring mandatory risk evaluations and third-party audits for frontier AI. https://samonai.substack.com/p/ai-brief-november-30-2026
+- Tesla and SpaceX are nearing an all-stock merger agreement that would value the combined company at approximately $3.4 trillion — the largest corporate deal on record — with Musk barred from the negotiations, per a Wall Street Journal report on November 29. https://gettesla.com/articles/spacex-tesla-merger-could-be-agreed-by-year-end-wsj-reports
+- Samsung plans to unveil its first internally developed humanoid robot at CES 2027 in January, designed for precision tasks on semiconductor and electronics manufacturing floors, per a November 29 Digitimes report. https://www.digitimes.com/news/a20261130VL211/samsung-humanoid-robot-production-2027.html
+- UBTech unveiled its Walker S3 industrial humanoid on November 29, featuring 2,070 TOPS onboard AI compute, eight-hour battery life with 30-second hot-swappable packs, and a vision-language-action model for rapid task adaptation. https://technode.com/2026/11/30/ubtech-unveils-walker-s3-humanoid-with-eight-hour-battery-life/
+=== RESEARCH ===
+- LLM-Guided Compositional Continual Learning (arXiv:2611.30667, November 23) gives each manipulation skill its own gated low-rank expert module so a robot can learn new tasks without forgetting older ones, tested across twelve MetaWorld tasks and in cross-embodiment transfer. https://arxiv.org/abs/2611.30667v1
+=== FUNDING & INVESTMENT ===
+- Swan Robotics, a Kookmin University spinout in Seoul, raised 2.5 billion won ($1.87 million) in a seed round announced November 30, 2026 to develop factory-floor humanoid robots. https://app.dealroom.co/news/note/swan-robotics-raises-1-87m-seed-to-put-humanoids-on-factory-floors
+=== COMPETITOR WATCH ===
+- No significant competitor activity in the last 48 hours
+=== BAY AREA ===
+- The Humanoids Summit Silicon Valley 2026 opens tomorrow, December 1-2 at the San Mateo Event Center — register at the official site for the third Bay Area edition of this humanoid robotics conference. https://humanoidssummit.com/silicon-valley-2026
+#KEYS: nvidia-compliance-congress, anthropic-nextgen-delay, tesla-spacex-merger, samsung-humanoid-ces2027, ubtech-walker-s3, llm-continual-manipulation, swan-robotics-seed, humanoids-summit-sv-2026
