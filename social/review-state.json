@@ -1,37 +1,37 @@
 {
-  "week_date": "2026-11-23",
-  "preview_url": "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-23/",
-  "slack_thread_ts": "1795441592.654649",
+  "week_date": "2026-11-30",
+  "preview_url": "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-30/",
+  "slack_thread_ts": "1796048434.648459",
   "slack_error": null,
   "posts": [
     {
       "label": "Reel 1",
       "post_type": "Reel",
       "series": "Quarter-Life Check-In",
-      "reel_style": "pov",
-      "overlay_text": "POV: your aunt asks what you actually do for work and you've been rehearsing since October",
-      "broll_query": "woman forced smile dinner table",
-      "broll_alternates": [
-        "woman awkward smile family dinner",
-        "woman nervous smile holiday table"
-      ],
-      "audio_suggestion": "'Vintage November' by Peaceful Reveries \u2014 quiet, introspective, rising on Reels Nov 2026; fits the pre-Thanksgiving undercurrent",
-      "ig_caption": "Still got three days to rehearse.\n\nWhat question are you most dreading this week \u2014 and what would you actually say if you told the truth?\n\nSave this for the drive home.\n\n#quarterlifecrisis #journalingprompts #selfreflection #zenieapp #quarterlifecheck",
-      "fb_caption": "If you\u2019ve been mentally rehearsing your \u2018so what are you doing with your life\u2019 answer since October, this one\u2019s for you. Here\u2019s the question worth writing down before Thursday: what would you actually say if you told the truth this week?\n\n#quarterlifecrisis #journalingprompts #selfreflection #zenieapp #quarterlifecheck",
-      "hashtags": "#quarterlifecrisis #journalingprompts #selfreflection #zenieapp #quarterlifecheck",
-      "media_url": "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-23/reel_1.mp4",
-      "notion_page_id": null,
-      "best_time": "Monday 7\u20139 PM PST",
       "format_slug": "pov_reel",
+      "reel_style": "pov",
+      "overlay_text": "POV: it's December 1st and you open your January journal entry for the first time",
+      "broll_query": "woman reading notebook lamp cozy evening",
+      "broll_alternates": [
+        "woman flipping journal pages desk lamp night",
+        "woman reading diary bed evening light"
+      ],
+      "audio_suggestion": "'Housewife' by Tate McRae \u2014 reflective and rising on Nov/Dec 2026 Reels; fits the quiet December-1st checking-in mood",
+      "ig_caption": "December 1st. Time to find out who you were in January.\n\nWhat's the biggest difference between who you were on page one and who you are right now?\n\nAdd this sound and answer it tonight.\n\n#quarterlifecrisis #journalingprompts #quarterlifecheckin #zenieapp #selfreflection",
+      "fb_caption": "Something about opening a January journal entry in December. Here's the prompt: what's the biggest difference between who you were at the start of this year and who you are right now? Write it down before the year closes.\n\n#quarterlifecrisis #journalingprompts #quarterlifecheckin #zenieapp #selfreflection",
+      "hashtags": "#quarterlifecrisis #journalingprompts #quarterlifecheckin #zenieapp #selfreflection",
+      "best_time": "Monday 7\u20139 PM PST",
+      "hypothesis": "POV Reel on the December-1st year-review moment; broll_query names the literal scene (woman reading notebook) so footage matches the overlay, following the corrected guidance from 2026-11-23 feedback (footage must match text, broll_query must name the literal scene); Quarter-Life Check-In series Monday slot as required.",
+      "media_url": "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-30/reel_1.mp4",
+      "notion_page_id": null,
       "approved": false,
-      "hypothesis": "Pinned Thanksgiving-week POV using the universal \u2018family interrogation before the holiday\u2019 anxiety; landing on the gap between rehearsed answer and honest one expects strong shares among people who would immediately send it to a friend who gets it.",
       "broll": {
-        "id": 27874535,
-        "page": "https://www.pexels.com/video/a-woman-sitting-at-a-table-with-a-plate-of-food-27874535/",
-        "query": "woman forced smile dinner table"
+        "id": 6541172,
+        "page": "https://www.pexels.com/video/a-woman-flipping-the-pages-of-her-journal-6541172/",
+        "query": "woman reading notebook lamp cozy evening"
       },
       "media_urls": [
-        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-23/reel_1.mp4"
+        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-30/reel_1.mp4"
       ],
       "skipped": false,
       "slack_posted": true
@@ -39,54 +39,53 @@
     {
       "label": "Carousel 1",
       "post_type": "Carousel",
-      "series": "Things no one told you",
+      "format_slug": "list_card",
       "slides": [
         {
-          "title": "Things no one told you about going home for the holidays",
-          "body": "The list they should have given us."
+          "title": "2026 Wrapped \u2014 but for your feelings",
+          "body": "Because the stats don't tell the whole story."
         },
         {
-          "title": "\u201cI\u2019m still figuring it out\u201d is a complete sentence",
-          "body": "Your aunt doesn\u2019t need a five-year plan from you. Neither do you, actually."
+          "title": "Top emotion: 'that was fine actually'",
+          "body": "Played on repeat most of Q2. You kept saying it. You almost believed it."
         },
         {
-          "title": "You will walk into your childhood bedroom and feel 16",
-          "body": "This doesn\u2019t mean you haven\u2019t grown. It means you have a past."
+          "title": "Most replayed thought: 'is this what I actually want?'",
+          "body": "1,847 times. Usually at 11pm. Usually in bed."
         },
         {
-          "title": "Clear nail polish stops a run in your tights",
-          "body": "Dab it over the snag before it goes further. Works every time."
+          "title": "The person you texted most",
+          "body": "Not always the person you expected it to be this time last year."
         },
         {
-          "title": "The person asking about your love life is usually just nervous",
-          "body": "Awkward questions at the table are rarely about you. Usually they don\u2019t know what else to say."
+          "title": "Soft era streak: 214 days and counting",
+          "body": "Longer than expected. No complaints."
         },
         {
-          "title": "\u201cGrateful\u201d and \u201cthis is hard\u201d can both be true at the same table",
-          "body": "You don\u2019t have to perform thankfulness to actually feel it."
+          "title": "Most skipped feeling: grief",
+          "body": "You got to it eventually. It was waiting."
         },
         {
-          "title": "What\u2019s one thing you want to leave at the table this year \u2014 not bring back home with you?",
-          "body": "Write it down tonight."
+          "title": "What's one thing that happened this year you haven't written down yet?",
+          "body": "Save this for tonight."
         }
       ],
-      "ig_caption": "Things no one told you about going home for the holidays.\n\nWhat\u2019s one thing you want to leave at the table this year \u2014 not bring back home with you?\n\nSave this for the drive home.\n\n#quarterlifecrisis #thanksgiving #journalingprompts #selfreflection #zenieapp",
-      "fb_caption": "A few things about going home that someone really should have warned us about. The last one is tonight\u2019s prompt: what\u2019s one thing you want to leave at the table this year, not bring back home with you? Save this or send it to a friend who needs it.\n\n#quarterlifecrisis #thanksgiving #journalingprompts #selfreflection #zenieapp",
-      "hashtags": "#quarterlifecrisis #thanksgiving #journalingprompts #selfreflection #zenieapp",
-      "media_url": "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-23/carousel_1_01.jpg",
-      "notion_page_id": null,
+      "ig_caption": "Year-end journaling prompt: what does your 2026 actually look like \u2014 the version the stats don't capture?\n\nWhat's one thing that happened this year you haven't written down yet?\n\nSave this for tonight.\n\n#spotifywrapped #journalingprompts #selfreflection #zenieapp #quarterlifecrisis",
+      "fb_caption": "Spotify Wrapped tells you what you listened to. This one asks what you actually felt. Take a few minutes tonight: what's one thing that happened this year you haven't written down yet? Save this or send it to someone who'd need the prompt.\n\n#spotifywrapped #journalingprompts #selfreflection #zenieapp #quarterlifecrisis",
+      "hashtags": "#spotifywrapped #journalingprompts #selfreflection #zenieapp #quarterlifecrisis",
       "best_time": "Tuesday 7\u20139 PM PST",
-      "format_slug": "things_no_one_told_you",
+      "hypothesis": "list_card carousel riding Spotify Wrapped 2026 drop week (predicted Dec 2) with the 'Wrapped but for your feelings' format; each slide names a recognizable, specific emotional moment from the year; Wrapped timing expects strong shares to friends and saves as a year-in-review prompt.",
+      "media_url": "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-30/carousel_1_01.jpg",
+      "notion_page_id": null,
       "approved": false,
-      "hypothesis": "things_no_one_told_you carousel timed to Thanksgiving week, mixing one practical tip (nail polish) with emotional truths about family dynamics; the \u2018grateful and hard can both be true\u2019 slide and the prompt are designed to be saved and sent between siblings and friends going home.",
       "media_urls": [
-        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-23/carousel_1_01.jpg",
-        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-23/carousel_1_02.jpg",
-        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-23/carousel_1_03.jpg",
-        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-23/carousel_1_04.jpg",
-        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-23/carousel_1_05.jpg",
-        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-23/carousel_1_06.jpg",
-        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-23/carousel_1_07.jpg"
+        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-30/carousel_1_01.jpg",
+        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-30/carousel_1_02.jpg",
+        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-30/carousel_1_03.jpg",
+        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-30/carousel_1_04.jpg",
+        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-30/carousel_1_05.jpg",
+        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-30/carousel_1_06.jpg",
+        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-30/carousel_1_07.jpg"
       ],
       "skipped": false,
       "slack_posted": true
@@ -94,39 +93,39 @@
     {
       "label": "Meme 1",
       "post_type": "Meme",
-      "meme_slug": "happy_tears_clasp",
-      "overlay_text": "Me reading back the gratitude list I wrote at 11pm when no one was watching",
-      "ig_caption": "The real one hits different.\n\nWhat are you actually grateful for this year \u2014 the specific, slightly embarrassing, took-you-by-surprise things?\n\n#thanksgiving #journalingprompts #gratitude #zenieapp #selfawareness",
-      "fb_caption": "There\u2019s the gratitude list you\u2019d read aloud at the table, and then there\u2019s the real one. Tonight\u2019s prompt: what are you actually grateful for this year \u2014 the specific, slightly embarrassing, took-you-by-surprise things? Drop one below, or just write it for yourself.\n\n#thanksgiving #journalingprompts #gratitude #zenieapp #selfawareness",
-      "hashtags": "#thanksgiving #journalingprompts #gratitude #zenieapp #selfawareness",
-      "skipped": false,
-      "media_url": "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-23/meme_1.mp4",
-      "notion_page_id": "421c2cdd-459d-8128-8bdf-d448303cb233",
-      "best_time": "Wednesday 7\u20139 PM PST",
       "format_slug": "name_the_feeling",
+      "meme_slug": "wiping_a_tear",
+      "overlay_text": "re-reading my January journal on December 1st realizing she survived everything",
+      "skipped": false,
+      "media_url": "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-30/meme_1.mp4",
+      "ig_caption": "She didn't even know.\n\nWhat do you know now that your January self needed to hear?\n\nWrite it down tonight.\n\n#spotifywrapped #journalingprompts #selfreflection #zenieapp #quarterlifecrisis",
+      "fb_caption": "The January version of you had no idea what was coming \u2014 and made it through anyway. Here's tonight's prompt: what's the one thing your January self needed to hear? Write it for her.\n\n#spotifywrapped #journalingprompts #selfreflection #zenieapp #quarterlifecrisis",
+      "hashtags": "#spotifywrapped #journalingprompts #selfreflection #zenieapp #quarterlifecrisis",
+      "best_time": "Wednesday 7\u20139 PM PST",
+      "hypothesis": "wiping_a_tear (bittersweet, quietly emotional \u2014 library example_overlay: 'rereading the letter i wrote to my future self') paired with Spotify Wrapped week; December-1st year-review energy matches the clip exactly (moved by what you re-read); expect saves from people who would copy this prompt into their notes app.",
+      "notion_page_id": "428c2cdd-459d-81db-b394-ceabf47a40ba",
       "approved": false,
-      "hypothesis": "happy_tears_clasp depicts the emotional response to genuine gratitude; overlay follows the \u2018rereading what you wrote in private\u2019 benchmark pattern; Thanksgiving timing and hyper-specific framing (\u201c11pm when no one was watching\u201d) expect comments and saves from people writing their real list.",
       "text_style": "highlight",
       "slack_posted": true
     },
     {
       "label": "Text Card 1",
       "post_type": "Text Card",
-      "card_style": "notes_app",
-      "card_title": "gratitude list, 11:48 PM",
-      "card_text": "being here, mostly\nthe group chat that got the screenshot\nmy mom made the pie\nstill don\u2019t know what I\u2019m doing and somehow made it to 26\nthat\u2019s about it",
-      "card_date": "Thursday 11:48 PM",
-      "ig_caption": "The late-night version hits different.\n\nWhat would your actual gratitude list say tonight?\n\nSend this to whoever would write the same one.\n\n#thanksgiving #journalingprompts #gratitude #zenieapp #selfawareness",
-      "fb_caption": "The one you\u2019d type at midnight when no one\u2019s grading it. Tonight\u2019s prompt: what would your actual gratitude list say? Tag someone who\u2019d write the same one.\n\n#thanksgiving #journalingprompts #gratitude #zenieapp #selfawareness",
-      "hashtags": "#thanksgiving #journalingprompts #gratitude #zenieapp #selfawareness",
-      "media_url": "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-23/text_card_1.jpg",
-      "notion_page_id": null,
-      "best_time": "Thursday 6\u20138 PM PST",
       "format_slug": "send_this_text",
+      "card_style": "notes_app",
+      "card_title": "December 1st, 11:14 PM",
+      "card_text": "spotify wrapped comes out wednesday\n23 more days until christmas\nmy therapist is on vacation till the 15th\nthis year was a lot\nthat's the whole list actually",
+      "card_date": "Monday 11:14 PM",
+      "ig_caption": "This came for my soul a little.\n\nWhat would your actual November-30th notes app say tonight?\n\nSend this to whoever would write the same list.\n\n#quarterlifecrisis #journalingprompts #december #zenieapp #selfreflection",
+      "fb_caption": "The notes app never lies. Tonight's prompt: what would your actual Monday-night list say? Drop one line in the comments, or just send this to whoever would write the same one.\n\n#quarterlifecrisis #journalingprompts #december #zenieapp #selfreflection",
+      "hashtags": "#quarterlifecrisis #journalingprompts #december #zenieapp #selfreflection",
+      "best_time": "Thursday 6\u20138 PM PST",
+      "hypothesis": "notes_app card styled as a midnight December-1st inventory, following the format Isabel loved (gratitude list, 11:48 PM); specificity \u2014 'spotify wrapped comes out wednesday', 'therapist is on vacation till the 15th' \u2014 makes it immediately recognizable and sendable to close friends; expect sends over saves.",
+      "media_url": "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-30/text_card_1.jpg",
+      "notion_page_id": null,
       "approved": false,
-      "hypothesis": "notes_app card styled as a midnight Thanksgiving gratitude list \u2014 the specificity (\u2018the group chat that got the screenshot\u2019, \u2018still don\u2019t know what I\u2019m doing and somehow made it to 26\u2019) makes it shareable to close friends on Thanksgiving night; expect sends over saves.",
       "media_urls": [
-        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-23/text_card_1.jpg"
+        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-30/text_card_1.jpg"
       ],
       "skipped": false,
       "slack_posted": true
@@ -134,48 +133,37 @@
     {
       "label": "Repost 1",
       "post_type": "Repost",
-      "url": "https://www.instagram.com/reel/Db-9Sc5skOB/",
-      "creator": "drjulie",
-      "ig_caption": "The question worth asking after a heavy week.\n\nWhich one is it right now \u2014 and what does it feel like to actually name it?\n\nCredit: @drjulie\n\n#mentalhealth #journalingprompts #selfreflection #zenieapp #emotionalintelligence",
-      "fb_caption": "Dr. Julie\u2019s question is worth sitting with. It\u2019s not always depression \u2014 sometimes it\u2019s just sadness, and knowing the difference changes what you do next. Write it down: which one is it right now for you, and what does it feel like to actually name it?\n\nCredit: @drjulie\n\n#mentalhealth #journalingprompts #selfreflection #zenieapp #emotionalintelligence",
-      "hashtags": "#mentalhealth #journalingprompts #selfreflection #zenieapp #emotionalintelligence",
-      "media_url": null,
-      "notion_page_id": null,
-      "best_time": "Friday 7\u20139 PM PST",
       "format_slug": "confession_then_turn",
+      "url": "https://www.instagram.com/reel/DfnWZothOCZ/",
+      "creator": "thebirdspapaya",
+      "ig_caption": "December has this way of making the whole year feel very close all at once.\n\nWhat's the one thing you know now that would have genuinely helped you at the start of this year?\n\nCredit: @thebirdspapaya\n\n#quarterlifecrisis #journalingprompts #selfreflection #zenieapp #personalgrowth",
+      "fb_caption": "Something about the first week of December makes the whole year feel very close all at once. What's the one thing you know now that would have genuinely helped you at the start of this year? Save this one or send it to someone who'd need it.\n\nCredit: @thebirdspapaya\n\n#quarterlifecrisis #journalingprompts #selfreflection #zenieapp #personalgrowth",
+      "hashtags": "#quarterlifecrisis #journalingprompts #selfreflection #zenieapp #personalgrowth",
+      "best_time": "Friday 7\u20139 PM PST",
+      "hypothesis": "thebirdspapaya's highest-engagement available reel (0.92%) on the inner-life 'what a younger me needed' theme; timed to the first week of December year-end reflection wave; expect saves from people sitting with their own year-end accounting.",
+      "media_url": "https://www.instagram.com/reel/DfnWZothOCZ/",
+      "notion_page_id": null,
       "approved": false,
-      "hypothesis": "confession_then_turn format: dr. julie\u2019s depression-vs-sadness question posted post-Thanksgiving Friday, when the holiday-family-interaction hangover surfaces real feelings; the prompt asks to name the distinction and expect saves from people who needed to hear it.",
       "slack_posted": true
     },
     {
-      "label": "Reel 2",
-      "post_type": "Reel",
+      "label": "Text Card 2",
+      "post_type": "Text Card",
       "series": "Sunday Scaries",
-      "reel_style": "quote",
-      "quote": "Life can only be understood backwards; but it must be lived forwards.",
-      "attribution": "S\u00f8ren Kierkegaard",
-      "broll_query": "woman sitting window coffee evening light",
-      "broll_alternates": [
-        "woman looking out window autumn leaves",
-        "woman cozy reading chair evening"
-      ],
-      "audio_suggestion": "'Flower In A Hurricane' by Justice ft. Tame Impala, SZA \u2014 most-used Reels audio week of Nov 18 2026 (Virlo), emotional and cinematic; fits the year-in-review energy",
-      "ig_caption": "The year from the inside, looking out.\n\nWhat do you understand about your 2026 that you couldn\u2019t see while you were living it?\n\nSave this for tonight.\n\n#sundayscaries #selfreflection #journalingprompts #zenieapp #quarterlifecrisis",
-      "fb_caption": "Looking backwards at this year from the last weeks of November. Kierkegaard said it plainly: you can only understand it after. What do you understand about your 2026 that you couldn\u2019t see while you were living it? Write it down tonight.\n\n#sundayscaries #selfreflection #journalingprompts #zenieapp #quarterlifecrisis",
-      "hashtags": "#sundayscaries #selfreflection #journalingprompts #zenieapp #quarterlifecrisis",
-      "media_url": "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-23/reel_2.mp4",
+      "format_slug": "finish_the_sentence",
+      "card_style": "fill_blank",
+      "card_text": "The part of 2026 I haven't made peace with yet is",
+      "card_hint": "(no need to figure it out tonight \u2014 just name it)",
+      "ig_caption": "Sunday night. December. The year isn't done and neither are we.\n\nThe part of 2026 I haven't made peace with yet is _____.\n\nWrite it down. It doesn't have to be solved, just named.\n\n#sundayscaries #journalingprompts #selfreflection #zenieapp #quarterlifecrisis",
+      "fb_caption": "Something about the last month of the year makes the unresolved stuff harder to ignore. For the Sunday Scaries: the part of 2026 I haven't made peace with yet is _____. You don't have to have an answer \u2014 just write what it is.\n\n#sundayscaries #journalingprompts #selfreflection #zenieapp #quarterlifecrisis",
+      "hashtags": "#sundayscaries #journalingprompts #selfreflection #zenieapp #quarterlifecrisis",
+      "best_time": "Sunday 7\u20139 PM PST",
+      "hypothesis": "finish_the_sentence card for Sunday Scaries on the first Sunday of December; year-end framing ('part of 2026 I haven't made peace with yet') catches people in the unresolved-feelings-of-December mood; expect comments as people name the thing.",
+      "media_url": "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-30/text_card_2.jpg",
       "notion_page_id": null,
-      "best_time": "Sunday 6\u20138 PM PST",
-      "format_slug": "quote_reel",
       "approved": false,
-      "hypothesis": "Quote Reel using Kierkegaard\u2019s \u2018backwards/forwards\u2019 line timed to Thanksgiving Sunday \u2014 the quote maps onto the year-end backwards look that the last weeks of November trigger; expect saves from people starting their year-in-review.",
-      "broll": {
-        "id": 5756136,
-        "page": "https://www.pexels.com/video/elderly-woman-sitting-at-windowsill-5756136/",
-        "query": "woman sitting window coffee evening light"
-      },
       "media_urls": [
-        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-23/reel_2.mp4"
+        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-30/text_card_2.jpg"
       ],
       "skipped": false,
       "slack_posted": true
@@ -184,64 +172,79 @@
       "label": "Story 1",
       "post_type": "Story",
       "series": "Quarter-Life Check-In",
+      "format_slug": "story_check_in",
       "frames": [
         {
           "kind": "photo",
-          "photo_query": "woman looking out window autumn evening",
+          "photo_query": "notebook pen morning light desk",
           "photo_alternates": [
-            "woman sitting couch autumn light indoor",
-            "fall leaves window warm light"
+            "journal open coffee morning cozy",
+            "diary writing lamp desk cozy"
           ],
-          "text": "Three days until you\u2019re 16 again at the dinner table",
+          "text": "December 1st. Already doing the math.",
           "photo": {
-            "id": 12638867,
-            "page": "https://www.pexels.com/photo/woman-looking-at-view-from-hotel-room-12638867/",
-            "query": "woman looking out window autumn evening"
+            "id": 18313029,
+            "page": "https://www.pexels.com/photo/the-sun-shining-on-a-wall-and-desk-in-a-room-18313029/",
+            "query": "notebook pen morning light desk"
           }
         },
         {
           "kind": "photo",
-          "photo_query": "thanksgiving table fall candles warm",
+          "photo_query": "woman sitting window coffee thinking winter",
           "photo_alternates": [
-            "autumn dinner table setting",
-            "holiday table preparation cozy"
+            "woman cozy window blanket winter light",
+            "woman cup coffee looking out window morning"
           ],
-          "text": "How ready are you for the holiday questions?",
+          "text": "Be honest \u2014 how are you going into December?",
           "sticker": "poll",
           "sticker_options": [
-            "Bring it on",
-            "Send help"
+            "I'm good actually",
+            "It's a lot"
           ],
           "photo": {
-            "id": 18602588,
-            "page": "https://www.pexels.com/photo/a-table-with-a-candle-a-candle-holder-and-a-plate-of-fall-decorations-18602588/",
-            "query": "thanksgiving table fall candles warm"
+            "id": 307786,
+            "page": "https://www.pexels.com/photo/woman-looking-at-camera-307786/",
+            "query": "woman sitting window coffee thinking winter"
           }
         },
         {
           "kind": "feature",
           "feature_label": "Carousel 1",
-          "text": "Save this for the drive home"
+          "text": "Your 2026 Wrapped \u2014 but for feelings \u2191"
+        },
+        {
+          "kind": "photo",
+          "photo_query": "woman cozy reading bed lamp night",
+          "photo_alternates": [
+            "woman evening reading book bed",
+            "woman lying cozy night lamp soft"
+          ],
+          "text": "Sometimes 'I\u2019m fine' just means you haven't gotten to it yet.",
+          "photo": {
+            "id": 5199744,
+            "page": "https://www.pexels.com/photo/woman-in-white-sweater-sitting-on-bed-5199744/",
+            "query": "woman cozy reading bed lamp night"
+          }
         },
         {
           "kind": "card",
-          "text": "Your week in one word",
+          "text": "Your 2026 in one word",
           "sticker": "question",
+          "sticker_text": "One word, go",
           "kicker": "We never share names"
         }
       ],
-      "media_url": "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-23/story_1_01.jpg",
-      "notion_page_id": null,
-      "best_time": "Wednesday 2\u20134 PM PST",
-      "format_slug": "story_check_in",
+      "best_time": "Wednesday 6\u20138 PM PST",
+      "hypothesis": "Quarter-Life Check-In Story set for first week of December; mostly passive frames with one poll and one optional question; featuring Carousel 1 to drive feed traffic; poll tests how followers are actually feeling entering December.",
       "approved": false,
-      "hypothesis": "story_check_in with mostly passive frames and exactly one poll \u2014 fixes last week\u2019s three-ask problem; the Thanksgiving angle and feature of Carousel 1 expect higher tap-through and poll engagement than the Nov 16 story.",
       "media_urls": [
-        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-23/story_1_01.jpg",
-        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-23/story_1_02.jpg",
-        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-23/story_1_03.jpg",
-        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-23/story_1_04.jpg"
+        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-30/story_1_01.jpg",
+        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-30/story_1_02.jpg",
+        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-30/story_1_03.jpg",
+        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-30/story_1_04.jpg",
+        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-30/story_1_05.jpg"
       ],
+      "media_url": "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-11-30/story_1_01.jpg",
       "skipped": false,
       "slack_posted": true
     }
