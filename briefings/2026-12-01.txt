@@ -1,0 +1,20 @@
+Morning Briefing December 1, 2026
+
+=== ROBOTICS & AI ===
+- At its GTC Washington event (November 30–December 3), NVIDIA’s Jensen Huang announced a space-computing platform built with SpaceX for in-orbit AI, five new robotics infrastructure partnerships, and confirmed that Foxconn will manufacture NVIDIA computing systems in Houston. https://www.bloomberg.com/news/articles/2026-12-01/nvidia-to-tout-space-computers-us-production-at-washington-expo
+- China’s Ministry of Commerce published export license requirements on November 30 for high-performance legged robots—covering Unitree’s B2 and similar industrial machines under MOFCOM Announcement 63—effective December 29; Unitree and UBTech shares fell on the news. https://cnbc.com/2026/12/01/china-humanoid-robot-export-controls.html
+- Anthropic released four theoretical papers on November 30 showing Claude discovered a quantum approach that narrows the security margin of NIST’s structured lattice cryptography standards; the company’s Cryptography Incident Review Group confirmed the technique poses no immediate threat to deployed systems. https://www.coindesk.com/tech/2026/11/30/anthropic-s-claude-discovers-major-cryptography-breakthrough-but-researchers-say-bitcoin-and-ethereum-are-safe
+
+=== RESEARCH ===
+- CoTacWAM (arXiv:2611.34117, submitted November 25) jointly models wrist-camera vision and touch-pad signals through shared contact semantics, enabling a robot to detect grasp failure mid-task and trigger corrective replanning—demonstrated across four real-world manipulation tasks. https://arxiv.org/abs/2611.34117
+
+=== FUNDING & INVESTMENT ===
+- Slovenian startup Sunrise Robotics raised a €36.62 million Series A led by Atomico, announced December 1, 2026, to deploy AI-powered robotic work cells addressing industrial labour shortages in European factories. https://www.eu-startups.com/2026/12/slovenias-sunrise-robotics-raises-e36-62-million-to-tackle-europes-industrial-labour-shortage-with-intelligent-robots/
+
+=== COMPETITOR WATCH ===
+- LG Electronics announced December 1 that it will unveil a bipedal version of its CLOiD home robot—powered by NVIDIA Isaac GR00T—at its CES 2027 press event on January 5 in Las Vegas, as Samsung is also expected to debut its first humanoid there. https://www.koreatimes.co.kr/business/companies/20261201/lg-to-unveil-bipedal-humanoid-robot-at-ces-2027
+
+=== BAY AREA ===
+- The SFMOMA Holiday Makers Market runs Sunday, December 6, 10 a.m.–5 p.m. on Floor 2 of the San Francisco Museum of Modern Art (admission-free), with art prints, woodworking, and home-décor makers. https://museumstore.sfmoma.org/blogs/news/2026-sfmoma-holiday-makers-market
+
+#KEYS: nvidia-gtc-washington-dc, china-legged-robot-export-controls, anthropic-lattice-crypto, cotacwam-vision-touch-manipulation, sunrise-robotics-series-a, lg-cloid-bipedal-ces2027, sfmoma-holiday-market-dec2026
