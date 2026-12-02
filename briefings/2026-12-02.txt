@@ -1,0 +1,20 @@
+Morning Briefing December 2, 2026
+
+=== ROBOTICS & AI ===
+- The U.S. Justice Department served NVIDIA with subpoenas as a witness in a criminal investigation into AI chip smuggling to China, centering on diverted Super Micro hardware and Singapore reseller Megaspeed, with reports published December 1-2; NVIDIA says it has cooperated and is not a target. https://qz.com/doj-subpoenas-nvidia-witness-china-chip-smuggling-probe-120226
+- Machine-vision company Cognex completed its $500 million acquisition of Intel's RealSense depth-sensing division on December 1, targeting a robotic-perception market it estimates will grow from $600 million today to $1.5 billion by 2030. https://www.robotics247.com/article/cognex-completes-500m-realsense-acquisition-targets-robotic-perception-growth
+- Robotics datasets topped Hugging Face's upload charts in 2026, surpassing text generation as the most-added category on the platform, with labs, manufacturers, and startups sharing manipulation and locomotion training data, per a TechCrunch report published December 1. https://techcrunch.com/2026/12/01/theres-a-lot-of-open-source-robotics-data-all-of-a-sudden/
+
+=== RESEARCH ===
+- Consecutive Action Chunks Generation for Vision-Language-Action Models (arXiv:2612.01298, December 1, 2026) shows that tracking attention-head dispersion in a VLA's action expert lets a robot select the most coherent successor chunk at inference time, reducing boundary jitter between consecutive manipulation windows. https://arxiv.org/abs/2612.01298
+
+=== FUNDING & INVESTMENT ===
+- India's government-backed IndiaAI Mission led a $27 million seed round for Soket AI, announced December 1, 2026, to build open foundation models for the Indian market; roughly $21 million is compute and storage credit, with the rest from private investors including Bajaj Finserv. https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions
+
+=== COMPETITOR WATCH ===
+- New details reveal Samsung's CES 2027 humanoid can autonomously swap depleted battery packs in under ten minutes at a docking station; Samsung also established a Robotics eXperience (RX) Office to unify its humanoid program across divisions. https://sammobile.com/news/samsungs-humanoid-robot-could-self-swap-its-dual-batteries
+
+=== BAY AREA ===
+- The Alameda Point Antiques Faire runs Sunday, December 6, 6 a.m.-3 p.m. at the former Naval Air Station in Alameda (3900 Main St.), with 800-plus dealers in antiques and vintage goods at least 20 years old - a well-established monthly Bay Area market for collectors and design-minded buyers. https://alamedapointantiquesfaire.com/
+
+#KEYS: nvidia-doj-subpoenas, cognex-realsense-acquisition, huggingface-robotics-data-top, consecutive-action-chunks-vla, soket-ai-india-seed, samsung-humanoid-ces2027, alameda-antiques-faire-dec2026
