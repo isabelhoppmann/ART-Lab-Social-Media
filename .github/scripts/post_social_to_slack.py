@@ -306,16 +306,20 @@ for post in posts:
                 st = f" → add *{fr.get('sticker')}* sticker" if fr.get("sticker") else ""
                 if fr.get("sticker_emoji"):
                     st += f" (emoji: {fr['sticker_emoji']})"
+                day = f"*{fr['day']}:* " if fr.get("day") else ""
                 if (fr.get("kind") or "") == "feature":
                     lab = fr.get("feature_label", "")
-                    head += (f"{i}. *Share the live {lab}* (no image): open {lab} on @zenie.app → paper airplane → "
+                    head += (f"{i}. {day}*Share the live {lab}* (no image): open {lab} on @zenie.app → paper airplane → "
                              f"Add to story → type \"{fr.get('text', '')}\" above it\n")
                     continue
-                head += f"{i}. {fr.get('text', '')}{st}\n"
+                head += f"{i}. {day}{fr.get('text', '')}{st}\n"
         comment = (f"{head}\n*IG:* {post.get('ig_caption', '') or '_(Story: no caption)_'}"
                    f"\n`{post.get('hashtags', '')}`{hypothesis_line(post)}")
         urls = post.get("media_urls") or ([post["media_url"]] if post.get("media_url") else [])
-        if post.get("skipped") or not urls:
+        if post.get("nothing_to_render") and not post.get("skipped") and not urls:
+            reply = slack_post(SLACK_CHANNEL_ID, [{"type": "section", "text": {"type": "mrkdwn", "text": comment[:3000]}}],
+                               thread_ts=thread_ts, text_fallback=label)
+        elif post.get("skipped") or not urls:
             comment += f"\n\n⚠️ Couldn't render this one: {post.get('skip_reason') or 'unknown error'}. The copy above is ready if you want to build it by hand."
             reply = slack_post(SLACK_CHANNEL_ID, [{"type": "section", "text": {"type": "mrkdwn", "text": comment[:3000]}}],
                                thread_ts=thread_ts, text_fallback=label)

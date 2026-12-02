@@ -57,14 +57,14 @@ Wellness and productivity are seductive because they trend constantly. They are 
 - **Vary how the prompt is introduced** (2026-11-05). Every caption used to say "Tonight's prompt:" and the feed read as one template. Use any one lead-in (e.g. "Tonight's prompt:", "Journal on this:", "Write it down:") on at most ONE post per week; on most posts just ask the question as its own line, with no label at all.
 - **Hashtags go at the END of every caption** (Isabel's rule, 2026-10-15): every `ig_caption` and `fb_caption`, on every post type, ends with a blank line and then the post's hashtags, so each caption can be pasted straight into Business Suite. Keep the same set in the separate `hashtags` field too. Order: hook/riff → prompt → CTA → blank line → hashtags.
 - **3 to 5 hashtags, descriptive** (2026-11-05). Instagram says hashtags don't add reach and caps a post at five, so they only help search. Use words people search for that describe the post (#careeranxiety, #quarterlifecrisis, #situationship, #journalingprompts), plus #zenieapp. Put a searchable phrase in the caption's first line too, written naturally ("Career anxiety at 26 hits different when…").
-- **Carousels** carry the prompt twice: as the last slide, and in the caption. **Stories** have no caption and no hashtags; the poll or question box IS the prompt.
+- **Carousels** carry the prompt twice: as the last slide, and in the caption. **Stories** have no caption, no hashtags and (for now) no prompt: they share the week's feed posts (Step 2H).
 - This applies to every feed Post Type. For a **Meme**, `overlay_text` carries the joke and the captions carry the prompt. For a **Quote Image**, both `ig_caption` and `fb_caption` carry the prompt. For a **Repost**, the caption carries the prompt, and the credit sits between the copy and the hashtags.
 - **Captions use normal sentence capitalization — never all-lowercase** (Isabel's rule, 2026-11-03: the lowercase look reads as cringey). Capitalize the first word of every sentence and line, proper nouns and "I", in every `ig_caption`, `fb_caption` and repost caption. Example: *"Read it back and felt very smart… and very annoyed 📓"*, not *"read it back and felt very smart…"*. Hashtags and `@handles` keep their own casing. Meme `overlay_text` is burned into the video and is not a caption, so this rule does not change it.
 - **Repost credit goes AFTER the copy, BEFORE the hashtags — never first** (Isabel's rule, 2026-10-26). Repost caption order: hook/riff → prompt → CTA → blank line → `Credit: @handle` → blank line → hashtags. Same in both `ig_caption` and `fb_caption`.
 
 ### 3. The weekly mix (changed 2026-11-05)
 
-Each week ships **six feed posts on six different days, plus one Story set**:
+Each week ships **six feed posts on six different days, plus the week's Story shares**:
 
 | Day (PST) | Post | Label | Why it's there |
 |---|---|---|---|
@@ -74,7 +74,7 @@ Each week ships **six feed posts on six different days, plus one Story set**:
 | Thu | Text Card built to be sent | `Text Card 1` | Sends (shares to DMs), the strongest reach signal |
 | Fri | Repost | `Repost 1` | Community and credit to creators in the niche |
 | Sun | **Sunday Scaries** series: a finish-the-sentence Text Card, a quote Reel, or a Quote Image | `Text Card 2`, `Reel 2` or `Quote 1` | Comments from existing followers; a recognizable weekly ritual |
-| Wed or Thu | Story set (4–5 frames: mostly visual and passive, one poll or slider, optional light question box) | `Story 1` | Staying in followers' Story tray, sending them to the week's feed posts; poll results feed next week's carousel |
+| Tue–Fri mornings | Story shares: Isabel shares each feed post to the Story the morning after it goes live, plus at most one slider frame a week (Step 2H) | `Story 1` | Keeping Zenie in followers' Story tray most days and sending them to the week's feed posts |
 
 - **At least one Reel every week is scheduled on Monday** (Isabel's rule, 2026-11-05): she adds the trending audio by hand while scheduling the week on Monday, so `Reel 1` always gets a Monday `best_time` (e.g. "Monday 7–9 PM PST"). A second Reel (the Sunday Scaries quote Reel) is fine on its own day.
 - Rotate the Sunday Scaries slot: if last week's was a finish-the-sentence card, use a quote (as a Reel on moving footage, or a Quote Image) this week, and vice versa. Read last week's drafts (`posts/<last Monday's date>/zenie_drafts.md`, via the same raw.githubusercontent.com URL pattern as `_raw`) to see which it was, and which Reel style and Carousel format ran.
@@ -135,7 +135,7 @@ Every caption, overlay, card and slide is read by people who scroll past anythin
 
 Two named series run every week so the feed has something to come back for. Put the series name in the post's `series` field (the renderer prints it as a small kicker on the card, slide or Reel) and mention it naturally in the caption.
 - **Sunday Scaries** (Sunday evening): the feeling of the week ahead — work dread, the inbox, the friend you owe a text, the plans you're avoiding.
-- **Quarter-Life Check-In** (Monday Reel, and the Story set): where am I, is this the life I want, am I behind.
+- **Quarter-Life Check-In** (Monday Reel, and the Story slider): where am I, is this the life I want, am I behind.
 Other posts may carry `series: "Things no one told you"` (that carousel format) — no other series names.
 
 ---
@@ -848,24 +848,27 @@ Fields:
 
 ---
 
-## Step 2H: Story set (added 2026-11-05, rebuilt 2026-11-20)
+## Step 2H: Story shares (added 2026-11-05, rebuilt 2026-11-20, rebuilt again 2026-12-02)
 
-`Story 1`, posted Wednesday or Thursday (`format_slug: "story_check_in"`, `series: "Quarter-Life Check-In"` unless the theme is clearly something else).
+`Story 1` (`format_slug: "story_check_in"`, `series: "Quarter-Life Check-In"`).
 
-**Why it changed (2026-11-20).** The first Story set (week of 2026-11-16) was three flat text frames that each asked for something (a poll, a question box, a slider). Only about 40 people viewed each frame and nobody answered anything, taps included. Isabel's read: the frames need to be more visual, and the asks need to sit between passive frames people simply enjoy. So a Story set is now mostly something to look at, with one easy ask in it.
+**Why it changed (2026-12-02, Isabel).** Two weeks of Story sets (Nov 16 and Nov 25) got zero poll votes, zero question answers and zero taps (the Nov 16 set had only about 40 views per frame). At that audience size asking for anything doesn't work yet. So Stories now do one job: keep Zenie in followers' Story tray on more days and send them to the week's feed posts. No polls and no question boxes until Isabel says Story views have grown enough to try again.
+
+Isabel posts Stories in the MORNING, and she shares each post with Instagram's own "Add to story" button (the real, tappable post), so nothing is rendered for a share.
 
 Fields:
-- `frames` — a list of 4 or 5 frames. Each frame has a `kind`:
-  - `"photo"` — a full-bleed photo with short white text (under 12 words). Set `photo_query` (2–5 words, a real, moody, specific scene that matches Zenie's world: e.g. "rain on window night", "woman reading in bed lamp", "coffee cup morning light desk") and `photo_alternates` (two more queries). No people's faces as the subject of a sticker frame. The text on a passive photo frame is a feeling or an observation, not a question (e.g. "Sunday night, already thinking about Monday").
-  - `"feature"` — Isabel shares one of this week's live feed posts to the Story with Instagram's own "Add to story" button. Nothing is rendered for this frame: a mock-up of the post looks different from the real share and isn't tappable (Isabel, 2026-12-02). Set `feature_label` to the post's label (any of this week's feed posts except `Repost 1`, usually `Carousel 1`). Set `text` to the exact short line Isabel types above the shared post (under 8 words, no arrows or "swipe"/"tap" wording, e.g. "Your 2026 Wrapped, but for feelings"). Never leave the text for her to write. Isabel posts Stories in the morning, so the featured post MUST go live the day BEFORE the Story's day or earlier; a post going live the same day isn't up yet when she posts.
-  - `"card"` — text on the lilac gradient. Only for the optional question box at the end.
-- Order: frame 1 is ALWAYS passive (a `photo` frame with no sticker). Then exactly ONE interactive frame: a `photo` frame that also carries `sticker: "poll"` (two options under 4 words each in `sticker_options`) or `sticker: "slider"` (set `sticker_emoji` to the one emoji Isabel should use, chosen to match the question, e.g. 🔋 energy, 🔥 motivation, 😮‍💨 stress — never leave it for her to pick). Then at least one more passive frame, usually the `feature` frame. Optionally, a last `card` frame with `sticker: "question"`: a one-tap-easy prompt with a one-word or one-line answer (e.g. "Your week in one word", "Finish this: this week I'm proud that I…"), and `kicker: "We never share names"`, plus `sticker_text`: the short line Isabel types into the question box sticker itself. It must be different from the frame's big text (the frame sets up the question, the sticker is the nudge to answer), under 6 words, e.g. frame "Your week in one word" → sticker "One word, no explaining". Never leave the sticker text for her to write (Isabel, 2026-11-24). Never write "Anonymous": Instagram shows us who answered, so that promise isn't true.
-- Example shape: photo (passive) → photo + poll → feature (Carousel 1) → photo (passive) → optional question card.
-- Poll and slider questions are answerable in under two seconds (yes/no, this/that, a feeling). No questions that need thinking before tapping.
-- `best_time`, `hypothesis`. No `ig_caption`, `fb_caption` or `hashtags` — Stories don't have them.
+- `frames` — in posting order:
+  - One `"feature"` frame for each of these feed posts, if it ran this week: `Reel 1`, `Carousel 1`, `Meme 1`, `Text Card 1`. (Skip `Repost 1`, and skip the Sunday post because its morning-after falls in next week.) Each has:
+    - `feature_label`: the post's label.
+    - `day`: the morning after that post goes live, written like "Wed morning". Never the same day the post goes up: it isn't live yet when Isabel posts Stories.
+    - `text`: the exact short line Isabel types above the shared post (under 8 words, no arrows or "swipe"/"tap" wording, in Zenie's voice, e.g. "Your 2026 Wrapped, but for feelings"). Never leave it for her to write. Each share gets its own line.
+  - At most ONE `"photo"` frame a week with `sticker: "slider"`, posted right after one of the shares on the same `day`. Set `text` (a feeling question answerable in under two seconds, under 12 words), `sticker_emoji` (the one emoji Isabel should use, matched to the question, e.g. 🔋 energy, 🔥 motivation, 😮‍💨 stress — never leave it for her to pick), `photo_query` (2–5 words, a real, moody, specific scene, no faces as the subject) and `photo_alternates` (two more queries). The slider is optional; leave it out in a week where nothing fits naturally.
+  - No polls, no question boxes and no other `photo` or `card` frames.
+- Example: Reel 1 share (Tue morning) → Carousel 1 share (Wed morning) + slider (Wed morning) → Meme 1 share (Thu morning) → Text Card 1 share (Fri morning).
+- `best_time`: "Mornings, see each frame's day". `hypothesis` (e.g. what sharing each post the next morning should do to that post's reach compared with weeks it wasn't shared). No `ig_caption`, `fb_caption` or `hashtags`.
 - Never ask for anything identifying (names, workplaces, cities, photos).
 
-Isabel adds the stickers by hand in the Instagram app, so sticker frames leave the middle empty for them. She pastes poll results and any question-box answers into the Notion page "Zenie Story Answers"; a Sunday Action copies them to `social/story_answers.md` for the `you_told_us` carousel.
+Isabel adds the slider by hand in the Instagram app, so the slider frame leaves the middle empty for it. If she pastes slider results into the Notion page "Zenie Story Answers", a Sunday Action copies them to `social/story_answers.md`.
 
 ---
 
@@ -1001,14 +1004,14 @@ N. {prompt}
 ---
 ```
 
-Use the same shape for `## Text Card N — {theme}` (with `**Card ({card_style}):**` and the card's text or messages), `## Reel N — {theme}` (with `**Style:**`, the overlay text or quote, `**Footage search:**` broll_query and `**Add this sound in the app:**` audio_suggestion), and `## Story 1 — {theme}` (with each frame's text and the sticker to add, including the slider emoji and the question box's `sticker_text` written out as `Sticker text: "…"`, no captions). Write the feature frame as `Frame N (share live post: {feature_label}): open {feature_label} on @zenie.app → paper airplane → Add to story → type "{text}" above it`.
+Use the same shape for `## Text Card N — {theme}` (with `**Card ({card_style}):**` and the card's text or messages), `## Reel N — {theme}` (with `**Style:**`, the overlay text or quote, `**Footage search:**` broll_query and `**Add this sound in the app:**` audio_suggestion), and `## Story 1 — {theme}` (with each frame's text and the sticker to add, including the slider emoji and the question box's `sticker_text` written out as `Sticker text: "…"`, no captions). For Story 1, write one line per frame in posting order: a share as `{day}: share the live {feature_label} — open it on @zenie.app → paper airplane → Add to story → type "{text}" above it`, and the slider as `{day}, right after: slider frame "{text}" — add the slider sticker with {sticker_emoji}`.
 
 ### Week-at-a-glance (after the last post section, before the footer)
 
 ```
 ## This week's sequence
 
-{Mon Reel (Quarter-Life Check-In) · Tue Carousel · Wed Meme · Thu Text Card · Fri Repost · Sun Text Card or Quote (Sunday Scaries) · Story on Wed/Thu}
+{Mon Reel (Quarter-Life Check-In) · Tue Carousel · Wed Meme · Thu Text Card · Fri Repost · Sun Text Card or Quote (Sunday Scaries) · Story shares Tue–Fri mornings}
 
 {one line confirming every feed post is on its own day — CONTENT SCOPE §3}
 ```

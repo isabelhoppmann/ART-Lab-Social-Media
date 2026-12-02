@@ -27,7 +27,7 @@ def media_block(post):
     urls = post.get("media_urls") or ([post["media_url"]] if post.get("media_url") else [])
     files = [local_name(u) for u in urls]
     if post.get("skipped") or not files:
-        if t == "repost":
+        if t == "repost" or (post.get("nothing_to_render") and not post.get("skipped")):
             return ""
         why = esc(post.get("skip_reason") or "not rendered")
         return f'<p class="warn">⚠️ Not rendered: {why}</p>'
@@ -50,9 +50,10 @@ def notes(post):
             out.append(f'Footage: <a href="{esc(post["broll"]["page"])}" target="_blank">Pexels</a> (free to use, no credit needed).')
     if t == "story":
         for i, fr in enumerate(post.get("frames") or [], 1):
+            day = f"{esc(fr['day'])}: " if fr.get("day") else ""
             if (fr.get("kind") or "") == "feature":
                 lab = esc(fr.get("feature_label", ""))
-                out.append(f"Frame {i}: <b>share the live {lab}</b> (no image here). Open {lab} on @zenie.app, "
+                out.append(f"Frame {i} ({day.rstrip(': ') or 'any morning'}): <b>share the live {lab}</b> (no image here). Open {lab} on @zenie.app, "
                            f"tap the paper airplane, tap Add to story, and type \"{esc(fr.get('text', ''))}\" above it.")
                 continue
             st = (fr.get("sticker") or "").lower()
@@ -61,7 +62,7 @@ def notes(post):
                 extra = f' — options: {esc(" / ".join(opts))}' if opts else ""
                 if fr.get("sticker_emoji"):
                     extra += f" — use the {esc(fr['sticker_emoji'])} emoji"
-                out.append(f"Frame {i}: add a <b>{esc(st)}</b> sticker in the empty middle{extra}.")
+                out.append(f"Frame {i}{' (' + day.rstrip(': ') + ')' if day else ''}: add a <b>{esc(st)}</b> sticker in the empty middle{extra}.")
     if t == "repost":
         if post.get("url"):
             out.append(f'<a class="btn" href="{esc(post["url"])}" target="_blank">Watch the reel</a> · credit @{esc(post.get("creator", ""))}')

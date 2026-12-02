@@ -743,7 +743,7 @@ def main():
         ptype = (post.get("post_type") or "").strip().lower()
         if ptype not in HANDLED:
             continue
-        needs = bool(post.get("needs_render")) or not post.get("media_url")
+        needs = bool(post.get("needs_render")) or (not post.get("media_url") and not post.get("nothing_to_render"))
         if not needs:
             continue
         label = post.get("label", "")
@@ -753,7 +753,12 @@ def main():
         try:
             files = RENDERERS[ptype](post, week, n)
             post["media_urls"] = [cdn(f) for f in files]
-            post["media_url"] = post["media_urls"][0]
+            # A Story made only of "share the live post" frames has no images (Isabel, 2026-12-02).
+            post["media_url"] = post["media_urls"][0] if files else None
+            if files:
+                post.pop("nothing_to_render", None)
+            else:
+                post["nothing_to_render"] = True
             post["skipped"] = False
             post.pop("skip_reason", None)
             post["slack_posted"] = False
