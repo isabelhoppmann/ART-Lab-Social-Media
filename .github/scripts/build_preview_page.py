@@ -50,6 +50,11 @@ def notes(post):
             out.append(f'Footage: <a href="{esc(post["broll"]["page"])}" target="_blank">Pexels</a> (free to use, no credit needed).')
     if t == "story":
         for i, fr in enumerate(post.get("frames") or [], 1):
+            if (fr.get("kind") or "") == "feature":
+                lab = esc(fr.get("feature_label", ""))
+                out.append(f"Frame {i}: <b>share the live {lab}</b> (no image here). Open {lab} on @zenie.app, "
+                           f"tap the paper airplane, tap Add to story, and type \"{esc(fr.get('text', ''))}\" above it.")
+                continue
             st = (fr.get("sticker") or "").lower()
             if st:
                 opts = fr.get("sticker_options")

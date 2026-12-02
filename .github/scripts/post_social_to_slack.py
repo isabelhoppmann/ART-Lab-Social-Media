@@ -307,7 +307,10 @@ for post in posts:
                 if fr.get("sticker_emoji"):
                     st += f" (emoji: {fr['sticker_emoji']})"
                 if (fr.get("kind") or "") == "feature":
-                    st += f" _(shows {fr.get('feature_label', '')})_"
+                    lab = fr.get("feature_label", "")
+                    head += (f"{i}. *Share the live {lab}* (no image): open {lab} on @zenie.app → paper airplane → "
+                             f"Add to story → type \"{fr.get('text', '')}\" above it\n")
+                    continue
                 head += f"{i}. {fr.get('text', '')}{st}\n"
         comment = (f"{head}\n*IG:* {post.get('ig_caption', '') or '_(Story: no caption)_'}"
                    f"\n`{post.get('hashtags', '')}`{hypothesis_line(post)}")

@@ -451,7 +451,7 @@ def feature_frame(fr, week, seed, i):
 def render_story(post, week, n):
     """Story frames. Each frame has a `kind`:
        - "photo": full-bleed Pexels photo (photo_query) with short white text. Passive, or carries a sticker.
-       - "feature": shows one of this week's feed posts (feature_label) under a "New post" kicker. Passive.
+       - "feature": not rendered; Isabel shares the live post (feature_label) with "Add to story".
        - "card" (default, the old look): text on the lilac gradient. Used for a sticker frame without a photo.
        Stickers (poll / slider / question) are added by hand in the app; frames that have one keep the
        middle band empty for it."""
@@ -468,10 +468,12 @@ def render_story(post, week, n):
         img = None
         pad = 100
         if kind == "feature":
-            img = feature_frame(fr, week, seed, i)
-            if img is None:
-                print(f"  (feature frame {i}: no image for {fr.get('feature_label')!r}; using a text card)")
-                kind = "card"
+            # Not rendered (Isabel, 2026-12-02): she shares the live post with Instagram's
+            # "Add to story", so a mock-up would look wrong. The Slack handoff and preview
+            # page give her the steps and the line to type. Its file number is skipped so
+            # the other images keep their frame numbers.
+            fr["kind"] = "feature"
+            continue
         if kind == "photo":
             bg, meta = story_photo_bg(fr, week, post.get("label", ""), used_ids)
             if bg is not None:
