@@ -103,6 +103,106 @@ def find_briefing_email(token, today_str):
     return extract_plain_body(msg.get("payload", {}))
 
 
+# Canonical section order. The first four must always appear; BAY AREA is
+# optional and is left out when it has nothing in it.
+REQUIRED_SECTIONS = ["ROBOTICS & AI", "RESEARCH", "FUNDING & INVESTMENT", "COMPETITOR WATCH"]
+OPTIONAL_SECTIONS = ["BAY AREA"]
+EMPTY_SECTION_LINE = "- No qualifying items in the last 48 hours"
+BULLET_RE = re.compile(r"^\s*(?:[-•·*–—])\s+")
+SOURCE_RE = re.compile(r"^(?:sources?|link|url)\s*:\s*", re.IGNORECASE)
+URL_ONLY_RE = re.compile(r"^\(?<?https?://\S+>?\)?$")
+
+
+def _section_name(line):
+    """Return the canonical section name if this line is a section header in
+    any of the shapes the routine has produced ('=== RESEARCH ===', 'RESEARCH',
+    '## Research', '**RESEARCH:**', 'FUNDING AND INVESTMENT'), else None."""
+    core = line.strip().strip("=#*_: ").strip()
+    core = re.sub(r"\s+and\s+", " & ", core, flags=re.IGNORECASE).upper()
+    core = re.sub(r"\s+", " ", core)
+    if core in REQUIRED_SECTIONS or core in OPTIONAL_SECTIONS:
+        return core
+    m = re.match(r"^=== (.+) ===$", line.strip())
+    if m:  # a header we don't know: keep it as written
+        return m.group(1).strip()
+    return None
+
+
+def normalize(text, today):
+    """Repair the format slips the composing routine keeps making, so a briefing
+    with good content isn't thrown away over formatting.
+
+    It failed to publish on 2026-11-27 (two empty sections left out),
+    2026-11-30 and 2026-12-03 (wrong title line, plain section names instead of
+    '=== NAME ===', '•' bullets, separate 'Source:' lines). Each time the
+    content was fine and only the shape was off. This rewrites those near
+    misses into the exact shape post_to_slack.py reads. validate() still runs
+    afterwards, so a briefing with no recognizable sections is still rejected.
+
+    Returns (normalized_text, list_of_changes).
+    """
+    changes = []
+    lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+
+    keys_line = None
+    sections = {}  # name -> list of bullet lines, in first-seen order
+    current = None
+    for raw in lines:
+        line = raw.strip()
+        if not line:
+            continue
+        if line.startswith("#KEYS:"):
+            keys_line = line
+            continue
+        name = _section_name(line)
+        if name:
+            if line != f"=== {name} ===":
+                changes.append(f"header {line!r} -> '=== {name} ==='")
+            current = name
+            sections.setdefault(name, [])
+            continue
+        if current is None:
+            # Title, subtitle, note or greeting before the first section.
+            # The title is rebuilt from today's date below; the rest is dropped.
+            if "briefing" not in line.lower():
+                changes.append(f"dropped line before first section: {line!r}")
+            continue
+        body = sections[current]
+        stripped = BULLET_RE.sub("", line)
+        if SOURCE_RE.match(stripped) or URL_ONLY_RE.match(stripped):
+            url = SOURCE_RE.sub("", stripped).strip("()<>")
+            if body:
+                body[-1] = f"{body[-1]} {url}"
+                changes.append(f"moved {url!r} onto the bullet above it")
+            continue
+        if not line.startswith("- "):
+            changes.append(f"bullet {line[:40]!r}... -> '- '")
+        body.append("- " + stripped)
+
+    title = f"Morning Briefing {today:%B} {today.day}, {today.year}"
+    first = next((l.strip() for l in lines if l.strip()), "")
+    if first != title:
+        changes.append(f"title {first!r} -> {title!r}")
+
+    out = [title]
+    known = REQUIRED_SECTIONS + OPTIONAL_SECTIONS
+    if sections:  # with no sections at all, leave it for validate() to reject
+        for name in REQUIRED_SECTIONS:
+            body = sections.get(name) or []
+            if not body:
+                body = [EMPTY_SECTION_LINE]
+                changes.append(f"added empty section {name}")
+            out.append(f"=== {name} ===")
+            out.extend(body)
+        for name in OPTIONAL_SECTIONS + [n for n in sections if n not in known]:
+            if sections.get(name):
+                out.append(f"=== {name} ===")
+                out.extend(sections[name])
+    if keys_line is not None:
+        out.append(keys_line)
+    return "\n".join(out), changes
+
+
 def validate(text):
     """Guardrail: only a well-formed briefing may reach Slack."""
     if not text:
@@ -182,13 +282,16 @@ def main():
         )
         return 1
 
-    text = body.strip()
-    text = re.sub(r"^Title:\s*", "", text)
-    # Defensive: drop any greeting/preamble before the title line.
-    idx = text.find("Morning Briefing")
-    if idx > 0:
-        text = text[idx:]
-    text = text.strip()
+    text, changes = normalize(body.strip(), now.date())
+    if changes:
+        print(f"Normalized the briefing format ({len(changes)} fixes):")
+        for c in changes:
+            print(f"  - {c}")
+    no_link = [l for l in text.splitlines()
+               if l.startswith("- ") and "http" not in l and "No qualifying" not in l
+               and "No significant" not in l]
+    if no_link:
+        print(f"WARNING: {len(no_link)} bullet(s) have no link; publishing anyway.")
 
     err = validate(text)
     if err:
