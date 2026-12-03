@@ -1,0 +1,13 @@
+Morning Briefing December 3, 2026
+=== ROBOTICS & AI ===
+- NVIDIA CEO Jensen Huang testifies before the Senate Banking Committee on export controls today at 10 a.m. ET, and his prepared remarks say he "did not see clearly enough, until recently, Nvidia's place in geopolitics." https://www.google.com/url?q=https://thehill.com/policy/technology/6256046-jensen-huang-senate-banking-committee-testimony/&source=gmail&ust=1796399654449000&sa=E
+- Amazon announced Ergo at re:Invent on Dec 1, its first internally developed open-weight model, a 1.1-trillion-parameter mixture-of-experts model built for coding and long-horizon agent tasks. https://www.google.com/url?q=https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/&source=gmail&ust=1796399654449000&sa=E
+=== RESEARCH ===
+- Mohsen Kaboli posted a review on arXiv on Dec 1 that connects tactile sensing, embodied learning, and foundation and world models for robotic manipulation. https://www.google.com/url?q=https://arxiv.org/abs/2612.00636&source=gmail&ust=1796399654449000&sa=E
+=== FUNDING & INVESTMENT ===
+- No qualifying items in the last 48 hours
+=== COMPETITOR WATCH ===
+- Enchanted Tools, the Paris maker of the Mirokaï service robot founded by Pepper and NAO developer Jérôme Monceaux, entered judicial liquidation on Dec 2 after failing to close a funding round, with bids from buyers due Dec 11. https://www.google.com/url?q=https://www.therobotreport.com/enchanted-tools-enters-liquidation-seeks-buyer/&source=gmail&ust=1796399654449000&sa=E
+=== BAY AREA ===
+- SFMOMA's 2026 SECA Art Award exhibition, featuring Bay Area artists CrossLypka, Em Kettner and Chanell Stone, opens Dec 12 and runs through May 30, 2027. https://www.google.com/url?q=https://www.sfmoma.org/press-release/three-artists-win-sfmomas-2026-seca-art-award/&source=gmail&ust=1796399654449000&sa=E
+#KEYS: nvidia-huang-senate-testimony, amazon-ergo, physical-ai-touch-review, enchanted-tools-liquidation, sfmoma-seca-art-award-dec2026
