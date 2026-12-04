@@ -1,0 +1,14 @@
+Morning Briefing December 4, 2026
+=== ROBOTICS & AI ===
+- NVIDIA shares fell 3.9% in early December 4 trading after reports emerged that the company's chief legal officer provided congressional testimony conflicting with CEO Jensen Huang's account on chip export controls at a Senate Banking Committee hearing. https://www.investing.com/news/stock-market-news/why-is-nvidia-stock-sliding-today-93CH-5066810
+- The Wall Street Journal reported December 4 that OpenAI missed its internal fourth-quarter revenue target by roughly 20%, ending November with about $50 billion in annualized revenue, triggering a global selloff in AI stocks. https://www.bloomberg.com/news/articles/2026-12-04/openai-is-falling-behind-internal-revenue-target-wsj-says
+- At Tesla's annual shareholder meeting on December 3, CEO Elon Musk said the company will deliver a first batch of Cybercab robotaxis this month in Austin, partly to win a $30,000 bet with YouTuber Marques Brownlee, and projected Optimus robots could represent up to 80% of Tesla's future revenue. https://www.notateslaapp.com/news/5118/how-to-watch-teslas-2026-shareholder-meeting
+- Nine technology companies including Amazon, Anthropic, Apple, Google, Meta, Microsoft, OpenAI, Cloudflare, and Oracle issued a joint statement on December 2 backing the U.S. National Security Agency's guidance for organizations to migrate to NIST post-quantum cryptography standards. https://www.anthropic.com/news/joint-statement-post-quantum-cryptography
+=== RESEARCH ===
+- Replay and Reinforce (arXiv:2612.02847, submitted December 3) proposes learning contact-rich robot manipulation from a single demonstration instead of large datasets. https://arxiv.org/abs/2612.02847
+- 3D Manipulation Sketches Make Robot Data Generation Controllable (arXiv:2612.01057, submitted December 1) introduces coarse planar object proxies and a hand-motion sphere to generate controllable robot manipulation training data. https://arxiv.org/abs/2612.01057
+=== FUNDING & INVESTMENT ===
+- AI coding agent startup Cognition raised more than $3 billion at a $78 billion valuation, announced December 3, led by Avenir, Founders Fund, General Catalyst, Khosla Ventures, and Lightspeed, bringing its 2026 total above $6 billion. https://www.bloomberg.com/news/articles/2026-12-03/ai-coding-startup-cognition-valued-at-78-billion-in-new-round
+=== COMPETITOR WATCH ===
+- No significant competitor activity in the last 48 hours
+#KEYS: nvidia-testimony-aftermath, openai-revenue-miss, tesla-cybercab-deliveries, tech-postquantum-nsa-statement, replay-reinforce-manipulation, 3d-manipulation-sketches-data-gen, cognition-funding-3b
