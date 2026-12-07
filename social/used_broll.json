@@ -82,6 +82,25 @@
       "week": "2026-11-30",
       "label": "Story 1",
       "kind": "story_photo"
+    },
+    {
+      "id": 39425781,
+      "page": "https://www.pexels.com/video/cozy-evening-writing-scene-with-laptop-39425781/",
+      "week": "2026-12-07",
+      "label": "Reel 1"
+    },
+    {
+      "id": 14324983,
+      "page": "https://www.pexels.com/video/lighted-candle-on-concrete-wall-14324983/",
+      "week": "2026-12-07",
+      "label": "Reel 2"
+    },
+    {
+      "id": 6117267,
+      "page": "https://www.pexels.com/photo/christmas-lights-on-christmas-tree-6117267/",
+      "week": "2026-12-07",
+      "label": "Story 1",
+      "kind": "story_photo"
     }
   ]
 }
