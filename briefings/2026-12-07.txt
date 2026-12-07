@@ -1,0 +1,16 @@
+Morning Briefing December 7, 2026
+=== ROBOTICS & AI ===
+- Nvidia delayed its quarterly 10-Q SEC filing after its board found material weaknesses in internal controls tied to CEO Jensen Huang's governance probe, sending shares down 7.8% on December 4. https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html
+- Tesla and SpaceX ended merger talks on December 7, with both companies' special committees unable to agree on valuation, sending Tesla shares down 12% and unwinding what would have been the largest corporate combination in history. https://www.nbcnews.com/business/corporations/tesla-spacex-end-merger-talks-largest-deal-time-rcna613248
+- Kawasaki Heavy Industries began a five-day eldercare trial of its Home LEO social robot at a Kobe residential care home on December 7, targeting a fiscal 2028 commercial launch. https://jp.ibtimes.com/kawasaki-heavy-industries-tests-home-leo-robot-eldercare-105427
+- Spirit AI released Spirit v1.8, an open-source embodied AI foundation model that matched its predecessor's prediction error using a tenth of the training data, on December 7. https://roboticsandautomationnews.com/2026/12/07/spirit-ai-releases-open-source-model-to-improve-robot-learning-efficiency/108208/
+=== RESEARCH ===
+- A December 3 IEEE Robotics and Automation Letters paper (arXiv:2612.05844) introduces REMA, which builds a manifold from successful robot demonstrations to downweight failed trajectories, cutting human interventions in live-robot RL from 60.8% to 29.9% and raising autonomous success from 62.5% to 80.6%. https://arxiv.org/abs/2612.05844v1
+=== FUNDING & INVESTMENT ===
+- Cenotian, a startup building AI-powered underwriting and financing infrastructure for industrial robotics projects, raised $48 million in pre-seed funding led by Plural, announced December 3, 2026. https://roboticsandautomationnews.com/2026/12/03/cenotian-raises-48-million-to-finance-industrial-robotics-and-automation-projects/107994/
+- TerraFirma, an Austin construction robotics company running autonomous heavy equipment for earthworks, raised $290 million in a Series B led by Felicis at a $2.9 billion valuation, announced December 1, 2026. https://techstartups.com/2026/12/02/startup-funding-news-today-december-2-2026-augment-captura-terrafirma-eon-refeyn-kernel-more/
+=== COMPETITOR WATCH ===
+- Asylon Robotics will deploy Agility Robotics' Digit humanoid for autonomous aircraft inspections at Robins Air Force Base under an 18-month SBIR Phase II contract, targeting up to 50% faster inspection times, announced December 3, 2026. https://www.therobotreport.com/u-s-air-force-to-test-agilitys-digit-humanoid-in-aircraft-inspections/
+=== BAY AREA ===
+- Building Outlaws: How to Retreat, Rebuild, and Reconnect, a new SFMOMA exhibition about architecture and craft featuring an immersive geodesic dome by Berkeley's Girls Garage, opens December 19 and runs through January 2, 2028; tickets at tickets.sfmoma.org. https://www.sfmoma.org/press-release/sfmomas-2026-27-exhibitions-highlight-fashion-korean-modern-art-and-northern-california-craft/
+#KEYS: nvidia-10q-delay, tesla-spacex-merger-collapse, kawasaki-home-leo-trial, spirit-ai-v18-open-source, online-rl-manifold-alignment-arxiv, cenotian-preseed, terrafirma-series-b, agility-air-force-digit, sfmoma-building-outlaws-2026
