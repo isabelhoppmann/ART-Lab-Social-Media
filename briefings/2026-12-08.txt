@@ -1,0 +1,16 @@
+Morning Briefing December 8, 2026
+=== ROBOTICS & AI ===
+- Nvidia shares fell more than 5% on December 7 after a Delaware Chancery Court shareholder lawsuit alleged the board breached its fiduciary duty by reinstating CEO Jensen Huang 11 days after his November 12 resignation, as reports confirmed Nvidia made a non-public agreement with Chinese regulators in 2020 not to onshore acquired Mellanox technology. https://finance.yahoo.com/technology/article/nvidias-secret-agreement-shareholder-lawsuit-send-stock-lower-211322549.html
+- Anthropic CEO Dario Amodei said December 7 he would support a global AI pause only if China joins, calling a unilateral U.S. halt counterproductive and advocating instead for stronger chip export controls and anti-distillation measures. https://www.foxbusiness.com/fox-news-tech/anthropic-ceo-backs-ai-pause-one-condition
+- Google and Samsung's Gemini-powered Intelligent Eyewear launches December 10 in the U.S. and South Korea, starting at $449, in 30 styles from Gentle Monster and Warby Parker. https://shattered.io/google-samsung-ai-glasses-dec-10-us-korea-449-phone-compatibility-dec-7/
+- AMD acquired Warsaw-based robotics simulation developer Robotec.ai on December 7, adding its hardware-neutral RoSi digital-twin and simulation platform to AMD's physical AI stack. https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/
+=== RESEARCH ===
+- NeuRobot (arXiv:2612.10197, submitted December 7) gives robots a fully autonomous practice loop — propose a task, act, verify outcome, refine policy — reporting a 34.5% relative improvement in pi-0.5 manipulation success across eight tasks on a real robot. https://arxiv.org/abs/2612.10197
+- VM-VLA (arXiv:2612.10381, submitted December 7, accepted AAAI 2027) uses novel views from a 3D foundation model during training to produce a monocular VLA that stays robust to camera-viewpoint shifts at inference without added complexity. https://arxiv.org/abs/2612.10381
+=== FUNDING & INVESTMENT ===
+- Burro raised a $30 million Series C on December 8, led by Capri Ventures and Catalyst Investors, for its fleet of outdoor autonomous robots deployed at more than 800 farms and industrial sites across 17 countries. https://siliconangle.com/2026/12/08/agricultural-and-industrial-robotics-firm-burro-bags-30m-in-funding/
+=== COMPETITOR WATCH ===
+- No significant competitor activity in the last 48 hours
+=== BAY AREA ===
+- Azzedine Alaia: Sculpting Fashion, the first major U.S. retrospective of the legendary couturier, is on view at the Legion of Honor through April 11, 2027, featuring 80 garments including pieces worn by Tina Turner, Grace Jones, and Rihanna. https://www.kqed.org/arts/13995905/azzedine-alaia-sculpting-fashion-legion-of-honor-tina-turner
+#KEYS: nvidia-shareholder-lawsuit, anthropic-ai-pause, google-samsung-ai-glasses, amd-robotec-ai, neurobot-self-discovery, vm-vla-viewpoint-robust, burro-series-c, alaia-legion-honor-sf
