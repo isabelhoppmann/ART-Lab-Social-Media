@@ -1,8 +1,8 @@
 """Copy Isabel's hand-entered weekly Story numbers from Notion into the repo.
 
-Each week has one "Story 1 — <date>" row in Zenie Posts. Isabel fills in
-"Avg Views per Story" and "Story Interactions (week total)" from Instagram
-Insights. The drafting routine can't safely call Notion before it emails the
+Each week has one "Story 1 — <date>" row in Zenie Posts. Isabel types each
+Story's views into "Views per Story" (a formula turns them into "Avg Views per
+Story") and fills in "Story Interactions (week total)" from Instagram Insights. The drafting routine can't safely call Notion before it emails the
 week's bundle (a hanging MCP call has killed runs before), so this Sunday step
 writes the numbers to reports/story_numbers.json, which the routine reads from
 the public repo in Step 0. Never fails the workflow.
@@ -33,7 +33,8 @@ def main():
     for row in rows:
         p = row.get("properties", {})
         week = ((p.get("Week") or {}).get("date") or {}).get("start")
-        views = (p.get(VIEWS) or {}).get("number")
+        v = p.get(VIEWS) or {}
+        views = (v.get("formula") or {}).get("number") if v.get("type") == "formula" else v.get("number")
         inter = (p.get(INTER) or {}).get("number")
         if week and (views is not None or inter is not None):
             weeks.append({"week": week, "avg_views_per_story": views, "interactions_week_total": inter})
