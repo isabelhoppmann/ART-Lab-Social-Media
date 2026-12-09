@@ -870,6 +870,15 @@ Fields:
 
 Isabel adds the slider by hand in the Instagram app, so the slider frame leaves the middle empty for it. If she pastes slider results into the Notion page "Zenie Story Answers", a Sunday Action copies them to `social/story_answers.md`.
 
+### Story numbers: read the trend, never the single Story (added 2026-12-08, Isabel)
+
+Isabel fills in two number columns by hand on the `Story 1` rows of the Zenie Posts database: **Story Views** and **Story Interactions** (sticker taps, replies, shares, profile visits). At Zenie's current Story audience, the gap between two Stories is mostly noise. One Story seen by a few more people than another is not better and must not be treated as better.
+
+- **Best-effort read, like Step 6:** after the bundle email is sent, you may look up the last 4–6 weeks of `Story 1 — [DATE]` rows with `notion-search` / `notion-fetch` (not `notion-query-data-sources`, which is gated). Give it at most ~30 seconds total; if it is slow or the cells are empty, skip it. Never write to these columns.
+- **Only report direction across weeks:** are Story views broadly rising, flat or falling over the last month, and has anyone interacted at all? Put that in one line of the Performance Brief (e.g. "Story views roughly flat at ~40/frame over 4 weeks; still no interactions"). If fewer than 4 weeks have numbers, write "Not enough Story data yet."
+- **Never rank individual Stories, share lines or days against each other**, and never credit or blame a share line, emoji or day for a small difference. Do not change what you write for Stories because of one week's numbers.
+- **Nothing here changes the Story plan by itself.** Bringing back polls or question boxes is Isabel's call. At most, if views have clearly risen for several weeks in a row, say so in the brief so she can decide.
+
 ---
 
 ## Step 2D: Build `zenie_drafts.md` from FINAL STATE (do NOT write earlier)
