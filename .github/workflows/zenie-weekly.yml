@@ -152,6 +152,14 @@ jobs:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
         run: python3 .github/scripts/score_outcomes.py
 
+      # Copies Isabel's hand-entered weekly Story numbers from Notion into
+      # reports/story_numbers.json for the drafting routine. Never fails the run.
+      - name: Export weekly Story numbers
+        continue-on-error: true
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: python3 .github/scripts/export_story_numbers.py
+
       - name: Commit and push report
         run: |
           git config user.name  "Zenie Agent"
