@@ -1,0 +1,16 @@
+Morning Briefing December 9, 2026
+=== ROBOTICS & AI ===
+- DOJ unsealed a superseding indictment Dec 8 charging Shuwei "Sam" Shao and two others with conspiring to divert more than $2.5 billion in Nvidia AI servers to China through shell company Megaspeed. https://www.cbsnews.com/news/chinese-executive-indictment-megaspeed-diverting-chips-china/
+- Microsoft president Brad Smith declared at a Washington DC forum Dec 8 that humanity has collectively "lost control" of the AI it created and called on Congress to pass binding safeguards legislation within the first half of 2027. https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety
+- Startup 1HMX launched Nexus in private beta Dec 8, a physics-rich embodiment engine that converts small batches of biomechanically accurate human demonstrations into large multimodal datasets for training humanoid robots. https://www.therobotreport.com/why-biomechanical-accuracy-matters-more-than-photorealism-in-humanoid-training/
+- Niantic Spatial released Vega Dec 8, a 3D foundation model that builds updatable metric-scale maps from images, drones, and sensor data, targeting robotics, construction, and smart cities, with early API access open and general availability in January 2027. https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/
+=== RESEARCH ===
+- TouchCompass (arXiv 2612.13532, Dec 8) introduces the TouchAtlas dataset of 32,000 multimodal manipulation trajectories across 105 tasks and a hierarchical visuo-tactile VLA that fuses touch at three timescales, scoring 73.75 average task success versus 50.75 for the best prior baseline. https://arxiv.org/abs/2612.13532
+- Forget-Me-Not (arXiv 2612.12774, Dec 8) adds a Transformer-XL long-horizon visual memory to the Unitree G1 humanoid control stack, letting the robot retrace paths across stepping stones it can no longer see, significantly reducing horizontal drift over 10-minute motion sequences. https://arxiv.org/abs/2612.12774
+=== FUNDING & INVESTMENT ===
+- Robot training-data startup Mecka AI raised a $126M Series C led by Lightspeed at a $1.4B valuation Dec 8, just two months after its previous round. https://techcrunch.com/2026/12/08/robotics-startup-mecka-raises-126m-at-1-4b-valuation-just-2-months-after-last-round/
+=== COMPETITOR WATCH ===
+- No new activity from tracked competitors in the last 48 hours.
+=== BAY AREA ===
+- No upcoming events with confirmed dates on official sites this week.
+#KEYS: nvidia-megaspeed-ceo-indictment, microsoft-smith-ai-control, 1hmx-nexus-training, niantic-vega-3d-robotics, touchatlas-touchcompass, forget-me-not-humanoid-memory, mecka-series-c
