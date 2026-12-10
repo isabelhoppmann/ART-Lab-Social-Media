@@ -1,0 +1,15 @@
+Morning Briefing December 10, 2026
+=== ROBOTICS & AI ===
+- NVIDIA CEO Jensen Huang testified before the House Intelligence Committee in a classified hearing on December 10, his latest congressional appearance this month, as lawmakers probed concerns that advanced Nvidia chips were diverted to China and his relationship with an alleged Chinese spy. https://abcnews.com/Politics/nvidia-ceo-jensen-huang-returning-house-classified-hearing/story?id=138757435
+- Apple is targeting a 2027 launch for a higher-end HomeView with a roughly 9-inch display on a motorized arm that rotates 360 degrees, priced up to $1,000, with a potential preview at WWDC, per Bloomberg's December 8 report. https://www.macrumors.com/2026/12/08/robot-homeview-2027-launch/
+- Samsung Intelligent Eyewear went on sale today in the U.S. and South Korea starting at $395 for Warby Parker frames, with Gemini built in and a 12MP camera that automatically redacts bystanders' faces before answering visual queries. https://pokde.net/gadget/wearable/samsung-intelligent-eyewear-dec-launch
+- Reflection Robotics launched RM-1 on December 9, a robot foundation model for precision electronics manufacturing that learns to place and screw circuit boards after a brief demonstration with sub-millimeter accuracy. https://techcrunch.com/2026/12/09/reflection-robotics-new-model-aims-to-one-shot-electronics-manufacturing/
+=== RESEARCH ===
+- RoboWorld100 (arXiv:2612.11069, December 7) introduces a benchmark and framework for training and evaluating robot world models from diverse human play data, covering more than 100 task-platform settings across real and simulated environments. https://arxiv.org/abs/2612.11069
+- Agentic Hill Climbing (arXiv:2612.05579, December 3) improves a robot policy at test time by having an AI agent build a simulator, find corrections to policy failures, and hand the refined policy to the real robot for deployment without the agent. https://arxiv.org/abs/2612.05579
+=== FUNDING & INVESTMENT ===
+- World Mechanics, a San Francisco interpretability-research company studying the internal structure of neural networks that control robots, launched December 9 with a $30 million pre-seed round led by a16z. https://techcrunch.com/2026/12/09/world-mechanics-launches-with-30-million-to-peer-inside-the-ai-that-powers-robots/
+- Slip Robotics raised a $60 million Series C led by Event Horizon Capital, announced December 10, to expand its autonomous dock-loading robots that handle freight at loading docks. https://wisevoter.com/world/us/ga/atlanta/2026/12/10/slip-robotics-raises-60-million-series-c
+=== COMPETITOR WATCH ===
+- No significant competitor activity in the last 48 hours
+#KEYS: nvidia-huang-classified-hearing, apple-homeview-2027, google-samsung-ai-glasses, reflection-robotics-rm1, roboworld100-world-models, agentic-hill-climbing, world-mechanics-preseed, slip-robotics-series-c
