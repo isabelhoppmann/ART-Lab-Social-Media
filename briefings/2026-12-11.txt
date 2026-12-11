@@ -1,0 +1,14 @@
+Morning Briefing December 11, 2026
+=== ROBOTICS & AI ===
+- NVIDIA announced in prepared remarks to a closed House Intelligence Committee hearing on December 10 that it will retain ownership of AI computer systems sold to regional cloud providers, with Vera Rubin chips available only under this new framework to curb chip diversion. https://www.thebrief.news/en/standard/article/52526/nvidia-says-it-will-keep-ownership-of-systems-sold-to-regional-cloud-providers
+- The FDA approved Neuralink's LINK Pivotal Study on December 9, allowing participants with the N1 brain implant to use a robotic arm independently at home rather than only in supervised clinical sessions. https://www.therobotreport.com/inside-neuralinks-brain-controlled-robot-arm/
+- Teradyne Robotics filed patent infringement claims against Shenzhen Dobot and three European distributors before the Unified Patent Court in Copenhagen, alleging cobot arms infringe two Universal Robots patents in a case that could affect cobot sales across 17 EU states. https://www.therobotreport.com/teradyne-robotics-sues-chinas-dobot-over-cobot-patents/
+=== RESEARCH ===
+- Live Imitation (arXiv:2612.16126, December 10) trains a robot manipulation policy from scratch in real time alongside human corrections, reaching 88-100% success on seven of nine bimanual tasks within 17-40 minutes of robot power-on with no prior demonstrations. https://arxiv.org/abs/2612.16126
+=== FUNDING & INVESTMENT ===
+- Black Forest Labs acquired Zurich-based mimic robotics in a nine-figure deal, announced December 10, creating Black Forest Labs Robotics to build general-purpose robot foundation models for industrial deployment. https://www.therobotreport.com/black-forest-labs-acquires-mimic-robotics/
+=== COMPETITOR WATCH ===
+- No significant competitor activity in the last 48 hours
+=== BAY AREA ===
+- Root Division's annual Artist Fair takes place Saturday, December 12, noon to 5 p.m. at 1131 Mission Street in San Francisco, with free admission. https://rootdivision.org/events/event/artistfair/
+#KEYS: nvidia-cloud-ownership-plan, neuralink-link-pivotal-study, teradyne-dobot-upe-suit, live-imitation-robot-learning, black-forest-labs-mimic, root-division-artist-fair-2026
