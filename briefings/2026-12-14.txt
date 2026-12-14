@@ -1,0 +1,12 @@
+Morning Briefing December 14, 2026
+=== ROBOTICS & AI ===
+- OpenAI released GPT-6.3 Astra on December 11, its new flagship model with native audio and video understanding and a persistent mode that can work autonomously on a single task for more than 24 hours, rolling out to Plus, Pro, Business, Enterprise, and Edu users at API pricing unchanged from its predecessor at $8 per million input tokens. https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html
+- LG Electronics became the first robotics company to earn UL Solutions' UL 3115 AI safety certification on December 14, covering the vision-language-action model in its CLOiD humanoid and the processes used to develop and operate it, based on data from an ongoing pilot at its Tennessee washing machine plant. https://en.sedaily.com/business/2026/12/14/lg-electronics-wins-first-ai-safety-certification-for-robots
+=== RESEARCH ===
+- MiDiVLA (arXiv:2612.16918, December 10) pretrains VLA models on unlabeled internet videos using multi-scale decoupled latent actions with a degeneration constraint, then fine-tunes on limited robot data, raising SimplerEnv average success from 52.1% to 64.6% and real Franka task success from 38.7% to 61.7%. https://arxiv.org/abs/2612.16918
+=== FUNDING & INVESTMENT ===
+- White Circle raised a $60 million Series A led by DST Global Partners at a $500 million valuation, announced December 14, to build an independent control layer that monitors AI agent behavior and enforces safety policies across prompts, model replies, files, and agent workflows. https://theaiinsider.tech/2026/12/14/white-circle-raises-60m-series-a-to-build-a-control-layer-for-ai-agents
+=== COMPETITOR WATCH ===
+- WIRobotics unveiled its ALLEX-02 wheeled humanoid on December 14, a 180 cm, 52-degree-of-freedom mobile robot that adjusts its height from floor level to above 2 meters and will debut at CES 2027 in January; Korean market delivery begins in 2027 with U.S. upper-body research platforms to follow. https://en.sedaily.com/business/2026/12/14/wirobotics-unveils-wheeled-humanoid-robot
+- Matic teased a new home robot with arms on December 12, calling it "A helping hand" and building on its indoor navigation platform, with the company planning a spring 2027 launch and asking fans to suggest a name. https://9to5mac.com/2026/12/12/matic-home-robot-spring-2027/
+#KEYS: openai-gpt63-astra, lg-vla-ul3115-cert, midivla-internet-video-pretrain, white-circle-series-a-2026, wirobotics-allex02-ces, matic-home-robot-2027
