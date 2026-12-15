@@ -1,0 +1,13 @@
+Morning Briefing December 15, 2026
+=== ROBOTICS & AI ===
+- Nvidia halted China shipments of four export-compliant AI chips — including the L20, RTX Pro 5000, and RTX Pro 6000D — on December 15, reversing its strategy of maximizing China sales amid bipartisan U.S. scrutiny over alleged chip diversion. https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html
+- Kodiak AI launched daily commercial driverless long-haul trucking for Inter IKEA Group on December 14, running trucks with no one in the cab between Dallas and Houston; the first cabless run was December 5. https://finance.yahoo.com/technology/ai/articles/kodiak-ai-launches-daily-commercial-220000337.html
+- A TechCrunch analysis published December 15 found that Tuesday Labs' Voxel home robot — $20,000, delivery 2028 — cannot yet perform household chores, Figure AI's best home task (bed-making) succeeded only 67% of the time, and no current home robot is ready for unassisted daily use. https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/
+=== RESEARCH ===
+- Collective Robot Learning through Shared Motor Experience (arXiv:2612.22644, December 14) proposes federated co-training that shares encoded motor data — not camera images — across heterogeneous robot fleets, outperforming standard federated baselines on LIBERO, RoboCasa365, and real-world manipulation tests. https://arxiv.org/abs/2612.22644
+- CP-VLA (arXiv:2612.22363, December 14) prunes visual tokens in a vision-language-action model at inference time using video-coding priors from HEVC streams, achieving a training-free 1.81× speedup on OpenVLA-OFT while maintaining task success rates. https://arxiv.org/abs/2612.22363
+=== FUNDING & INVESTMENT ===
+- Aktoria Robotics, a San Francisco startup that collects teleoperation training data from mobile manipulators and humanoid robots, raised a $6 million seed round led by Accel with Y Combinator participating, announced December 15. https://bytebrief.ai/article/5a1367f3852b4e59d13dc7f6ba853fd2f61e048adae5cea05f4292e3fb0747db
+=== COMPETITOR WATCH ===
+- Bloomberg's Mark Gurman reported December 14 that Apple plans four AI-powered hardware launches beyond its HomeView hub: smart glasses with Siri vision, camera-equipped AirPods, a tabletop robot that tracks users, and a home security hub; no release dates were given. https://macdailynews.com/2026/12/14/apple-reportedly-plans-four-new-ai-powered-hardware-launches-following-homeview-debut
+#KEYS: nvidia-china-chip-halt, kodiak-driverless-ikea-launch, tuesday-labs-voxel, collective-robot-learning-shared-motor, cp-vla-video-coding, aktoria-robotics-seed, apple-four-ai-hardware-2027
