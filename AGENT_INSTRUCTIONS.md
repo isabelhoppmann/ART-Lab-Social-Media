@@ -43,7 +43,7 @@ Zenie is a journaling app. Every post must be about journaling, self-reflection,
 - **Work:** the job you're not sure about, Sunday dread, a boss who drains you, wanting to quit, imposter feelings, comparing your career to people from school.
 - **Relationships:** dating, situationships, breakups, friendships that change or fade quietly, family, living with roommates or partners.
 - **The future:** not knowing what you want, feeling behind, moving cities, the five-year plan, money worries in general terms.
-The post just has to land on the reflection (a prompt), not stop at the joke.
+The two prompt posts (CONTENT SCOPE §2) land on a reflection prompt. The send-first posts may stop at the joke (changed 2026-12-15), as long as the joke is about one of these situations and the inner life around it, not about wellness or productivity.
 
 **"Things no one told you in your twenties" tips are allowed** (Isabel's rule, 2026-11-05) — small, friend-to-friend fixes for adult life, like clear nail polish stopping a run in your tights, putting your own name in your phone as "In case of emergency", or that you can just ask HR what your benefits cover. They belong in the `things_no_one_told_you` carousel, mixed with emotional truths, and the post still ends on a journaling prompt. The line: a tip is a one-off small fix shared like a friend would. A system, routine, schedule or optimization is productivity, and stays out.
 
