@@ -1,13 +1,15 @@
 {
-  "version": 3,
-  "updated": "2026-11-05",
+  "version": 4,
+  "updated": "2026-12-15",
   "account": "zenie",
   "what_this_is": "Proven post formats for Zenie ONLY. Each account has its own cohort, its own formats and its own weekly review — nothing is shared with ART Lab, because the niches do not transfer. The agent fetches this file every run and assigns one format_slug per post; that slug flows into review-state, into the post's Notion row, and into the Sunday scorer, which rolls outcomes up BY FORMAT. The format-level roll-up is the only level anyone should act on.",
   "hard_rules": [
     "Borrow STRUCTURE, never AESTHETIC. Post shape, caption order, line length, what occupies the first line and how the ask is placed are all fair to copy. Voice, phrasing, colour, typography and visual identity are not — copying those produces another account in a category that already has plenty.",
     "No AI-generated imagery. Using a model to find a pattern across posts is research; using one to make the picture is not allowed.",
-    "The prompt rule is universal, not a format. EVERY Zenie feed post delivers one complete journaling prompt before any CTA (CONTENT SCOPE §2): in the caption for every type, and also as the last slide of a Carousel. A Story's poll or question IS its prompt.",
-    "Formats added 2026-11-05 are marked \"new_2026_11\": true. They are priors from what the cohort and the wider niche visibly do, not measurements. Say so in the hypothesis the first few times each one runs."
+    "The prompt rule changed 2026-12-15. A journaling prompt now goes on exactly TWO feed posts a week: the Tuesday Carousel (last slide + caption) and the Sunday Scaries post. Every other feed post is built to be SENT: it ends on a send line or nothing, never on a journaling question. Reason: every post ending on 'journal on this' made the feed read as one template and asked for an action Instagram doesn't reward; sends do (CONTENT SCOPE §2).",
+    "Formats added 2026-11-05 are marked \"new_2026_11\": true. They are priors from what the cohort and the wider niche visibly do, not measurements. Say so in the hypothesis the first few times each one runs.",
+    "Originality (added 2026-12-15). Instagram cuts non-follower reach for accounts that post others' content, judged over a rolling month and applied to photos and carousels as well as Reels since April 2026. So Zenie posts NO reposts, and at most ONE library meme clip (other people's footage) a week. Everything else is Zenie's own text, design and stock footage.",
+    "Formats added 2026-12-15 are marked \"new_2026_12\": true. They come from trend reports for December 2026, not from Zenie's own numbers. Say so in the hypothesis the first few times each one runs."
   ],
   "cohort": {
     "source": "Researched 2026-08-27. 22 accounts in the journaling / self-reflection / relatable-women niche.",
@@ -152,7 +154,7 @@
   "asset_banks": {
     "media": "repo :: meme_library/clips (vetted, no-repeat via meme_library/used.json)",
     "copy": "written fresh each week by the drafting agent",
-    "how": "Quote images render on the runner; memes render from a library clip plus an overlay; reposts carry someone else's reel."
+    "how": "Quote images, text cards, carousels and Reels render on the runner; memes render from a library clip plus an overlay (max one a week). No reposts since 2026-12-15."
   },
   "formats": [
     {
@@ -253,7 +255,6 @@
       "slug": "confession_then_turn",
       "name": "Confession, then the turn",
       "post_types": [
-        "Repost",
         "Meme"
       ],
       "structure": "A first-person admission of something slightly embarrassing or unresolved, then the reframe. Long caption. The turn arrives late and is never triumphant.",
@@ -265,7 +266,7 @@
         "@stillbloomingme"
       ],
       "evidence": "@thebirdspapaya at 2.5M is built almost entirely on this; its bio reads 'stories eat first'.",
-      "notes": "The natural home for reposts — credit the creator, tell the honest version underneath, then the prompt."
+      "notes": "Reposts were dropped 2026-12-15 (originality penalty). Use this shape for the meme's caption only."
     },
     {
       "slug": "catalogue_plate",
@@ -401,6 +402,104 @@
       "proven_by": [],
       "evidence": "Not verified against specific cohort posts (Instagram doesn't expose that data). A common shape across the niche; treat as a prior and let the Sunday scorer decide.",
       "notes": "Stickers are added by hand in the app, so put the options in `sticker_options`. The question must be answerable anonymously and never ask for anything identifying."
+    },
+    {
+      "slug": "wrapped_stats",
+      "name": "Wrapped stats carousel",
+      "post_types": [
+        "Carousel"
+      ],
+      "new_2026_12": true,
+      "structure": "Cover 'Your <year> Wrapped' + a one-line edition name. 5-7 stat slides, each a small label ('Top genre', 'Most-drafted text') and one big, specific, slightly unflattering stat ('Spiraling at 11:47 PM'). Last slide is a send line, not a prompt. Render with carousel_style 'wrapped' and ends_with_prompt false; each item slide is {title: label, stat: big line, body: optional footnote}.",
+      "first_line": "The cover names the year and the edition; the caption opens with a searchable phrase ('2026 Wrapped, the feelings edition').",
+      "why_it_works": "The year-end Wrapped carousel is a top December trend: a run of stats styled like the music-app recap. Readers see themselves in a stat and send it to the friend who's in it.",
+      "proven_by": [
+        "New Engen Instagram trends, Dec 2026 ('2026 Wrapped')"
+      ],
+      "evidence": "Trend report, not measured on Zenie. First run 2026-12-18.",
+      "notes": "Seasonal: only from the first week of December to the first week of January (a mid-year 'half-time Wrapped' in late June is fine once). Never use the music app's name, logo, colours or fonts. Stats are invented and obviously playful; never present them as real data about anyone."
+    },
+    {
+      "slug": "havent_done_much",
+      "name": "\"I feel like I haven't done much this year\"",
+      "post_types": [
+        "Carousel",
+        "Reel"
+      ],
+      "new_2026_12": true,
+      "structure": "Cover: 'I feel like I haven't done much this year.' Then one slide per month (or every other month), each one small, specific win in Zenie's voice ('March: finally said no to a plan I didn't want to go to'). Carousel: set each item slide's `number` to the month ('Jan', 'Mar'). Reel: a POV Reel with the line as overlay_text over a literal scene. Last slide/caption: a send line, or the week's prompt if it is the Tuesday Carousel.",
+      "first_line": "The opening line of the trend, word for word.",
+      "why_it_works": "Trending year-end format: a low-key opener, then a month-by-month montage that proves the opposite. Turns 'behind' anxiety into evidence, which is Zenie's whole subject.",
+      "proven_by": [
+        "New Engen Instagram trends, Dec 2026"
+      ],
+      "evidence": "Trend report, not measured on Zenie.",
+      "notes": "Year-end (December/early January) or mid-year. Wins are small and human, never productivity (no habits, routines, streaks)."
+    },
+    {
+      "slug": "made_up_study",
+      "name": "A study I just made up",
+      "post_types": [
+        "Reel",
+        "Text Card"
+      ],
+      "new_2026_12": true,
+      "structure": "One obviously fake statistic about a very specific moment, opening with 'A study I just made up:'. Reel: overlay_text over footage of that literal moment. Text Card: card_style big_type.",
+      "first_line": "'A study I just made up:' then the stat.",
+      "why_it_works": "Trending December format: the fake-stat framing makes a relatable observation feel like a punchline, and people send it to the friend it describes.",
+      "proven_by": [
+        "New Engen Instagram trends, Dec 2026 ('A Study I Just Made Up')"
+      ],
+      "evidence": "Trend report, not measured on Zenie.",
+      "notes": "Example: 'A study I just made up: 87% of quick coffees with a friend turn into a two-hour therapy session.' The stat must be obviously a joke; never mimic a real study, publication or institution."
+    },
+    {
+      "slug": "nostalgia_pov",
+      "name": "Nostalgia POV",
+      "post_types": [
+        "Reel"
+      ],
+      "new_2026_12": true,
+      "structure": "POV overlay about an earlier, simpler version of her life set against now ('POV: it's 2016, your biggest worry is your Tumblr theme, and you were sure 26 would look different'). Footage of the literal scene the line describes. Suggest the trending nostalgic audio in audio_suggestion.",
+      "first_line": "'POV: it's <year>…'",
+      "why_it_works": "The nostalgic POV set to 'The Night We Met' instrumental was one of the few December trends still peaking; Gen Z and millennial feeds are full of longing for the 2010s.",
+      "proven_by": [
+        "Virlo TikTok/IG trend tracker, Dec 2026 (peaking)"
+      ],
+      "evidence": "Trend report, not measured on Zenie.",
+      "notes": "Isabel adds the audio by hand. If the account can't use the licensed track, she uses any trending nostalgic sound."
+    },
+    {
+      "slug": "trend_reel",
+      "name": "This week's trend Reel",
+      "post_types": [
+        "Reel"
+      ],
+      "new_2026_12": true,
+      "structure": "A Reel built on ONE trend found in Step 1 this week (a format or a sound that is rising, not fading), adapted to Zenie's subjects. overlay_text + literal footage, same renderer as pov_reel.",
+      "first_line": "Whatever the trend's own opening is.",
+      "why_it_works": "Reels reach the most non-followers, and a format people already recognise earns watch time.",
+      "proven_by": [
+        "Weekly trend research (Step 1)"
+      ],
+      "evidence": "Name the trend source and its stage (new/rising/peaking) in the hypothesis.",
+      "notes": "Use made_up_study or nostalgia_pov when one of those fits; trend_reel is for any other trend. Skip trends that need a person on camera, dancing, a couple or a pet."
+    },
+    {
+      "slug": "fill_in_template",
+      "name": "Fill-in Story template",
+      "post_types": [
+        "Story"
+      ],
+      "new_2026_12": true,
+      "structure": "One Story frame (kind 'template'): a title and 3-6 blank slots with short labels ('January', 'Best decision', 'Worst haircut'). Followers screenshot it, fill it in with the text tool and post it to their own Story.",
+      "first_line": "The title says what to fill in.",
+      "why_it_works": "Polls and question boxes got zero answers at Zenie's Story audience; a template asks people to post on their OWN Story, which shows Zenie to their followers instead.",
+      "proven_by": [
+        "Fill-in templates such as 'My Kind of Christmas Tree' (New Engen, Dec 2026)"
+      ],
+      "evidence": "Not measured on Zenie. Isabel logs interactions by hand.",
+      "notes": "At most one a week, posted the same morning as one of the shares. Never ask for anything identifying."
     }
   ]
 }

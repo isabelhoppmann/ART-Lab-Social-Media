@@ -137,23 +137,40 @@ The list you won't see on a holiday card. Here's tonight's prompt: what's one th
 
 ---
 
-## Repost 1 — Year-end burnout [confession_then_turn]
+## Carousel 2 — Your 2026 Wrapped (the feelings edition) [wrapped_stats]
+**Swapped in 2026-12-15, replacing Repost 1** (Zenie no longer posts reposts: Instagram cuts non-follower reach for accounts that repost others' content). If Repost 1 is already scheduled for Friday, unschedule it and post this instead.
+**Series:** Year in review
 
-**URL:** https://www.instagram.com/reel/DggWu24gyKP/
-**Creator:** @girlwithnojob
+**Slides:**
+1. **Your 2026 Wrapped** — The feelings edition
+2. TOP GENRE — **Spiraling at 11:47 PM**
+3. MOST-DRAFTED TEXT — **"Haha no worries!"** — Sent 212 times. Meant about 3 of them.
+4. MINUTES SPENT REHEARSING A CONVERSATION IN THE SHOWER — **4,380**
+5. TOP ARTIST — **Your group chat** — On repeat since January
+6. MOST-REPLAYED MOMENT — **The thing you said in a meeting in March**
+7. NEW THIS YEAR — **Leaving the party when you actually want to leave**
+8. YOUR 2026 AURA — **Still figuring it out (affectionate)**
+9. **Send this to whoever made your top five this year.**
 
-**Repost caption (IG):**
-The personality trait of this whole year.
+**ig_caption:**
+2026 Wrapped, the feelings edition: the stats your music app didn't track.
 
-What's been draining the most of your energy in 2026 — and what does that tell you about what you actually need going into 2027?
+Send it to whoever made your top five this year.
 
-Credit: @girlwithnojob
+#2026wrapped #yearinreview #quarterlifecrisis #relatable #zenieapp
 
-#quarterlifecrisis #journalingprompts #december #zenieapp #selfreflection
+**fb_caption:**
+Our 2026 Wrapped, the feelings edition. Top genre: spiraling at 11:47 PM. Top artist: the group chat. Send it to whoever made your top five this year.
+
+#2026wrapped #yearinreview #quarterlifecrisis #relatable #zenieapp
+
+**hashtags:** #2026wrapped #yearinreview #quarterlifecrisis #relatable #zenieapp
 
 **Best time to post:** Friday 7–9 PM PST
 
-**Testing:** Repost of @girlwithnojob December year-end burnout content; exhaustion/tiredness theme fits last-week-before-Christmas burnout energy; confession_then_turn pairs honest burnout humor with a reflection pivot about unmet needs; expect saves tonight.
+**Testing:** Wrapped-style stat carousel riding the year-end Wrapped trend, with no journaling prompt and a send CTA on the last slide; expect more sends than any December carousel so far (all 0), which would show that send-first posts reach more non-followers than prompt-first ones. For ART Lab: tells us whether a timely trend format with one clear send line beats our usual carousel ending.
+
+**Asset:** carousel_2_01.jpg … carousel_2_09.jpg (already rendered, in this week's folder)
 
 ---
 
@@ -205,7 +222,7 @@ Sunday Scaries hit different when the year is almost over. Journal on this tonig
 
 ## This week's sequence
 
-Mon Reel 1 (Quarter-Life Check-In, POV) · Tue Carousel 1 (unsent_story) · Wed Meme 1 (carefree_laugh_sunglasses) · Thu Text Card 1 (notes_app, send-this) · Fri Repost 1 (@girlwithnojob) · Sun Text Card 2 (Sunday Scaries, fill_blank) · Story shares Tue–Fri mornings
+Mon Reel 1 (Quarter-Life Check-In, POV) · Tue Carousel 1 (unsent_story) · Wed Meme 1 (carefree_laugh_sunglasses) · Thu Text Card 1 (notes_app, send-this) · Fri Carousel 2 (2026 Wrapped, swapped in for Repost 1 on 12/15) · Sun Text Card 2 (Sunday Scaries, fill_blank) · Story shares Tue–Fri mornings
 
 6 feed posts on 6 separate days — CONTENT SCOPE §3 ✓. No quote image this week (Sunday Scaries is finish-the-sentence card, rotating from last week's quote Reel). One POV Reel only on Monday (rotating from last week's POV Mon + quote Sun). Carousel is unsent_story (rotating from last week's things_no_one_told_you). No you_told_us carousel — story_answers.md is empty.
 

@@ -294,6 +294,79 @@ def render_text_card(post, week, n):
 
 
 # ── Carousel ──────────────────────────────────────────────────────────────────
+# "wrapped" style (added 2026-12-15): year-end stat slides, one big stat per slide on
+# a run of solid brand colours. Structure borrowed from the Wrapped trend; colours,
+# type and layout are Zenie's own.
+WRAPPED_BLOCKS = [(VIOLET, (255, 255, 255), LAVENDER), (BLUSH, INK, VIOLET),
+                  (INK, (255, 255, 255), BLUSH), (LAVENDER, INK, VIOLET)]
+
+
+def wrapped_slide(s, role, i, seed, series):
+    """One slide of a wrapped-style carousel. Item slides use `title` as the small
+    label ("Top genre"), `stat` as the big line ("Spiraling at 11 PM") and `body` as
+    an optional footnote."""
+    title, body, stat = clean(s.get("title", "")), clean(s.get("body", "")), clean(s.get("stat", ""))
+    pad = 100
+    if role == "cover":
+        img = Image.new("RGB", (W, H_FEED), VIOLET)
+        grad = Image.linear_gradient("L").resize((W, H_FEED))
+        img = Image.composite(Image.new("RGB", (W, H_FEED), BLUSH), img, grad)
+        img = watercolor(img, ("tr", "bl"), 60, seed)
+        d = ImageDraw.Draw(img)
+        y = kicker(d, series or "Year in review", pad, 150, (255, 255, 255))
+        f, lines, lh = fit(d, title, SANS_BOLD, W - 2 * pad, 620, 132, 70, 1.05)
+        y0 = max(y + 40, (H_FEED - len(lines) * lh) // 2 - 80)
+        y = draw_lines(d, lines, f, pad, y0, lh, (255, 255, 255))
+        if body:
+            fb, bl, blh = fit(d, body, SERIF_ITALIC, W - 2 * pad, 220, 48, 32, 1.3)
+            draw_lines(d, bl, fb, pad, y + 30, blh, INK)
+        wordmark(d, pad, H_FEED - 150, (255, 255, 255), 40)
+        return img
+    bg, fg, accent = WRAPPED_BLOCKS[(i + seed) % len(WRAPPED_BLOCKS)]
+    img = Image.new("RGB", (W, H_FEED), bg)
+    d = ImageDraw.Draw(img)
+    main = stat or title
+    label = title if stat else ""
+    fl = fs = fb = None
+    ll = sl = bl = []
+    llh = slh = blh = 0
+    if label:
+        fl, ll, llh = fit(d, label.upper(), SANS_SEMI, W - 2 * pad, 160, 40, 30, 1.25)
+    fs, sl, slh = fit(d, main, SANS_BOLD, W - 2 * pad, 640, 124, 60, 1.06)
+    if body:
+        fb, bl, blh = fit(d, body, SANS, W - 2 * pad, 260, 46, 30, 1.35)
+    block = (len(ll) * llh + 40 if ll else 0) + len(sl) * slh + (40 + len(bl) * blh if bl else 0)
+    y = max(150, (H_FEED - block) // 2 - 30)
+    if ll:
+        y = draw_lines(d, ll, fl, pad, y, llh, accent) + 40
+    y = draw_lines(d, sl, fs, pad, y, slh, fg)
+    if bl:
+        draw_lines(d, bl, fb, pad, y + 40, blh, accent)
+    wordmark(d, pad, H_FEED - 140, accent, 34)
+    return img
+
+
+def end_slide(s, seed):
+    """A closing slide that is NOT a journaling prompt (2026-12-15): one line to land
+    the post, e.g. "Send this to whoever was there for all of it." Uses `title`, then
+    an optional smaller `body`."""
+    title, body = clean(s.get("title", "")), clean(s.get("body", ""))
+    pad = 100
+    img = watercolor(Image.new("RGB", (W, H_FEED), CREAM), ("tl", "br"), 70, seed + 2)
+    d = ImageDraw.Draw(img)
+    f, lines, lh = fit(d, title or body, SERIF_BOLD, W - 2 * pad, 640, 96, 52, 1.18)
+    bl = None
+    if title and body:
+        fb, bl, blh = fit(d, body, SANS, W - 2 * pad, 220, 44, 30, 1.4)
+    block = len(lines) * lh + (30 + len(bl) * blh if bl else 0)
+    y = max(170, (H_FEED - block) // 2 - 40)
+    y = draw_lines(d, lines, f, pad, y, lh, INK)
+    if bl:
+        draw_lines(d, bl, fb, pad, y + 30, blh, SOFT_INK)
+    wordmark(d, pad, H_FEED - 150, INK, 40)
+    return img
+
+
 def render_carousel(post, week, n):
     slides = post.get("slides") or []
     if len(slides) < 3:
@@ -302,12 +375,20 @@ def render_carousel(post, week, n):
     total = len(slides)
     series = post.get("series")
     seed = seed_for(week, post.get("label", ""))
+    style = (post.get("carousel_style") or "").strip().lower()
+    # Since 2026-12-15 only some posts carry a journaling prompt. A carousel without one
+    # (`ends_with_prompt: false`) closes on an "end" slide instead of "Journal on this".
+    last_role = "prompt" if post.get("ends_with_prompt", True) else "end"
     out = []
     for i, s in enumerate(slides, 1):
         title, body = clean(s.get("title", "")), clean(s.get("body", ""))
-        role = s.get("role") or ("cover" if i == 1 else "prompt" if i == total else "item")
+        role = s.get("role") or ("cover" if i == 1 else last_role if i == total else "item")
         pad = 100
-        if role == "cover":
+        if role == "end":
+            img = end_slide(s, seed)
+        elif style == "wrapped" and role in ("cover", "item"):
+            img = wrapped_slide(s, role, i, seed, series)
+        elif role == "cover":
             img = watercolor(Image.new("RGB", (W, H_FEED), CREAM), ("tr", "bl"), 75, seed)
             d = ImageDraw.Draw(img)
             y = kicker(d, series, pad, 150, VIOLET)
@@ -473,6 +554,29 @@ def render_story(post, week, n):
             # page give her the steps and the line to type. Its file number is skipped so
             # the other images keep their frame numbers.
             fr["kind"] = "feature"
+            continue
+        if kind == "template":
+            # Fill-in template (added 2026-12-15, replaces polls and question boxes):
+            # a frame followers screenshot, fill in with Instagram's text tool and post
+            # to their own Story. `text` is the title, `slots` the labels of the blanks.
+            img = gradient_bg(seed, i)
+            d = ImageDraw.Draw(img)
+            y = kicker(d, fr.get("kicker") or "Fill this in", pad, 300, VIOLET, align="center", box_w=W - 2 * pad)
+            f, lines, lh = fit(d, fr.get("text", ""), SERIF_BOLD, W - 2 * pad, 300, 84, 52, 1.15)
+            y = draw_lines(d, lines, f, pad, y + 20, lh, INK, "center", W - 2 * pad) + 70
+            slots = [clean(str(s)) for s in (fr.get("slots") or [])][:7] or ["", "", "", "", ""]
+            row_h = min(250, (H_TALL - 420 - y) // len(slots))
+            fs = font(SANS_SEMI, 44)
+            for s in slots:
+                d.rounded_rectangle([(pad, y), (W - pad, y + row_h - 34)], radius=28, fill=(255, 255, 255))
+                if s:
+                    d.text((pad + 40, y + 30), s, font=fs, fill=VIOLET)
+                y += row_h
+            wordmark(d, pad, H_TALL - 260, INK, 40, "center", W - 2 * pad)
+            fr["kind"] = kind
+            rel = f"posts/{week}/story_{n}_{i:02d}.jpg"
+            save_jpg(img, rel)
+            out.append(rel)
             continue
         if kind == "photo":
             bg, meta = story_photo_bg(fr, week, post.get("label", ""), used_ids)

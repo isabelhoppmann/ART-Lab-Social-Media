@@ -1,4 +1,4 @@
-import urllib.request, urllib.parse, json, os
+import urllib.request, urllib.error, urllib.parse, json, os
 from datetime import datetime, timezone, timedelta
 from collections import defaultdict
 
@@ -23,18 +23,55 @@ def avg(lst):
     return round(sum(lst) / len(lst), 2) if lst else 0
 
 
+# Meta error codes that mean "slow down" (app, user or account rate limit).
+RATE_LIMIT_CODES = {4, 17, 32, 613, 80002, 80006}
+INSIGHTS_STATE = {"stopped": False, "first_error": None, "ok": 0, "failed": 0}
+
+
+def meta_error(e):
+    """(code, message) from a Graph API HTTPError body, so the log says WHY."""
+    try:
+        err = json.loads(e.read().decode("utf-8", "replace")).get("error", {})
+        return err.get("code"), f"{err.get('code')}/{err.get('error_subcode')}: {err.get('message')}"
+    except Exception:
+        return None, str(e)
+
+
 def ig_insights(media_id):
-    """Per-post insights. Meta rejects the WHOLE call if one metric isn't valid for
-    that media type, so fall back to smaller sets rather than losing everything.
-    `shares` is sends (Instagram's strongest signal for reaching non-followers)."""
-    for metrics in ("reach,saved,shares,views", "reach,saved,shares", "reach,saved", "reach"):
+    """Per-post insights, ONE call per post (fixed 2026-12-15).
+
+    The old version retried up to four metric sets per post and swallowed every
+    error. On 2026-12-14 that turned into ~200 failing calls, every post read as
+    0 reach, and the scorer labelled posts from the zeros. Now: one call; one
+    retry with fewer metrics only if Meta says a metric is invalid (code 100);
+    stop calling entirely once Meta rate-limits us; and return {} (missing, not
+    zero) on failure. The first error is printed so the run log shows the cause."""
+    if INSIGHTS_STATE["stopped"]:
+        return {}
+    for metrics in ("reach,saved,shares,views", "reach,saved"):
         try:
             got = {}
             for m in api_get(f"{media_id}/insights", {"metric": metrics}).get("data", []):
                 got[m["name"]] = m["values"][0]["value"]
+            INSIGHTS_STATE["ok"] += 1
             return got
-        except Exception:
-            continue
+        except urllib.error.HTTPError as e:
+            code, msg = meta_error(e)
+            if not INSIGHTS_STATE["first_error"]:
+                INSIGHTS_STATE["first_error"] = msg
+                print(f"IG insights error (first one): {msg}")
+            if code in RATE_LIMIT_CODES:
+                INSIGHTS_STATE["stopped"] = True
+                print("IG insights: rate-limited by Meta, skipping insights for the remaining posts")
+                break
+            if code != 100:
+                break
+        except Exception as e:
+            if not INSIGHTS_STATE["first_error"]:
+                INSIGHTS_STATE["first_error"] = str(e)
+                print(f"IG insights error (first one): {e}")
+            break
+    INSIGHTS_STATE["failed"] += 1
     return {}
 
 def parse_ts(ts_str):
@@ -51,6 +88,7 @@ try:
         ins   = ig_insights(post["id"])
         reach = ins.get("reach") or 0
         saved = ins.get("saved") or 0
+        post["insights_ok"] = bool(ins)
         post["reach"]    = reach
         post["saved"]    = saved
         post["shares"]   = ins.get("shares") or 0
@@ -61,7 +99,8 @@ try:
             / reach * 100, 2) if reach else None
         post["platform"] = "IG"
         ig_posts.append(post)
-    print(f"IG posts fetched: {len(ig_posts)}")
+    print(f"IG posts fetched: {len(ig_posts)} | insights read for {INSIGHTS_STATE['ok']}, "
+          f"missing for {INSIGHTS_STATE['failed'] + (len(ig_posts) - INSIGHTS_STATE['ok'] - INSIGHTS_STATE['failed'])}")
 except Exception as e:
     print(f"IG fetch failed: {e}")
 
@@ -242,7 +281,9 @@ else:
     what_worked = [
         (f"{dominant.capitalize()} led with {dominant_er}% avg ER across all historical posts." if clear_lead
          else "No format has a clear lead yet; judge new formats after 6+ posts each."),
-        f"IG reach this week: {ig_week_reach:,} accounts, {ig_week_saves} saves, {ig_week_shares} sends.",
+        (f"IG reach this week: {ig_week_reach:,} accounts, {ig_week_saves} saves, {ig_week_shares} sends."
+         if any(p.get("insights_ok") for p in ig_this_week)
+         else f"IG post stats unavailable this week (Meta returned none: {INSIGHTS_STATE['first_error'] or 'no error text'})."),
         f"{'IG' if ig_week_avg_er >= fb_week_avg_er else 'FB'} led platform engagement at {max(ig_week_avg_er, fb_week_avg_er)}% avg ER.",
     ]
     if followers_count is not None:
@@ -532,6 +573,10 @@ def _slim(p):
         "caption": (p.get("caption") or "")[:160]}
 latest = {
     "generated": today_str,
+    # True when Meta returned no post stats this week (2026-12-15): the drafting
+    # agent then ignores the zeros instead of reading them as real results.
+    "insights_unavailable": bool(ig_posts) and not any(p.get("insights_ok") for p in ig_this_week or ig_posts),
+    "insights_error": INSIGHTS_STATE["first_error"],
     "followers": followers_count,
     "follower_change_this_week": follower_delta,
     "follower_history": dict(sorted(follower_hist.items())[-10:]),

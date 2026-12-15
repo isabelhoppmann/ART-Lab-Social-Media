@@ -43,7 +43,7 @@ Env: PAGE_ACCESS_TOKEN, IG_USER_ID, FB_PAGE_ID, NOTION_TOKEN.
 Set DRY_RUN=1 to print what it would do without writing to Notion.
 """
 
-import urllib.request, urllib.parse, json, os, re, sys, statistics
+import urllib.request, urllib.error, urllib.parse, json, os, re, sys, statistics
 from datetime import datetime, timezone
 
 PAGE_ACCESS_TOKEN = os.environ.get("PAGE_ACCESS_TOKEN", "")
@@ -141,6 +141,10 @@ def norm_link(u):
     return u.split("?")[0].rstrip("/")
 
 
+INSIGHTS_MAX  = 45   # newest IG posts whose views are read (2026-12-15)
+INSIGHTS_STOP = {"stop": False, "logged": False}
+
+
 def fetch_live_posts():
     """Recent posts on both platforms. `value` is what a post is scored on:
     Instagram views, Facebook interactions (see module docstring)."""
@@ -149,13 +153,32 @@ def fetch_live_posts():
         for p in api_pages(f"{IG_USER_ID}/media", {
                 "fields": "id,caption,media_type,timestamp,like_count,comments_count,permalink",
                 "limit": "50"}):
-            views = 0
-            try:
-                for m in api_get(f"{p['id']}/insights", {"metric": "views"}).get("data", []):
-                    if m["name"] == "views":
-                        views = m["values"][0]["value"]
-            except Exception:
-                pass
+            # Fixed 2026-12-15: a failed insights call used to count as 0 views, so a
+            # week where Meta returned nothing scored every post against zeros. Now a
+            # failure is None (not scored), only the newest INSIGHTS_MAX posts are read
+            # (scoring needs ~12 priors), and a rate-limit error stops further calls.
+            views = None
+            n_ig = sum(1 for q in posts if q["platform"] == "IG")
+            if n_ig < INSIGHTS_MAX and not INSIGHTS_STOP["stop"]:
+                try:
+                    for m in api_get(f"{p['id']}/insights", {"metric": "views"}).get("data", []):
+                        if m["name"] == "views":
+                            views = m["values"][0]["value"]
+                except urllib.error.HTTPError as e:
+                    try:
+                        err = json.loads(e.read().decode("utf-8", "replace")).get("error", {})
+                    except Exception:
+                        err = {}
+                    if not INSIGHTS_STOP["logged"]:
+                        print(f"IG views error (first one): {err.get('code')}/{err.get('error_subcode')}: {err.get('message') or e}")
+                        INSIGHTS_STOP["logged"] = True
+                    if err.get("code") in (4, 17, 32, 613, 80002, 80006):
+                        INSIGHTS_STOP["stop"] = True
+                        print("IG views: rate-limited by Meta, not reading the rest")
+                except Exception as e:
+                    if not INSIGHTS_STOP["logged"]:
+                        print(f"IG views error (first one): {e}")
+                        INSIGHTS_STOP["logged"] = True
             posts.append({"platform": "IG", "text": p.get("caption", ""),
                           "ts": parse_ts(p["timestamp"]), "permalink": p.get("permalink", ""),
                           "value": views})
@@ -258,7 +281,10 @@ def score(live, all_by_platform):
     """A post's value against the median of the WINDOW posts that preceded it on
     the same platform, +1 smoothed so a zero median still gives a ratio. Returns
     (outcome, ratio, n_priors), or None when there are too few priors."""
-    priors = [p["value"] for p in all_by_platform[live["platform"]] if p["ts"] < live["ts"]]
+    if live["value"] is None:
+        return None   # Meta returned no number for this post; leave it Not evaluated
+    priors = [p["value"] for p in all_by_platform[live["platform"]]
+              if p["ts"] < live["ts"] and p["value"] is not None]
     if len(priors) < MIN_PRIORS:
         return None
     med = statistics.median(priors[:WINDOW])

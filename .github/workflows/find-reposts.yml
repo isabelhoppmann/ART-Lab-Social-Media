@@ -5,9 +5,10 @@ name: Find Zenie Repost Reels
 # Runs after Zenie Weekly Diagnostics (Sun 14:00 UTC) has refreshed the Meta token,
 # and well before the drafting routine (Mon 03:00 UTC).
 
+# 2026-12-15: schedule turned off. Zenie stopped posting reposts (Instagram's
+# originality penalty), and this job's Meta API calls count against the same rate
+# limit the Sunday stats pull needs. Still runnable by hand.
 on:
-  schedule:
-    - cron: '0 20 * * 0'
   workflow_dispatch:
 
 permissions:

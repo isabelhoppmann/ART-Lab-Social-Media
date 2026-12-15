@@ -5,7 +5,15 @@ The only credential you need is the Gmail account (to email the finished bundle 
 ## ABOUT ZENIE
 Zenie is a journaling app. Its audience is **Gen Z and millennial women (roughly 20–35)**, and the things they bring to the page are **work** (first jobs, burnout, wanting to quit, not knowing what they want to do), **relationships** (dating, situationships, friendships changing or fading, family) and **uncertainty about the future** (where they'll live, whether they're "behind", the five-year plan nobody actually has). The brand is warm and honest — not clinical, not heavy, never preachy. The tone is a wise, funny best friend who says the specific thing out loud.
 
-**Why the mix changed (2026-11-05, Catie and Isabel).** From July to November 2026 Zenie lost followers every single week (14,735 → 14,388), posts reached only about 6% of followers, and engagement roughly halved. Every post was a library-clip meme, a quote-on-photo card or a repost, all with the same caption template. Instagram shows posts to people who don't follow an account mainly when they are **sent to friends (shares)** or when they are **Reels**, and carousels earn the most engagement per person reached. So the week now leads with Reels, carousels and text posts built to be sent, plus Stories to talk with the people who already follow. Every week is still an experiment: write hypotheses that say which of these effects you expect. Color identity: **purple-forward** (primary: deep violet #6B3FA0, accent: soft lavender #C9B1E8, highlight: blush pink #F0A0C0).
+**Why the mix changed (2026-11-05, Catie and Isabel).** From July to November 2026 Zenie lost followers every single week (14,735 → 14,388), posts reached only about 6% of followers, and engagement roughly halved. Every post was a library-clip meme, a quote-on-photo card or a repost, all with the same caption template. Instagram shows posts to people who don't follow an account mainly when they are **sent to friends (shares)** or when they are **Reels**, and carousels earn the most engagement per person reached. So the week now leads with Reels, carousels and text posts built to be sent, plus Stories to talk with the people who already follow. Every week is still an experiment: write hypotheses that say which of these effects you expect.
+
+**Why it changed again (2026-12-15, Isabel).** The November formats didn't move the numbers: followers kept falling every week (14,282 on Dec 13), posts still reached about 150–600 people each, and December posts got almost no sends. Two causes. First, every post had the same soft year-in-review mood and ended on a journaling question, so the feed read as one template and asked for an action Instagram doesn't reward. Second, the weekly repost and the movie/TV meme clips are other people's content, and since April 2026 Instagram cuts non-follower reach for accounts that post others' content, judged over a rolling month. So from the week of 2026-12-21:
+- **No reposts.** The Friday slot is now a trend Reel, posted as a Trial Reel (Step 2G).
+- **At most one library meme clip a week** (the Wednesday meme).
+- **Send first.** Most posts are built to be sent to a friend: funnier, more specific, a send line or nothing at the end. A journaling prompt goes on two posts a week only (§2).
+- **Ride current trends** with the formats added 2026-12-15 in `formats/zenie.json` (`wrapped_stats`, `havent_done_much`, `made_up_study`, `nostalgia_pov`, `trend_reel`, `fill_in_template`).
+
+**Zenie is ART Lab's test account (Isabel, 2026-12-15).** Zenie's own growth matters, but the bigger reason to run these experiments is to learn what works on Instagram before ART Lab's account (@artlabfuture) uses it. So every hypothesis ends with one short clause on what the result would tell ART Lab (e.g. "For ART Lab: tells us whether Trial Reels reach more non-followers than regular Reels"), and the Performance Brief has a line "For ART Lab:" (Step 0). Keep the two accounts' work separate in every other way: never read, write or mention ART Lab's files, formats, drafts or workflows, and never post ART Lab content here. Color identity: **purple-forward** (primary: deep violet #6B3FA0, accent: soft lavender #C9B1E8, highlight: blush pink #F0A0C0).
 
 ## CRITICAL RULES — DO NOT VIOLATE
 - MEMES: Do NOT source from Giphy/Tenor/Pexels and do NOT render meme MP4s yourself. Pick ONE meme format from the vetted library (Step 2A), obeying the no-repeat rule (never reuse a slug in `meme_library/used.json`). Write each meme's `overlay_text` + captions, set its `meme_slug`, and ship it with `skipped=true` + `media_url=null` in review-state (Step 7). The `post-social-to-slack` GitHub Action renders `meme_library/clips/<meme_slug>.mp4` with your overlay (one of four text styles — see `text_style` in Step 2A), fills `media_url`, marks the slug used, creates the Notion row, and posts it. You MUST NOT generate static PNGs or placeholder memes.
@@ -47,45 +55,51 @@ The post just has to land on the reflection (a prompt), not stop at the joke.
 
 Wellness and productivity are seductive because they trend constantly. They are not Zenie. If a trend you found in Step 1 is a wellness or productivity trend, you may still borrow its *format or phrasing* as a vehicle, but the substance of the post must be journaling/reflection. (The "low cortisol maxxing" example in Step 1 is exactly this case — it was usable only because the joke turned back to the inner life. If you can't make that turn cleanly, pick a different trend.)
 
-### 2. Structure: one complete, usable prompt — then the CTA
+### 2. Structure: a prompt on two posts a week; every other post is built to be sent (changed 2026-12-15)
 
-**Every post must deliver one complete journaling prompt the reader can answer immediately** — without opening the app, buying anything, or clicking through. Not a teaser, not "comment 🌙 and I'll send it", not a topic. An actual question or sentence-stem they could answer right now in their notes app.
+**Which posts carry a prompt.** Exactly two feed posts a week: the Tuesday `Carousel 1` (last slide + caption) and the Sunday Scaries post. Every other feed post (the Monday and Friday Reels, the meme, the Thursday text card) has **no journaling prompt and no "write it down" line**. Its caption is a one-line reaction or a searchable first line, then optionally ONE send line ("Send this to the friend who…"), then the hashtags. A post with nothing after its first line is fine. On those posts the only goal is that she sends it to someone.
+
+**On the two prompt posts, the prompt must be complete: one journaling prompt the reader can answer immediately** — without opening the app, buying anything, or clicking through. Not a teaser, not "comment 🌙 and I'll send it", not a topic. An actual question or sentence-stem they could answer right now in their notes app.
 
 - The prompt must be **specific enough to answer in one sitting**. "Reflect on your relationships" is not a prompt. "What's something you've forgiven someone for that you never told them about?" is.
 - **The prompt comes first. Any CTA comes after it — never before.** The order is: hook/riff → complete prompt → CTA. A caption that opens with "Download Zenie" has buried the thing that makes the post worth saving.
 - **One prompt per post.** Two prompts split the reader's attention and neither gets answered.
 - **Vary how the prompt is introduced** (2026-11-05). Every caption used to say "Tonight's prompt:" and the feed read as one template. Use any one lead-in (e.g. "Tonight's prompt:", "Journal on this:", "Write it down:") on at most ONE post per week; on most posts just ask the question as its own line, with no label at all.
-- **Hashtags go at the END of every caption** (Isabel's rule, 2026-10-15): every `ig_caption` and `fb_caption`, on every post type, ends with a blank line and then the post's hashtags, so each caption can be pasted straight into Business Suite. Keep the same set in the separate `hashtags` field too. Order: hook/riff → prompt → CTA → blank line → hashtags.
+- **Hashtags go at the END of every caption** (Isabel's rule, 2026-10-15): every `ig_caption` and `fb_caption`, on every post type, ends with a blank line and then the post's hashtags, so each caption can be pasted straight into Business Suite. Keep the same set in the separate `hashtags` field too. Order on the two prompt posts: hook/riff → prompt → CTA → blank line → hashtags. On every other post: first line → optional send line → blank line → hashtags.
 - **3 to 5 hashtags, descriptive** (2026-11-05). Instagram says hashtags don't add reach and caps a post at five, so they only help search. Use words people search for that describe the post (#careeranxiety, #quarterlifecrisis, #situationship, #journalingprompts), plus #zenieapp. Put a searchable phrase in the caption's first line too, written naturally ("Career anxiety at 26 hits different when…").
-- **Carousels** carry the prompt twice: as the last slide, and in the caption. **Stories** have no caption, no hashtags and (for now) no prompt: they share the week's feed posts (Step 2H).
-- This applies to every feed Post Type. For a **Meme**, `overlay_text` carries the joke and the captions carry the prompt. For a **Quote Image**, both `ig_caption` and `fb_caption` carry the prompt. For a **Repost**, the caption carries the prompt, and the credit sits between the copy and the hashtags.
+- **The Tuesday Carousel** carries the prompt twice: as the last slide, and in the caption. A carousel on any other day (e.g. a `wrapped_stats` carousel) sets `ends_with_prompt: false` and ends on a send line. **Stories** have no caption, no hashtags and no prompt: they share the week's feed posts (Step 2H).
+- For a **Meme**, `overlay_text` carries the joke and the caption is a reaction plus an optional send line. For a **Quote Image** or quote Reel on Sunday, both captions carry the prompt.
 - **Captions use normal sentence capitalization — never all-lowercase** (Isabel's rule, 2026-11-03: the lowercase look reads as cringey). Capitalize the first word of every sentence and line, proper nouns and "I", in every `ig_caption`, `fb_caption` and repost caption. Example: *"Read it back and felt very smart… and very annoyed 📓"*, not *"read it back and felt very smart…"*. Hashtags and `@handles` keep their own casing. Meme `overlay_text` is burned into the video and is not a caption, so this rule does not change it.
-- **Repost credit goes AFTER the copy, BEFORE the hashtags — never first** (Isabel's rule, 2026-10-26). Repost caption order: hook/riff → prompt → CTA → blank line → `Credit: @handle` → blank line → hashtags. Same in both `ig_caption` and `fb_caption`.
+- **No reposts** (2026-12-15). If a week ever does include another creator's material, the credit goes after the copy and before the hashtags, never first (Isabel's rule, 2026-10-26).
 
-### 3. The weekly mix (changed 2026-11-05)
+### 3. The weekly mix (changed 2026-11-05, again 2026-12-15)
 
 Each week ships **six feed posts on six different days, plus the week's Story shares**:
 
 | Day (PST) | Post | Label | Why it's there |
 |---|---|---|---|
-| Mon | Reel — **Quarter-Life Check-In** series | `Reel 1` | Reach to people who don't follow Zenie yet |
-| Tue | Carousel | `Carousel 1` | Saves and swipes (engagement per person reached) |
-| Wed | Meme (library clip) | `Meme 1` | Zenie's native humor; keeps the familiar feel |
-| Thu | Text Card built to be sent | `Text Card 1` | Sends (shares to DMs), the strongest reach signal |
-| Fri | Repost | `Repost 1` | Community and credit to creators in the niche |
-| Sun | **Sunday Scaries** series: a finish-the-sentence Text Card, a quote Reel, or a Quote Image | `Text Card 2`, `Reel 2` or `Quote 1` | Comments from existing followers; a recognizable weekly ritual |
-| Tue–Fri mornings | Story shares: Isabel shares each feed post to the Story the morning after it goes live, plus at most one slider frame a week (Step 2H) | `Story 1` | Keeping Zenie in followers' Story tray most days and sending them to the week's feed posts |
+| Mon | Reel — **Quarter-Life Check-In** series, built to be sent (no prompt) | `Reel 1` | Reach to people who don't follow Zenie yet |
+| Tue | Carousel — carries the week's first journaling prompt | `Carousel 1` | Saves and swipes (engagement per person reached) |
+| Wed | Meme (library clip — the week's ONLY clip of other people's footage), built to be sent | `Meme 1` | Zenie's native humor; keeps the familiar feel |
+| Thu | Text Card built to be sent (no prompt) | `Text Card 1` | Sends (shares to DMs), the strongest reach signal |
+| Fri | **Trend Reel**, posted as a **Trial Reel** (`made_up_study`, `nostalgia_pov`, `havent_done_much` or `trend_reel`), built to be sent | `Reel 3` | Tests a current trend on non-followers first (replaced the repost 2026-12-15) |
+| Sun | **Sunday Scaries** series: a finish-the-sentence Text Card, a quote Reel, or a Quote Image — carries the week's second journaling prompt | `Text Card 2`, `Reel 2` or `Quote 1` | Comments from existing followers; a recognizable weekly ritual |
+| Tue–Fri mornings | Story shares: Isabel shares each feed post to the Story the morning after it goes live, plus at most one fill-in template frame a week (Step 2H) | `Story 1` | Keeping Zenie in followers' Story tray most days and getting followers to post Zenie on their own Story |
+
+- **Seasonal swap:** from the first week of December to the first week of January, a `wrapped_stats` carousel may replace the Thursday Text Card once (label it `Carousel 2`, `ends_with_prompt: false`).
+- **Never** schedule a repost, and never use more than one library meme clip in a week.
 
 - **At least one Reel every week is scheduled on Monday** (Isabel's rule, 2026-11-05): she adds the trending audio by hand while scheduling the week on Monday, so `Reel 1` always gets a Monday `best_time` (e.g. "Monday 7–9 PM PST"). A second Reel (the Sunday Scaries quote Reel) is fine on its own day.
 - Rotate the Sunday Scaries slot: if last week's was a finish-the-sentence card, use a quote (as a Reel on moving footage, or a Quote Image) this week, and vice versa. Read last week's drafts (`posts/<last Monday's date>/zenie_drafts.md`, via the same raw.githubusercontent.com URL pattern as `_raw`) to see which it was, and which Reel style and Carousel format ran.
 - Rotate the Reel style: a POV Reel one week, a quote Reel the next (the Sunday quote Reel counts). Never two quote Reels in one week.
 - **Isabel's ratings, week of 2026-11-23:** Tue carousel ("Things no one told you about going home for the holidays"), Thu text card (notes_app "gratitude list, 11:48 PM", she loved the creative format), Fri repost and Sun quote Reel were great; Wed meme was fine but not amazing; Mon POV Reel missed (footage didn't match the text, text covered her face; see Step 2G). Keep doing what the great ones did.
 - Rotate the Carousel format across weeks: `things_no_one_told_you`, `unsent_story`, and `you_told_us` (only when there are unused Story answers — Step 2H).
-- Use the day plan above for `best_time` unless a seasonal moment (Step 0.5) is a reason to move a post. Before finalizing, sort the six feed posts by scheduled datetime and write the sequence out loud, e.g. "Mon Reel, Tue Carousel, Wed Meme, Thu Text Card, Fri Repost, Sun Text Card".
+- Use the day plan above for `best_time` unless a seasonal moment (Step 0.5) is a reason to move a post. Before finalizing, sort the six feed posts by scheduled datetime and write the sequence out loud, e.g. "Mon Reel, Tue Carousel, Wed Meme, Thu Text Card, Fri Trend Reel (Trial), Sun Text Card".
+- Rotate the Friday trend Reel's format week to week, and never run the same trend twice.
 
 ### 4. The Post Types (changed 2026-11-05)
 
-`Meme`, `Carousel`, `Reel`, `Text Card`, `Repost`, `Quote Image`, and `Story` are the only types. Do not invent another (no Lives, no Notes, no feed polls, no Collab posts — collaborations are on hold). Variation happens *within* the types: a different format, card style, series or story.
+`Meme`, `Carousel`, `Reel`, `Text Card`, `Quote Image`, and `Story` are the only types (`Repost` was dropped 2026-12-15). Do not invent another (no Lives, no Notes, no feed polls, no Collab posts — collaborations are on hold). Variation happens *within* the types: a different format, card style, series or story.
 
 ### 5. Every post is an instance of a proven format
 
@@ -104,7 +118,7 @@ Two rules that come with the library, quoted from its own `hard_rules` — read 
 
 Zenie's cohort is 22 verified accounts in the journaling and self-reflection niche, listed in `cohort.accounts` with follower counts. Read `cohort.evidence_level` before you lean on any of it: the handles and follower counts are verified, but per-post engagement is NOT — those numbers are not obtainable for accounts we don't own. The formats are strong priors, not measurements. Say so in the `hypothesis` sentence when a format is being used for the first time, so nobody reads the eventual Outcome as stronger evidence than it is.
 
-**The prompt rule is not a format.** Every post delivers a complete journaling prompt before any CTA (§2) regardless of which format it uses. The formats describe the post's SHAPE. The one exception is `catalogue_plate`, which deliberately carries no CTA at all — cap it at one a fortnight.
+**The prompt rule is not a format.** Whether a post carries a journaling prompt depends on its slot (§2: only the Tuesday Carousel and the Sunday Scaries post), not on its format. The formats describe the post's SHAPE. The one exception is `catalogue_plate`, which deliberately carries no CTA at all — cap it at one a fortnight.
 
 ### 6. Every post carries a `hypothesis`
 
@@ -115,7 +129,7 @@ One sentence, written at drafting time, saying **why this post is shaped this wa
 - Bad — describes, predicts nothing: *"A funny meme about journaling with a prompt in the caption."*
 - Bad — unfalsifiable: *"This should resonate with our audience."*
 
-Name the format choice and the expected effect, in one sentence. It goes into review-state as `hypothesis` (Step 7) and into the `Hypothesis` property on the post's Notion row (Step 6).
+Name the format choice and the expected effect, in one sentence, then end with one short clause starting "For ART Lab:" saying what the result would teach ART Lab's Instagram (e.g. "For ART Lab: tells us whether a Trial Reel reaches more non-followers than our regular Reels"). Keep that clause about the Instagram lesson (format, timing, send line, Trial Reels, originality), never about ART Lab's product. It goes into review-state as `hypothesis` (Step 7) and into the `Hypothesis` property on the post's Notion row (Step 6).
 
 **Why this exists:** Zenie ships ~7 posts a week, which is not enough volume to rediscover what works from results alone. The hypothesis is the record of what you were testing, so that the `Outcome` column means something a month from now.
 
@@ -126,6 +140,7 @@ Name the format choice and the expected effect, in one sentence. It goes into re
 Every caption, overlay, card and slide is read by people who scroll past anything that sounds like a brand or a bot.
 - **Normal capitalization** on captions (already in §2). Burned-in text on cards and slides may be lowercase when it is a "notes app" or a text message, because that is how people type.
 - **No AI tells.** No clipped two-sentence punchline (a long sentence followed by a short fragment, like "It's not about the job. It's about you."). No clever pivot clause tacked onto a fact. No explaining an image or metaphor after landing it — let it sit. Never write "I keep coming back to", "Read it twice", "read this slowly", "let that sink in", "here's the thing", "and that's okay", or "you deserve".
+- **Funny and specific first** (2026-12-15). The send-first posts should make her laugh or wince in recognition, the way @betches or @girlwithnojob do, not sigh. Name the exact moment ("drafting 'haha no worries!' for the fourth time"), not the mood ("when things feel heavy"). Keep the soft, reflective register for the two prompt posts.
 - **Specific beats general.** "the cons column just says 'I cried in the parking garage' three times" works; "when work is hard" does not. Exact numbers, places and moments make a post sendable.
 - **One exclamation point per caption at most.** Emoji: zero or one per caption, never in place of words.
 - **Never invent quotes from real people.** Quotes are real and attributed (Step 2C). Text Cards are written in Zenie's own voice, never styled as a real person's tweet, DM or post, and never use a real app's name or logo.
@@ -159,7 +174,9 @@ except Exception as e:
 
 `perf` holds: `generated` (date), `followers` and `follower_change_this_week` and `follower_history`, `ig_this_week` (posts, reach, saves, **sends**, avg_eng_rate), average engagement by `media_type` (VIDEO = memes and Reels, IMAGE = quotes and text cards, CAROUSEL_ALBUM = carousels) with how many posts each average rests on, and `ig_recent_posts` (the last 30 posts, each with caption start, reach, views, saves, sends, likes, comments, eng_rate). An `eng_rate` of null means Meta returned no reach for that post; ignore it rather than treating it as zero.
 
-Write a 2–4 line **Performance Brief** for `zenie_drafts.md`: the follower trend (up or down, by how much), which recent posts were sent or saved most and what they had in common, and whether any new format (carousel, Reel, text card) has run at least 6 times yet. If `perf` is missing or `generated` is more than 9 days old, say "Performance data unavailable this week" and rely on the mix in CONTENT SCOPE §3.
+**If `perf` has `"insights_unavailable": true`, Meta returned no reach/views this week** (the stats pull failed, not the posts). Say "Post stats unavailable this week (Meta didn't return them)" in the brief, use only the follower trend, and do NOT read the zeros as real results.
+
+Write a 2–4 line **Performance Brief** for `zenie_drafts.md`, plus one line starting **"For ART Lab:"** with the single most useful lesson so far from the 2026-12-15 tests (send-first vs prompt posts, Trial Reels vs regular Reels, trend formats, no reposts); write "For ART Lab: no read yet" until a test has 6+ posts: the follower trend (up or down, by how much), which recent posts were sent or saved most and what they had in common, and whether any new format (carousel, Reel, text card) has run at least 6 times yet. If `perf` is missing or `generated` is more than 9 days old, say "Performance data unavailable this week" and rely on the mix in CONTENT SCOPE §3.
 
 **What to do with the brief:**
 - Note which themes (work, love, friendship, the future) appeared in the posts that were sent or saved most, and lean this week's topics toward them.
@@ -177,11 +194,11 @@ Write a 2–4 line **Performance Brief** for `zenie_drafts.md`: the follower tre
 Before researching trends, work out the dates of this week's six posts (Mon–Sun of `week_date`) and write out loud every holiday or big seasonal moment that falls in that window or within 3 days after it. Cover at least: New Year, Valentine's Day, International Women's Day, spring/Easter, Mother's Day, summer start, back-to-school, first day of fall, Halloween, Thanksgiving, Black Friday, the December holidays, New Year's Eve, plus season changes and year-end/"Q4" moments.
 
 - **If one falls in the window, the meme is themed to it, and so is at least one of the Reel, the Carousel or the Text Card** (Isabel's rule, 2026-10-26 — e.g. the week of Oct 26 must have Halloween memes). The seasonal moment counts as the named trend for Step 1, or ride a trend that is circulating around that holiday. The joke still has to land on journaling/reflection (CONTENT SCOPE §1): a Halloween meme is about the scariest thing in your journal, not about costumes.
-- Quotes and reposts should nod to it in the caption riff or prompt when it fits naturally; they don't have to be themed.
+- Quotes should nod to it in the caption riff or prompt when it fits naturally; they don't have to be themed.
 - If nothing falls in the window, still write the current season and let it shape tone and prompts (no summer energy in November).
 - **Tentpoles to plan for** (added 2026-11-05):
   - **Thanksgiving week:** going home and becoming 16 again, the relative who asks about your job or your love life, gratitude that's honest rather than performed.
-  - **The week Spotify Wrapped comes out** (usually the first week of December; confirm the date with a search): the Carousel is "2026 Wrapped, but for your feelings" — slides like "Top emotion", "Most replayed thought", "The person you texted most", "Genre of the year", ending on a prompt to write your own year in review.
+  - **The week Spotify Wrapped comes out** (usually the first week of December; confirm the date with a search): use the `wrapped_stats` format (Step 2F) — stat slides like "Top genre: spiraling at 11:47 PM", ending on a send line, not a prompt. It ran once on 2026-12-18; don't repeat it in the same season.
   - **Last week of December / first week of January:** intentions that aren't resolutions, what you're leaving in 2026, the January "new year, new me" pressure.
   - **Valentine's week, Galentine's, International Women's Day, graduation season, and back-to-school/back-to-work after summer** as they come up.
 - Record the result in `zenie_drafts.md` right under the Trending Themes line: `**This week on the calendar:** <holiday/season, or "nothing major — <season>">`.
@@ -196,6 +213,10 @@ Find what's trending culturally RIGHT NOW relevant to Zenie's audience (Gen Z an
 3. WebSearch("gen z work corporate memes <current month year>") — for the work angle
 4. WebSearch("quarter life crisis trend tiktok <current month year>") — for the future angle
 5. WebSearch("trending audio instagram reels <current month year>") — pick ONE current, widely used sound that fits the Reel's mood and name it in the Reel's `audio_suggestion` (Isabel adds it in the app)
+6. WebSearch("instagram trends this week <current month year>") and WebFetch https://newengen.com/insights/instagram-trends/ (updated every Monday) — for the Friday trend Reel and any seasonal carousel.
+7. WebFetch https://virlo.ai/trends/<YYYY-MM> (current month) — it marks each trend new, rising, peaking, fading or archived.
+
+**Only ride a trend that is new, rising or peaking.** If the source says fading or archived, skip it. Write the trend's stage and source in the Friday Reel's hypothesis. Skip trends that need a person on camera, dancing, a couple, a pet, or a licensed song as the joke itself.
 
 **Whatever you find, the post must land on journaling/reflection — see CONTENT SCOPE §1 above.** A trend is a vehicle, not the subject. Wellness and productivity trends surface constantly in these searches; borrow their phrasing, never their substance.
 
@@ -528,31 +549,9 @@ If either verification raises, DROP that meme from this week's batch and either 
 
 ---
 
-## Step 2B: Pick 1 Repost Reel from the Repost Library
+## Step 2B: Reposts — REMOVED 2026-12-15
 
-> **⚠️ CHANGED 2026-10-14 — DO NOT WebSearch for reels.** Search engines don't index individual Instagram reels, so this step returned no usable links two weeks running (weeks of 2026-10-05 and 2026-10-12). Real reels are now found every Sunday by a GitHub Action (`find_reposts.py`) that uses Meta's Business Discovery API to list recent reels from Zenie's verified cohort, and saves them to `repost_library/library.json`. Pick only from there. **TikTok is absolutely not allowed.** Do not WebFetch instagram.com (it hangs this sandbox — 2026-07-13 incident).
-
-Fetch the library and the no-repeat ledger, and keep only unused reels:
-```python
-import re
-def _norm_url(u):   # MUST match .github/scripts/mark_reposts_used.py exactly
-    u = re.sub(r"^www\.", "", re.sub(r"^https?://", "", (u or "").strip().lower()))
-    return u.split("?")[0].split("#")[0].rstrip("/")
-reels = _raw("repost_library/library.json").get("reels", [])          # _raw() is defined in Step 2A
-used_reels = {_norm_url(u["url"]) for u in _raw("repost_library/used.json").get("used", [])}
-available = [r for r in reels if _norm_url(r.get("url")) not in used_reels]
-```
-**Pick 1 reel from `available`** — the one that best fits this week's themes (work, relationships, the future) and gives you a real journaling prompt to write against. Each reel's `theme` is the opening of its own caption, so you know what it's about; `engagement_rate` is how well it did relative to the creator's following (higher is better, but fit comes first). **Skip anything that isn't a fit for Zenie as a brand, even if it performed well:** product or book promos and ads, sponsored or affiliate posts, news and political content, and personal life updates (pregnancy, family, outfits). Also skip heavy clinical mental-health topics such as depression, trauma or grief: Isabel pulled the 2026-11-23 repost (@drjulie, "Are you depressed or is it just sadness?") as too touchy a subject for Zenie. Lighter inner-life themes (asking for help, small wins, starting again, friendship) are the fit. The reel itself has to be about inner life, relationships, healing, journaling or self-reflection. For each pick, copy `url` and `creator` exactly as they appear in the library — do not edit, shorten or "fix" the url, or the no-repeat ledger won't match it.
-
-**Never put a verification flag in a caption** — no "⚠️ UNVERIFIED", "confirm before posting" or similar, in any caption, on any post type (Isabel's rule, 2026-10-15: she checks every credit herself before posting). The credit line is just `Credit: @handle`.
-
-**If `available` is empty:** still write the full caption + prompt + hypothesis, but set `url` to `null` and `creator` to `null`, and in `zenie_drafts.md` write `**URL:** ⚠️ REPOST LIBRARY EMPTY — the Sunday repost finder (find-reposts.yml) found nothing; check its run log` and `**Creator:** (add credit once a reel is chosen)`. Also add this line to the drafts file's action-required block at the bottom: `⚠️ **ACTION REQUIRED — REPOST FINDER RETURNED TOO FEW REELS:** {n} available. Check the find-reposts.yml run log.` Do NOT fall back to WebSearch.
-
-Get for each repost: `url`, `creator` (both from the library), repost caption, best time to post, and a one-sentence `hypothesis` (CONTENT SCOPE §6). **The credit goes in BOTH the Instagram caption and the Facebook caption** — see the Notion schema below.
-
-**Caption order (CONTENT SCOPE §2):** the **complete journaling prompt** and any CTA first, then a blank line and `Credit: @handle`, then a blank line and the hashtags. Never open the caption with the credit (Isabel's rule, 2026-10-26). A repost still has to give the reader something to answer — riding someone else's reel does not exempt it from the prompt rule. Write the prompt against what the reel is actually about (its `theme`), not a generic one. Do not quote the creator's caption in ours — paraphrase.
-
-You do NOT append to `repost_library/used.json` yourself — GitHub Actions (`mark_reposts_used.py`) does that when the week publishes.
+Zenie no longer posts reposts. Instagram cuts non-follower reach for accounts that post other people's content (judged over a rolling month, and applied to photos and carousels as well as Reels since April 2026), and reposts were Zenie's weakest posts anyway (about 155 people reached on average, against about 340 for memes and text cards). Do not read `repost_library/`, do not ship a `Repost` post, and do not mention the repost library in the drafts. The Friday slot is the trend Reel (Step 2G).
 
 ---
 
@@ -797,7 +796,7 @@ Fields (the renderer reads exactly these):
 - `series` — optional (CONTENT SCOPE §8).
 - `ig_caption`, `fb_caption`, `hashtags`, `best_time`, `hypothesis`, `format_slug` as for every post.
 
-What makes a send-this card work: it names a very specific moment the reader has lived (work, love, friends, the future), slightly unflattering, so that she sends it to the friend it's about or the friend who'd get it. The caption opens with a one-line reaction, then the journaling prompt, then (optionally) a send CTA: "Send this to the friend who…". Rotate `card_style` week to week.
+What makes a send-this card work: it names a very specific moment the reader has lived (work, love, friends, the future), slightly unflattering, so that she sends it to the friend it's about or the friend who'd get it. The caption opens with a one-line reaction, then (optionally) one send line: "Send this to the friend who…". No journaling prompt on `Text Card 1` (CONTENT SCOPE §2, changed 2026-12-15); the Sunday `fill_blank` card keeps its prompt. A `made_up_study` line ("A study I just made up: …") works as a `big_type` card when the Friday Reel uses another trend. Rotate `card_style` week to week.
 
 **What has worked (Isabel's feedback, week of 2026-11-23):** she loved the creative format of the `notes_app` card "gratitude list, 11:48 PM". It works because the format itself is part of the joke: a real-looking artifact (a note typed at midnight) whose honest, slightly messy lines turn a holiday cliché into something true. Keep that kind of invention in every send-this card: pick the card style whose look adds to the idea, not just the next one in the rotation.
 
@@ -812,11 +811,17 @@ Example (`fill_blank`, Sunday Scaries): "The part of Monday I'm already dreading
 
 ## Step 2F: Carousel (added 2026-11-05)
 
-`Carousel 1`, Tuesday. Rotate the format week to week (CONTENT SCOPE §3): `things_no_one_told_you`, `unsent_story`, `you_told_us`.
+`Carousel 1`, Tuesday. Rotate the format week to week (CONTENT SCOPE §3): `things_no_one_told_you`, `unsent_story`, `you_told_us`, and in December/early January or late June `havent_done_much`. `Carousel 1` carries the week's first journaling prompt on its last slide.
+
+**Wrapped carousel (`wrapped_stats`, added 2026-12-15).** Seasonal only (see §3). Set `carousel_style: "wrapped"` and `ends_with_prompt: false`. Slide 1 is `{"title": "Your <year> Wrapped", "body": "<edition name>"}`. Each middle slide is `{"title": "<small label>", "stat": "<big line>", "body": "<optional footnote>"}`, e.g. `{"title": "Most-drafted text", "stat": "\u201cHaha no worries!\u201d", "body": "Sent 212 times. Meant about 3 of them."}`. The last slide is `{"title": "<send line>"}`. Model: `posts/2026-12-14/` Carousel 2.
+
+**Month-by-month carousel (`havent_done_much`).** Cover: "I feel like I haven't done much this year." Middle slides: one month each, `number` set to the month ("Jan", "Mar"), `title` one small specific win, `body` optional. Never productivity wins (no habits, routines or streaks).
 
 Fields:
 - `slides` — a list of 5 to 8 slides, each `{"title": "...", "body": "..."}`. Slide 1 is the cover (big title, optional one-line body). The middle slides are the content, one idea each: `title` is a bold headline under 12 words, `body` is one or two plain sentences under 35 words. The LAST slide is the prompt: `title` is the complete journaling question, `body` is an optional short line (e.g. "Save this for tonight."). The renderer numbers the middle slides and styles the cover and the prompt slide on its own.
-- `series` — "Things no one told you" for that format, otherwise usually empty.
+- `series` — "Things no one told you" for that format, "Year in review" for `wrapped_stats` and `havent_done_much`, otherwise usually empty.
+- `carousel_style` — `"wrapped"` for `wrapped_stats`, otherwise leave it out.
+- `ends_with_prompt` — leave it out (true) on `Carousel 1`; `false` on any carousel that isn't the week's prompt post.
 - `ig_caption` — first line restates the cover in different words with a searchable phrase, then the prompt again, then a save or send CTA, then hashtags. `fb_caption` the same, a little more conversational.
 - `best_time`, `hypothesis`, `format_slug`, `hashtags`.
 
@@ -838,13 +843,24 @@ Rules:
 
 On weeks the Sunday Scaries slot is a quote, that quote is `Reel 2` (Sunday). Never two quote Reels in one week.
 
+**`Reel 1` (Monday) has no journaling prompt** (CONTENT SCOPE §2, changed 2026-12-15): the overlay is the joke or the moment, and the caption is a reaction plus an optional send line.
+
+### Friday trend Reel — `Reel 3`, posted as a Trial Reel (added 2026-12-15, replaces the repost)
+
+- Pick ONE trend from Step 1 that is new, rising or peaking, and use the matching format: `made_up_study` (overlay starts "A study I just made up:"), `nostalgia_pov` ("POV: it's 2016, …"), `havent_done_much` (the opening line, then one small win) or, for any other trend, `trend_reel`. Rotate the format week to week; never reuse a trend.
+- `reel_style: "pov"`, `overlay_text`, `broll_query` + two `broll_alternates` naming the literal scene (same footage rules as the POV Reel above), `audio_suggestion` (the trend's own sound when it has one).
+- Set **`trial_reel: true`**. In `zenie_drafts.md`, under the Reel's heading, write: `**Post as a Trial Reel:** schedule it in the Instagram app (Meta Business Suite doesn't appear to offer Trial Reels). Instagram shows it to non-followers first; turn on sharing to followers if it does well.`
+- No journaling prompt. Caption: a searchable first line, optionally one send line, hashtags.
+- `best_time`: Friday, e.g. "Friday 6–8 PM PST". Isabel adds this Reel's audio on Monday with `Reel 1`.
+- Hypothesis must name the trend, its source and stage, and end "For ART Lab: …" (usually what a Trial Reel's non-follower reach tells us).
+
 Fields:
 - `reel_style` — `"pov"` or `"quote"`.
 - For `pov`: `overlay_text`, one line, 8–22 words, usually starting "POV:" or describing an exact moment ("me at 11pm rewriting my five-year plan for the third time this month"). It sits over footage of the moment it describes (see the feedback above), and the words still carry the joke.
 - For `quote`: `quote` (real, attributed, under 18 words, not in `social/used_quotes.json` — Step 2C rules) and `attribution`.
 - `broll_query` — for a **quote** Reel: 2–5 words describing calm, moving stock footage that suits the mood, e.g. "rain on window night", "woman walking city sunset", "coffee steam morning light", "notebook pen writing desk". Optional `broll_alternates`: a list of 1–2 backup queries. Footage comes from Pexels automatically; you don't pick a clip. For a **POV** Reel: 3–6 words naming the literal scene in the overlay text (see the 2026-11-23 feedback above), with two `broll_alternates` that are the same scene worded differently, never a generic calm fallback.
 - `audio_suggestion` — the name of one trending Reels sound from Step 1 that fits, and why in five words. Isabel adds the sound in the app.
-- `series`, `ig_caption`, `fb_caption`, `hashtags`, `best_time`, `hypothesis`, `format_slug` (`pov_reel` or `quote_reel`).
+- `series`, `ig_caption`, `fb_caption`, `hashtags`, `best_time`, `hypothesis`, `format_slug` (`pov_reel` or `quote_reel`; for `Reel 3` one of `made_up_study`, `nostalgia_pov`, `havent_done_much`, `trend_reel`), and `trial_reel: true` on `Reel 3` only.
 
 ---
 
@@ -858,12 +874,13 @@ Isabel posts Stories in the MORNING, and she shares each post with Instagram's o
 
 Fields:
 - `frames` — in posting order:
-  - One `"feature"` frame for each of these feed posts, if it ran this week: `Reel 1`, `Carousel 1`, `Meme 1`, `Text Card 1`. (Skip `Repost 1`, and skip the Sunday post because its morning-after falls in next week.) Each has:
+  - One `"feature"` frame for each of these feed posts, if it ran this week: `Reel 1`, `Carousel 1`, `Meme 1`, `Text Card 1`. (Skip `Reel 3`: it is a Trial Reel, and sharing it to the Story would show it to followers before the trial ends. Skip the Sunday post because its morning-after falls in next week.) Each has:
     - `feature_label`: the post's label.
     - `day`: the morning after that post goes live, written like "Wed morning". Never the same day the post goes up: it isn't live yet when Isabel posts Stories.
     - `text`: the exact short line Isabel types above the shared post (under 8 words, no arrows or "swipe"/"tap" wording, in Zenie's voice, e.g. "Your 2026 Wrapped, but for feelings"). Never leave it for her to write. Each share gets its own line.
-  - At most ONE `"photo"` frame a week with `sticker: "slider"`, posted right after one of the shares on the same `day`. Set `text` (a feeling question answerable in under two seconds, under 12 words), `sticker_emoji` (the one emoji Isabel should use, matched to the question, e.g. 🔋 energy, 🔥 motivation, 😮‍💨 stress — never leave it for her to pick), `photo_query` (2–5 words, a real, moody, specific scene, no faces as the subject) and `photo_alternates` (two more queries). The slider is optional; leave it out in a week where nothing fits naturally.
-  - No polls, no question boxes and no other `photo` or `card` frames.
+  - At most ONE `"template"` frame a week (`format` of the frame: `fill_in_template`, added 2026-12-15): a fill-in template followers screenshot, fill in and post on their own Story. Set `kind: "template"`, `day` (the same morning as one of the shares), `text` (the title, under 10 words, e.g. "My 2026 in five texts") and `slots` (3–6 short labels for the blanks, e.g. ["Most sent", "Never sent", "Should've sent", "Sent at 2 AM", "Still on read"]). It renders as a frame Isabel posts as is. Never ask for anything identifying. Prefer it over the slider; at most one template OR one slider a week.
+  - At most ONE `"photo"` frame a week with `sticker: "slider"` (only in a week with no template), posted right after one of the shares on the same `day`. Set `text` (a feeling question answerable in under two seconds, under 12 words), `sticker_emoji` (the one emoji Isabel should use, matched to the question, e.g. 🔋 energy, 🔥 motivation, 😮‍💨 stress — never leave it for her to pick), `photo_query` (2–5 words, a real, moody, specific scene, no faces as the subject) and `photo_alternates` (two more queries). The slider is optional; leave it out in a week where nothing fits naturally.
+  - No polls, no question boxes and no other `photo`, `card` or `template` frames.
 - Example: Reel 1 share (Tue morning) → Carousel 1 share (Wed morning) + slider (Wed morning) → Meme 1 share (Thu morning) → Text Card 1 share (Fri morning).
 - `best_time`: "Mornings, see each frame's day". `hypothesis` (e.g. what sharing each post the next morning should do to that post's reach compared with weeks it wasn't shared). No `ig_caption`, `fb_caption` or `hashtags`.
 - Never ask for anything identifying (names, workplaces, cities, photos).
@@ -967,25 +984,7 @@ is_real = os.path.exists(jpg) and os.path.getsize(jpg) >= 20_000
 
 Render the normal Quote section if `is_real` (with `**Asset:** quote_N.jpg ...`), otherwise a SKIPPED Quote section using the same shape as the meme SKIPPED block. Either way the section includes `**ig_caption:** {ig_caption}` and `**fb_caption:** {fb_caption}`, like the meme sections.
 
-### Per-repost section (always rendered — no asset generation)
-
-```
-## Repost N — {theme}
-
-**URL:** {url}
-
-**Creator:** {creator_or_placeholder}
-
-**Repost caption:** {caption}
-
-**Best time to post:** {day, time}
-
-**Testing:** {hypothesis}
-
----
-```
-
-**`**Testing:**` is the post's one-sentence `hypothesis` (CONTENT SCOPE §6), verbatim.** It appears on every post section — meme, quote, and repost, skipped ones included. This is what makes the weekly review a review of the *bet* and not just of the artwork: Catie should be able to read what each post was trying to do before she approves it. Render the line even for a SKIPPED post, since the thinking behind it is still worth keeping.
+**`**Testing:**` is the post's one-sentence `hypothesis` (CONTENT SCOPE §6), verbatim.** It appears on every post section, skipped ones included. This is what makes the weekly review a review of the *bet* and not just of the artwork: Catie should be able to read what each post was trying to do before she approves it. Render the line even for a SKIPPED post, since the thinking behind it is still worth keeping.
 
 ### Per-section format for the newer types (added 2026-11-05)
 
@@ -1013,14 +1012,14 @@ N. {prompt}
 ---
 ```
 
-Use the same shape for `## Text Card N — {theme}` (with `**Card ({card_style}):**` and the card's text or messages), `## Reel N — {theme}` (with `**Style:**`, the overlay text or quote, `**Footage search:**` broll_query and `**Add this sound in the app:**` audio_suggestion), and `## Story 1 — {theme}` (with each frame's text and the sticker to add, including the slider emoji and the question box's `sticker_text` written out as `Sticker text: "…"`, no captions). For Story 1, write one line per frame in posting order: a share as `{day}: share the live {feature_label} — open it on @zenie.app → paper airplane → Add to story → type "{text}" above it`, and the slider as `{day}, right after: slider frame "{text}" — add the slider sticker with {sticker_emoji}`.
+Use the same shape for `## Text Card N — {theme}` (with `**Card ({card_style}):**` and the card's text or messages), `## Reel N — {theme}` (with `**Style:**`, the overlay text or quote, `**Footage search:**` broll_query and `**Add this sound in the app:**` audio_suggestion), and `## Story 1 — {theme}` (with each frame's text and the sticker to add, including the slider emoji and the question box's `sticker_text` written out as `Sticker text: "…"`, no captions). For Story 1, write one line per frame in posting order: a share as `{day}: share the live {feature_label} — open it on @zenie.app → paper airplane → Add to story → type "{text}" above it`, and the slider as `{day}, right after: slider frame "{text}" — add the slider sticker with {sticker_emoji}`. A template frame is `{day}, right after: fill-in template "{text}" — post it as is; followers fill it in on their own Story`. For `Reel 3`, add the `**Post as a Trial Reel:**` line from Step 2G under its heading.
 
 ### Week-at-a-glance (after the last post section, before the footer)
 
 ```
 ## This week's sequence
 
-{Mon Reel (Quarter-Life Check-In) · Tue Carousel · Wed Meme · Thu Text Card · Fri Repost · Sun Text Card or Quote (Sunday Scaries) · Story shares Tue–Fri mornings}
+{Mon Reel (Quarter-Life Check-In) · Tue Carousel · Wed Meme · Thu Text Card · Fri Trend Reel (Trial Reel) · Sun Text Card or Quote (Sunday Scaries) · Story shares Tue–Fri mornings}
 
 {one line confirming every feed post is on its own day — CONTENT SCOPE §3}
 ```
@@ -1325,11 +1324,11 @@ Make sure every feed post has a distinct `best_time` on a different day — the 
 
 ## Step 7: Build review state (added to the bundle; Slack posting is handled automatically)
 
-Build `social/review-state.json` with the full post state: week_date, preview_url, slack_thread_ts set to null, slack_error set to null, and for each post: label, notion_page_id, all captions, hashtags, `media_url`, url/creator (reposts), quote/attribution and `ig_caption` + `fb_caption` (quotes), `hypothesis`, `format_slug`, approved=false.
+Build `social/review-state.json` with the full post state: week_date, preview_url, slack_thread_ts set to null, slack_error set to null, and for each post: label, notion_page_id, all captions, hashtags, `media_url`, quote/attribution and `ig_caption` + `fb_caption` (quotes), `hypothesis`, `format_slug`, approved=false.
 
 **`hypothesis` is REQUIRED on every post** (CONTENT SCOPE §6) — memes and the Story included. The meme render step reads it out of review-state and writes it to the meme's Notion row, so a meme shipped without a `hypothesis` loses it permanently. Do not ship an empty string.
 
-**Every post carries `post_type`** — exactly one of `Meme`, `Carousel`, `Reel`, `Text Card`, `Repost`, `Quote Image`, `Story` — and a `label` from CONTENT SCOPE §3 (`Meme 1`, `Carousel 1`, `Reel 1`, `Text Card 1`, `Repost 1`, then `Text Card 2` / `Reel 2` / `Quote 1` for Sunday, and `Story 1`), plus `best_time` and `series` when it has one.
+**Every post carries `post_type`** — exactly one of `Meme`, `Carousel`, `Reel`, `Text Card`, `Quote Image`, `Story` — and a `label` from CONTENT SCOPE §3 (`Reel 1`, `Carousel 1`, `Meme 1`, `Text Card 1`, `Reel 3` for the Friday trend Reel, then `Text Card 2` / `Reel 2` / `Quote 1` for Sunday, `Carousel 2` only for a seasonal `wrapped_stats` swap, and `Story 1`), plus `best_time` and `series` when it has one.
 
 **Text Cards, Carousels, Reels and Stories (rendered by the Action — 2026-11-05):** set `media_url: null` and `notion_page_id: null`, and include exactly the fields from Steps 2E–2H (`card_style` + its text fields; `slides`; `reel_style` + `overlay_text` or `quote`/`attribution` + `broll_query` + `audio_suggestion`; `frames`). The Action renders them, fills `media_url` and `media_urls`, creates the Notion rows, and posts them to Slack.
 
@@ -1339,7 +1338,7 @@ Build `social/review-state.json` with the full post state: week_date, preview_ur
 - `skipped` = true  and  `media_url` = null  (this is the signal that tells the render step to build it)
 - `notion_page_id` = null (the render step creates the meme's Notion row automatically — do NOT create meme rows yourself in Step 6)
 - plus `ig_caption`, `fb_caption`, `hashtags`, `best_time`, `hypothesis`, `format_slug`
-The `post-social-to-slack` Action will render `meme_library/clips/<meme_slug>.mp4` with your overlay, fill `media_url`, set `skipped=false`, mark the slug used (no-repeat), create the Notion row, and post it to Slack. A Quote Image ships with `needs_render: true` and `media_url: null` (Step 2C). Reposts carry url/creator.
+The `post-social-to-slack` Action will render `meme_library/clips/<meme_slug>.mp4` with your overlay, fill `media_url`, set `skipped=false`, mark the slug used (no-repeat), create the Notion row, and post it to Slack. A Quote Image ships with `needs_render: true` and `media_url: null` (Step 2C). The Friday Reel carries `trial_reel: true`.
 
 **`preview_url` MUST be the GitHub Pages URL, not jsDelivr.** Use exactly this format:
 `https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/[DATE]/`

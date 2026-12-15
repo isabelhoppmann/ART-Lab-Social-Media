@@ -46,6 +46,9 @@ def notes(post):
     out = []
     if t == "reel":
         out.append("No sound is baked in: add a trending audio in the Instagram app when posting.")
+        if post.get("trial_reel"):
+            out.append("<b>Post as a Trial Reel</b> (Instagram shows it to non-followers first). Schedule it in the Instagram app: "
+                       "Meta Business Suite doesn't appear to offer Trial Reels. Turn on \"Share to followers automatically\" if it does well.")
         if post.get("broll", {}).get("page"):
             out.append(f'Footage: <a href="{esc(post["broll"]["page"])}" target="_blank">Pexels</a> (free to use, no credit needed).')
     if t == "story":
@@ -55,6 +58,10 @@ def notes(post):
                 lab = esc(fr.get("feature_label", ""))
                 out.append(f"Frame {i} ({day.rstrip(': ') or 'any morning'}): <b>share the live {lab}</b> (no image here). Open {lab} on @zenie.app, "
                            f"tap the paper airplane, tap Add to story, and type \"{esc(fr.get('text', ''))}\" above it.")
+                continue
+            if (fr.get("kind") or "") == "template":
+                out.append(f"Frame {i}{' (' + day.rstrip(': ') + ')' if day else ''}: <b>fill-in template</b>. Post it as is; "
+                           "followers screenshot it, fill it in and post it on their own Story.")
                 continue
             st = (fr.get("sticker") or "").lower()
             if st:
