@@ -1,0 +1,15 @@
+Morning Briefing December 16, 2026
+=== ROBOTICS & AI ===
+- OpenAI launched Skydive on December 15, a macOS voice interface that lets users control their computer in real time and that the company says is more than 10 times faster than its existing computer-use feature, available to ChatGPT Pro users outside the EEA, UK, and Switzerland and to all Business Premium users. https://www.aljazeera.com/economy/2026/12/15/openai-launches-ai-interface-for-controlling-computer-by-voice
+- Chinese automaker Seres launched AIROB on December 15, a new robotics brand spanning consumer, service, and industrial applications, with its first consumer product — a quadruped robot — set to debut December 17. https://technode.com/2026/12/15/seres-launches-airob-robotics-brand-with-consumer-robot-dog-due-december-17/
+- Galbot announced on December 16 that it has become the first embodied AI company to hold an exclusive partnership with the International Table Tennis Federation, with its ET1 humanoid and commercial robots set to debut at the 2027 ITTF Singles World Cup in Montpellier, France. https://en.antaranews.com/news/450275/galbot-and-ittf-announce-strategic-partnership-in-embodied-ai-as-federation-marks-its-centenary
+=== RESEARCH ===
+- Hierarchical Policy Learning for Dexterous Manipulation (arXiv:2612.24999, December 15) surveys multi-fingered hand systems and proposes a three-layer architecture separating task decision-making, motion generation, and contact execution, arguing contact data will be the key resource constraining further progress. https://arxiv.org/abs/2612.24999
+- Gaia-VLA (arXiv:2612.14139, December 9) introduces a hierarchical vision-language-action framework that transforms geometric camera features into the robot end-effector frame and reports a 59.3% average success rate under jointly unseen object and camera poses. https://arxiv.org/abs/2612.14139
+=== FUNDING & INVESTMENT ===
+- Grip, a Zurich startup building autonomous robots that remove plastic contaminants from organic food waste, raised $3 million in pre-seed funding co-led by Vitamin C and Movens Capital, announced December 16. https://aipressroom.com/grip-3m-waste-robotics/
+=== COMPETITOR WATCH ===
+- EU member states voted on December 15 to authorize Tesla's assisted driving software across the bloc, allowing the system to steer, accelerate, and brake under constant driver supervision; Tesla said deployment will begin once the European Commission publishes formal approval, expected in January. https://cnbc.com/2026/12/15/tesla-eu-assisted-driving.html
+=== BAY AREA ===
+- The Creative Growth Art Center Holiday Show & Shop, featuring works by artists from its Oakland studio, runs through January 30, 2027, at 355 24th Street, Oakland. https://www.creativegrowth.org/
+#KEYS: openai-skydive-launch, seres-airob-brio, galbot-ittf-partnership, hierarchical-policy-dexterous-manipulation, gaia-vla, grip-preseed-2026, tesla-eu-assisted-driving, creative-growth-holiday-2026
