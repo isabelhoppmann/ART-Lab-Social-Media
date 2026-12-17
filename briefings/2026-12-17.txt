@@ -1,0 +1,15 @@
+Morning Briefing December 17, 2026
+=== ROBOTICS & AI ===
+- Attorneys general from four US states filed suit on December 16 against Anthropic, OpenAI, Google, Meta, and SpaceX, seeking a court order to block high-risk AI training until companies demonstrate safety with independent oversight. https://www.cnbc.com/2026/12/16/four-states-sue-anthropic-openai-meta-spacex-over-safety-concerns.html
+- Commerce Secretary Howard Lutnick is testifying today before the Senate Banking Committee on oversight of Nvidia chip exports to China and allegations that chips were diverted through third countries. https://www.aljazeera.com/economy/2026/12/17/why-is-us-commerce-secretary-lutnick-testifying-on-ai-chip-exports
+- Tesla suspended its Robotaxi service in Round Rock and Pflugerville, Texas on December 16 after a Cybercab struck a highway guardrail on December 15, two weeks after the company expanded service to those cities. https://electrek.co/2026/12/16/tesla-suspends-robotaxi-in-round-rock-tx-after-crash-just-2-weeks-into-service/
+=== RESEARCH ===
+- HWM-0 is a unified robot learning world model trained on over 100,000 hours of human, robot, and simulated experience that achieves competitive results across five benchmarks without task-specific fine-tuning, submitted December 15. https://arxiv.org/abs/2612.24933
+- University of Hong Kong researchers and Kinetix built SMASH, the first humanoid to play table tennis outdoors using only onboard cameras, running on a Unitree G1 with under $2,500 in hardware, with the paper accepted to IEEE Transactions on Robotics. https://spectrum.ieee.org/ping-pong-humanoid-robot
+=== FUNDING & INVESTMENT ===
+- Physical Intelligence raised $1.5 billion at a $20.6 billion valuation on December 16 and introduced π1, an 8-billion-parameter action-native multimodal robot model that runs on robots it was not trained on. https://siliconangle.com/2026/12/16/physical-intelligence-a-startup-building-ai-brains-for-real-world-robots-raises-1-5b-in-funding/
+- Persim Labs raised $12 million in seed funding from Spark Capital on December 16 for its Human2Sim pipeline, which builds robot-training simulations from ordinary human video without teleoperation hardware. https://shattered.io/persim-labs-12m-seed-human2sim-robots-human-video-dec-17/
+=== COMPETITOR WATCH ===
+- Agility Robotics will demo its Digit 5 humanoid prototype at CES 2027, January 6-9 in Las Vegas, and reports more than $300 million in multiyear orders from GXO, Schaeffler, and Toyota. https://www.unite.ai/agility-plans-live-digit-5-prototype-demos-at-ces-2027-in-las-vegas/
+- Intuition Robotics will demonstrate ElliQ's new home-safety capability for older adults at CES 2027, January 6-9 at booth 53732 in The Venetian. https://twice.com/industry/ces/elliq-to-demonstrate-ai-companion-for-older-adults-at-ces-2027
+#KEYS: ai-safety-states-lawsuit, nvidia-lutnick-senate-hearing, tesla-robotaxi-crash, hwm-0-world-model, smash-ping-pong-humanoid, physical-intelligence-pi1-funding, persim-labs-seed, agility-digit5-ces2027, elliq-ces2027-demo
