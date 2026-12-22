@@ -8,33 +8,36 @@
 
 ---
 
-## Reel 1 — Quarter-Life Check-In (pov_reel)
+## Reel 1 — I feel like I haven't done much this year (havent_done_much)
 
-**Style:** pov
-**Overlay text:** me at 11pm on a work night, deciding whether to quit, then checking if I even get Christmas Eve off
-**Footage search:** woman laptop bed night
-**Alternates:** woman typing laptop bedroom night · laptop open bed dark room
-**Add this sound in the app:** Hot Cocoa Swing by Peaceful Reveries: cozy holiday sound, ironic with the dread
+**Style:** notes (a note typed live)
+**Title:** I feel like I haven't done much this year, rewritten at the end to: I feel like I've been through a lot this year
+- Jan: Muted the group chat
+- Mar: Cried at work and still made my 2:00
+- Jun: Left a party without saying bye to anyone
+- Aug: Did not text him back (first typed as "Texted him back", then deleted)
+- Nov: Told everyone I was "just tired"
+**Add this sound in the app:** Coming Up Roses by Harry Styles: the sound this trend uses. If Instagram won't offer it to the account, use Hot Cocoa Swing by Peaceful Reveries
 
 **ig_caption:**
-Career anxiety at 26 hits different the week of Christmas.
+The year in review nobody asked for.
 
-Send this to the friend who has the same tab open.
+Send this to the friend who swears she did nothing this year.
 
-#quarterlifecrisis #careeranxiety #quarterlifecheckin #zenieapp
+#yearinreview #2026recap #quarterlifecrisis #relatable #zenieapp
 
 **fb_caption:**
-Career anxiety the week of Christmas is its own genre. Send this to the friend who has the same tab open.
+The year in review nobody asked for. Send this to the friend who swears she did nothing this year.
 
-#quarterlifecrisis #careeranxiety #quarterlifecheckin #zenieapp
+#yearinreview #2026recap #quarterlifecrisis #relatable #zenieapp
 
-**hashtags:** #quarterlifecrisis #careeranxiety #quarterlifecheckin #zenieapp
+**hashtags:** #yearinreview #2026recap #quarterlifecrisis #relatable #zenieapp
 
-**Best time to post:** Monday 7–9 PM PST
+**Best time to post:** Tuesday 7–9 PM PST
 
-**Testing:** A POV Reel about quitting-versus-PTO math, with a send line instead of a prompt, because the last six send-free, prompt-heavy posts got 0 sends; expect at least 1 send and higher non-follower reach than the Dec 14 Monday Reel. For ART Lab: tells us whether a specific, funny work moment with a send line beats a soft reflective POV on reach.
+**Testing:** Replaces the 11pm quit-or-PTO Reel (Isabel, Dec 22: not engaging, off the Dec 15 plan, footage unrelated to the text). Rides "I feel like I haven't done much this year" (New Engen, Dec 2026, listed as still going strong) as a note typed live, so the picture is the writing; expect a longer average watch time than the Dec 14 Monday Reel and at least 1 send. For ART Lab: tells us whether a Reel built from moving type holds people longer than text over stock footage.
 
-**Asset:** reel_1.mp4: rendered automatically
+**Asset:** reel_1.mp4
 
 ---
 
@@ -46,7 +49,7 @@ Career anxiety the week of Christmas is its own genre. Send this to the friend w
 3. **You can leave the family dinner for a ten-minute walk** — Saying "I need some air" is a full sentence. Nobody will ask a follow-up question.
 4. **Your phone's "Year in Review" is not a performance review** — A camera roll of coffee and screenshots isn't a verdict on whether the year counted.
 5. **The friend who went quiet in March might be waiting for you to go first** — A text that says "I thought of you today" costs nothing and has a better hit rate than you think.
-6. **It's allowed to not have a plan for next year yet** — January 1 is a Thursday. You have until at least Friday.
+6. **It's allowed to not have a plan for next year yet** — January 1 is a Friday. You have until at least Monday.
 7. **What's one thing you're ready to stop explaining to people?** — Save this for tonight.
 
 **ig_caption:**
@@ -65,7 +68,7 @@ Things nobody tells you about the week between Christmas and New Year's. Here's 
 
 **hashtags:** #thingsnoonetoldyou #journalingprompts #quarterlifecrisis #zenieapp
 
-**Best time to post:** Tuesday 7–9 PM PST
+**Best time to post:** Saturday 7–9 PM PST
 
 **Testing:** A things_no_one_told_you carousel (rotating from last week's unsent_story) tied to the dead week after Christmas, mixing one small fix with truths about work, friends and the future; expect more saves than the Dec 14 carousel (3 saves) because the cover names a moment everyone is about to be in. For ART Lab: tells us whether a dated, situation-specific cover beats a generic year-end cover on carousel saves.
 
@@ -132,77 +135,82 @@ Christmas Eve, and the questions have been scheduled. Send this to the friend wh
 
 ---
 
-## Reel 3 — A study I just made up (made_up_study)
+## Reel 3 — The 5 stages of being home for Christmas (trend_reel)
 
 **Post as a Trial Reel:** schedule it in the Instagram app (Meta Business Suite doesn't appear to offer Trial Reels). Instagram shows it to non-followers first; turn on sharing to followers if it does well.
 
-**Style:** pov
-**Overlay text:** A study I just made up: 9 out of 10 people say "I'm good, just tired" at Christmas dinner and mean "ask me in January"
-**Footage search:** family christmas dinner table conversation
-**Alternates:** family holiday dinner table talking · christmas dinner table people laughing
+**Style:** battery (one battery draining)
+- 100%: Hugging everyone at the door
+- 68%: Explaining what I do for work, again
+- 37%: "So, are you seeing anyone?"
+- 12%: Volunteering to take out the trash
+- 1%: Hiding in the bathroom with my phone
+- Charging: In bed with leftovers
 **Add this sound in the app:** Hot Cocoa Swing by Peaceful Reveries: cozy holiday sound, peaking this month
 
 **ig_caption:**
-Christmas dinner honesty levels, ranked by a study with a sample size of me.
+Social battery on Christmas Day, in real time.
 
-Send this to whoever is also saying "just tired" today.
+Send this to whoever is in the bathroom right now.
 
-#christmasanxiety #familyholidays #quarterlifecrisis #zenieapp
+#christmasday #socialbattery #familyholidays #quarterlifecrisis #zenieapp
 
 **fb_caption:**
-Christmas dinner honesty levels, ranked by a study with a sample size of me. Send this to whoever is also saying "just tired" today.
+Social battery on Christmas Day, in real time. Send this to whoever is in the bathroom right now.
 
-#christmasanxiety #familyholidays #quarterlifecrisis #zenieapp
+#christmasday #socialbattery #familyholidays #quarterlifecrisis #zenieapp
 
-**hashtags:** #christmasanxiety #familyholidays #quarterlifecrisis #zenieapp
+**hashtags:** #christmasday #socialbattery #familyholidays #quarterlifecrisis #zenieapp
 
 **Best time to post:** Friday 6–8 PM PST
 
-**Testing:** 'A study I just made up' (trend per New Engen Instagram trends, Dec 2026, listed as a current format; stage not independently confirmed) on Christmas Day footage, posted as a Trial Reel so non-followers see it first; expect reach above the 150–600 recent range if the trial works. For ART Lab: tells us whether Trial Reels reach more non-followers than regular Reels.
+**Testing:** Replaces the made-up-study Reel (Isabel, Dec 22: random and meaningless; its footage was also a Hanukkah table under Christmas text). Rides "5 Stages of Being" (New Engen, Dec 2026, listed as still going strong) with one draining battery as the whole visual, posted as a Trial Reel; expect reach above the recent 150–600 range. For ART Lab: tells us whether one simple moving object explains an idea faster than text over stock footage.
 
-**Asset:** reel_3.mp4: rendered automatically
+**Asset:** reel_3.mp4
 
 ---
 
-## Reel 2 — Sunday Scaries quote (quote_reel)
+## Reel 2 — The last Sunday of 2026 (quote_reel)
 
-**Style:** quote
+**Style:** dawn (night sky turning to morning)
 **Quote:** “Let everything happen to you: beauty and terror. Just keep going. No feeling is final.” — Rainer Maria Rilke
-**Footage search:** rain on window night
-**Alternates:** woman walking city night lights · candle flame dark room
 **Add this sound in the app:** Any soft piano sound: slow and quiet under the quote
 
 **ig_caption:**
-Sunday Scaries, the last one of 2026.
+The last Sunday of 2026.
 
-What's the feeling you're most afraid will still be here in January?
+What's one feeling from this year you were sure would never end, and then it did?
 
-Save this for the Sunday night version of you.
+Save this for the next time one feels permanent.
 
-#sundayscaries #journalingprompts #quarterlifecrisis #zenieapp
+#quotestoliveby #journalingprompts #quarterlifecrisis #selfreflection #zenieapp
 
 **fb_caption:**
-Sunday Scaries, the last one of 2026. Journal on this tonight: what's the feeling you're most afraid will still be here in January? Save this for the Sunday night version of you.
+The last Sunday of 2026.
 
-#sundayscaries #journalingprompts #quarterlifecrisis #zenieapp
+Journal on this tonight: what's one feeling from this year you were sure would never end, and then it did?
 
-**hashtags:** #sundayscaries #journalingprompts #quarterlifecrisis #zenieapp
+Save this for the next time one feels permanent.
+
+#quotestoliveby #journalingprompts #quarterlifecrisis #selfreflection #zenieapp
+
+**hashtags:** #quotestoliveby #journalingprompts #quarterlifecrisis #selfreflection #zenieapp
 
 **Best time to post:** Sunday 6–8 PM PST
 
-**Testing:** A short Rilke quote Reel on moving footage (rotating from last week's finish-the-sentence card) with one specific prompt about the January fear; expect more comments from existing followers than the Dec 14 Sunday card and more reach than a static quote image. For ART Lab: tells us whether quote Reels earn more reach than static cards on a prompt-led slot.
+**Testing:** Same Rilke quote, new title and picture (Isabel, Dec 22: the Sunday Scaries title and the dark car footage didn't suit this Sunday). Night turns to morning as the lines appear, so the picture says what the quote says; the prompt asks about a feeling that ended. Expect more saves than the Dec 14 Sunday card. For ART Lab: tells us whether changing light with one line of text at a time earns saves.
 
-**Asset:** reel_2.mp4: rendered automatically
+**Asset:** reel_2.mp4
 
 ---
 
 ## Story 1 — Quarter-Life Check-In shares (story_check_in)
 
-- Tue morning: share the live Reel 1: open it on @zenie.app → paper airplane → Add to story → type "The quit-or-PTO math is real" above it
-- Wed morning: share the live Carousel 1: open it on @zenie.app → paper airplane → Add to story → type "For the dead week after Christmas" above it
-- Wed morning, right after: fill-in template "My 2026 promises, audited" (slots: Said I would, Actually did, Did instead, Still pending, Never mentioning again): post it as is; followers fill it in on their own Story
+- Wed morning: share the live Reel 1: open it on @zenie.app → paper airplane → Add to story → type "My 2026, for the record" above it
+- Wed morning, right after: fill-in template "My 2026 promises, audited": post story_1 image as is; followers fill it in on their own Story
 - Thu morning: share the live Meme 1: open it on @zenie.app → paper airplane → Add to story → type "Your skip-the-party accomplice" above it
 - Fri morning: share the live Text Card 1: open it on @zenie.app → paper airplane → Add to story → type "Merry Christmas, answer ready?" above it
+- Sun morning: share the live Carousel 1: open it on @zenie.app → paper airplane → Add to story → type "For the dead week after Christmas" above it
 
 **Best time to post:** Mornings, see each frame's day
 
@@ -212,8 +220,6 @@ Sunday Scaries, the last one of 2026. Journal on this tonight: what's the feelin
 
 ## This week's sequence
 
-Mon Reel 1 (Quarter-Life Check-In) · Tue Carousel 1 · Wed Meme 1 · Thu Text Card 1 · Fri Reel 3 (Trial Reel) · Sun Reel 2 (Sunday Scaries quote) · Story shares Tue–Fri mornings
-
-Every feed post is on its own day; prompts only on Tue Carousel 1 and Sun Reel 2; no reposts; one library clip (Wed meme).
+Tue Reel 1 · Wed Meme 1 · Thu Text Card 1 · Fri Reel 3 (Trial Reel) · Sat Carousel 1 · Sun Reel 2 · Story shares Wed, Thu, Fri, Sun mornings
 
 *Generated: 2026-12-21 | Zenie Social Media Agent*
