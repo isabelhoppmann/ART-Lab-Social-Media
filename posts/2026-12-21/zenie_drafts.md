@@ -33,7 +33,7 @@ The year in review nobody asked for. Send this to the friend who swears she did 
 
 **hashtags:** #yearinreview #2026recap #quarterlifecrisis #relatable #zenieapp
 
-**Best time to post:** Tuesday 7–9 PM PST
+**Best time to post:** Saturday 7–9 PM PST
 
 **Testing:** Replaces the 11pm quit-or-PTO Reel (Isabel, Dec 22: not engaging, off the Dec 15 plan, footage unrelated to the text). Rides "I feel like I haven't done much this year" (New Engen, Dec 2026, listed as still going strong) as a note typed live, so the picture is the writing; expect a longer average watch time than the Dec 14 Monday Reel and at least 1 send. For ART Lab: tells us whether a Reel built from moving type holds people longer than text over stock footage.
 
@@ -68,7 +68,7 @@ Things nobody tells you about the week between Christmas and New Year's. Here's 
 
 **hashtags:** #thingsnoonetoldyou #journalingprompts #quarterlifecrisis #zenieapp
 
-**Best time to post:** Saturday 7–9 PM PST
+**Best time to post:** Tuesday 7–9 PM PST
 
 **Testing:** A things_no_one_told_you carousel (rotating from last week's unsent_story) tied to the dead week after Christmas, mixing one small fix with truths about work, friends and the future; expect more saves than the Dec 14 carousel (3 saves) because the cover names a moment everyone is about to be in. For ART Lab: tells us whether a dated, situation-specific cover beats a generic year-end cover on carousel saves.
 
@@ -206,11 +206,11 @@ Save this for the next time one feels permanent.
 
 ## Story 1 — Quarter-Life Check-In shares (story_check_in)
 
-- Wed morning: share the live Reel 1: open it on @zenie.app → paper airplane → Add to story → type "My 2026, for the record" above it
+- Wed morning: share the live Carousel 1: open it on @zenie.app → paper airplane → Add to story → type "For the dead week after Christmas" above it
 - Wed morning, right after: fill-in template "My 2026 promises, audited": post story_1 image as is; followers fill it in on their own Story
 - Thu morning: share the live Meme 1: open it on @zenie.app → paper airplane → Add to story → type "Your skip-the-party accomplice" above it
 - Fri morning: share the live Text Card 1: open it on @zenie.app → paper airplane → Add to story → type "Merry Christmas, answer ready?" above it
-- Sun morning: share the live Carousel 1: open it on @zenie.app → paper airplane → Add to story → type "For the dead week after Christmas" above it
+- Sun morning: share the live Reel 1: open it on @zenie.app → paper airplane → Add to story → type "My 2026, for the record" above it
 
 **Best time to post:** Mornings, see each frame's day
 
@@ -220,6 +220,6 @@ Save this for the next time one feels permanent.
 
 ## This week's sequence
 
-Tue Reel 1 · Wed Meme 1 · Thu Text Card 1 · Fri Reel 3 (Trial Reel) · Sat Carousel 1 · Sun Reel 2 · Story shares Wed, Thu, Fri, Sun mornings
+Tue Carousel 1 · Wed Meme 1 · Thu Text Card 1 · Fri Reel 3 (Trial Reel) · Sat Reel 1 · Sun Reel 2 · Story shares Wed, Thu, Fri, Sun mornings
 
 *Generated: 2026-12-21 | Zenie Social Media Agent*
