@@ -373,7 +373,8 @@
       "why_it_works": "Reels get the most reach of any format and are the main way new people find an account. A short text reel is watched to the end, and watch time is the top Reels signal.",
       "proven_by": [],
       "evidence": "Not verified against specific cohort posts (Instagram doesn't expose that data). A common shape across the niche; treat as a prior and let the Sunday scorer decide.",
-      "notes": "Footage is sourced automatically from Pexels by `broll_query` (calm, no faces needed). Name the trending sound to add in `audio_suggestion`."
+      "notes": "RETIRED 2026-12-22 (Isabel): stock footage kept not matching the text. Use the drawn Reel styles in AGENT_INSTRUCTIONS Step 2G. Footage is sourced automatically from Pexels by `broll_query` (calm, no faces needed). Name the trending sound to add in `audio_suggestion`.",
+      "retired": "2026-12-22"
     },
     {
       "slug": "quote_reel",
@@ -434,13 +435,12 @@
         "New Engen Instagram trends, Dec 2026"
       ],
       "evidence": "Trend report, not measured on Zenie.",
-      "notes": "Year-end (December/early January) or mid-year. Wins are small and human, never productivity (no habits, routines, streaks)."
+      "notes": "As a Reel: drawn style only (Step 2G), never stock footage (2026-12-22). Year-end (December/early January) or mid-year. Wins are small and human, never productivity (no habits, routines, streaks)."
     },
     {
       "slug": "made_up_study",
       "name": "A study I just made up",
       "post_types": [
-        "Reel",
         "Text Card"
       ],
       "new_2026_12": true,
@@ -451,7 +451,7 @@
         "New Engen Instagram trends, Dec 2026 ('A Study I Just Made Up')"
       ],
       "evidence": "Trend report, not measured on Zenie.",
-      "notes": "Example: 'A study I just made up: 87% of quick coffees with a friend turn into a two-hour therapy session.' The stat must be obviously a joke; never mimic a real study, publication or institution."
+      "notes": "Not as a Reel (Isabel, 2026-12-22: random and meaningless). Example: 'A study I just made up: 87% of quick coffees with a friend turn into a two-hour therapy session.' The stat must be obviously a joke; never mimic a real study, publication or institution."
     },
     {
       "slug": "nostalgia_pov",
@@ -467,7 +467,7 @@
         "Virlo TikTok/IG trend tracker, Dec 2026 (peaking)"
       ],
       "evidence": "Trend report, not measured on Zenie.",
-      "notes": "Isabel adds the audio by hand. If the account can't use the licensed track, she uses any trending nostalgic sound."
+      "notes": "As a Reel: drawn style only (Step 2G), never stock footage (2026-12-22). Isabel adds the audio by hand. If the account can't use the licensed track, she uses any trending nostalgic sound."
     },
     {
       "slug": "trend_reel",
@@ -483,7 +483,7 @@
         "Weekly trend research (Step 1)"
       ],
       "evidence": "Name the trend source and its stage (new/rising/peaking) in the hypothesis.",
-      "notes": "Use made_up_study or nostalgia_pov when one of those fits; trend_reel is for any other trend. Skip trends that need a person on camera, dancing, a couple or a pet."
+      "notes": "As a Reel: drawn style only (Step 2G), never stock footage (2026-12-22). Use made_up_study or nostalgia_pov when one of those fits; trend_reel is for any other trend. Skip trends that need a person on camera, dancing, a couple or a pet."
     },
     {
       "slug": "fill_in_template",

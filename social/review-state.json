@@ -7,34 +7,52 @@
     {
       "label": "Reel 1",
       "post_type": "Reel",
-      "format_slug": "pov_reel",
-      "series": "Quarter-Life Check-In",
-      "reel_style": "pov",
-      "overlay_text": "me at 11pm on a work night, deciding whether to quit, then checking if I even get Christmas Eve off",
-      "broll_query": "woman laptop bed night",
-      "broll_alternates": [
-        "woman typing laptop bedroom night",
-        "laptop open bed dark room"
-      ],
-      "audio_suggestion": "Hot Cocoa Swing by Peaceful Reveries: cozy holiday sound, ironic with the dread",
-      "ig_caption": "Career anxiety at 26 hits different the week of Christmas.\n\nSend this to the friend who has the same tab open.\n\n#quarterlifecrisis #careeranxiety #quarterlifecheckin #zenieapp",
-      "fb_caption": "Career anxiety the week of Christmas is its own genre. Send this to the friend who has the same tab open.\n\n#quarterlifecrisis #careeranxiety #quarterlifecheckin #zenieapp",
-      "hashtags": "#quarterlifecrisis #careeranxiety #quarterlifecheckin #zenieapp",
-      "best_time": "Monday 7\u20139 PM PST",
-      "hypothesis": "A POV Reel about quitting-versus-PTO math, with a send line instead of a prompt, because the last six send-free, prompt-heavy posts got 0 sends; expect at least 1 send and higher non-follower reach than the Dec 14 Monday Reel. For ART Lab: tells us whether a specific, funny work moment with a send line beats a soft reflective POV on reach.",
+      "format_slug": "havent_done_much",
+      "series": null,
+      "reel_style": "notes",
+      "overlay_text": "I feel like I haven't done much this year",
+      "audio_suggestion": "Coming Up Roses by Harry Styles: the sound this trend uses. If Instagram won't offer it to the account, use Hot Cocoa Swing by Peaceful Reveries",
+      "ig_caption": "The year in review nobody asked for.\n\nSend this to the friend who swears she did nothing this year.\n\n#yearinreview #2026recap #quarterlifecrisis #relatable #zenieapp",
+      "fb_caption": "The year in review nobody asked for. Send this to the friend who swears she did nothing this year.\n\n#yearinreview #2026recap #quarterlifecrisis #relatable #zenieapp",
+      "hashtags": "#yearinreview #2026recap #quarterlifecrisis #relatable #zenieapp",
+      "best_time": "Saturday 7–9 PM PST",
+      "hypothesis": "Replaces the 11pm quit-or-PTO Reel (Isabel, Dec 22: not engaging, off the Dec 15 plan, footage unrelated to the text). Rides \"I feel like I haven't done much this year\" (New Engen, Dec 2026, listed as still going strong) as a note typed live, so the picture is the writing; expect a longer average watch time than the Dec 14 Monday Reel and at least 1 send. For ART Lab: tells us whether a Reel built from moving type holds people longer than text over stock footage.",
       "media_url": "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-12-21/reel_1.mp4",
       "notion_page_id": null,
       "approved": false,
-      "broll": {
-        "id": 25456501,
-        "page": "https://www.pexels.com/video/otel-odasi-keyfi-25456501/",
-        "query": "woman laptop bed night"
-      },
       "media_urls": [
         "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-12-21/reel_1.mp4"
       ],
       "skipped": false,
-      "slack_posted": true
+      "slack_posted": true,
+      "note_title": "I feel like I haven't done much this year",
+      "note_title_swap": [
+        "I haven't done much",
+        "I've been through a lot"
+      ],
+      "note_items": [
+        {
+          "label": "Jan",
+          "text": "Muted the group chat"
+        },
+        {
+          "label": "Mar",
+          "text": "Cried at work and still made my 2:00"
+        },
+        {
+          "label": "Jun",
+          "text": "Left a party without saying bye to anyone"
+        },
+        {
+          "label": "Aug",
+          "typo": "Texted him back",
+          "text": "Did not text him back"
+        },
+        {
+          "label": "Nov",
+          "text": "Told everyone I was \"just tired\""
+        }
+      ]
     },
     {
       "label": "Carousel 1",
@@ -64,7 +82,7 @@
         },
         {
           "title": "It's allowed to not have a plan for next year yet",
-          "body": "January 1 is a Thursday. You have until at least Friday."
+          "body": "January 1 is a Friday. You have until at least Monday."
         },
         {
           "title": "What's one thing you're ready to stop explaining to people?",
@@ -74,7 +92,7 @@
       "ig_caption": "Things nobody tells you about the week between Christmas and New Year's, because everyone is too busy being weird about it.\n\nWhat's one thing you're ready to stop explaining to people?\n\nSave this for tonight.\n\n#thingsnoonetoldyou #journalingprompts #quarterlifecrisis #zenieapp",
       "fb_caption": "Things nobody tells you about the week between Christmas and New Year's. Here's the one to sit with: what's one thing you're ready to stop explaining to people? Save this for tonight.\n\n#thingsnoonetoldyou #journalingprompts #quarterlifecrisis #zenieapp",
       "hashtags": "#thingsnoonetoldyou #journalingprompts #quarterlifecrisis #zenieapp",
-      "best_time": "Tuesday 7\u20139 PM PST",
+      "best_time": "Tuesday 7–9 PM PST",
       "hypothesis": "A things_no_one_told_you carousel (rotating from last week's unsent_story) tied to the dead week after Christmas, mixing one small fix with truths about work, friends and the future; expect more saves than the Dec 14 carousel (3 saves) because the cover names a moment everyone is about to be in. For ART Lab: tells us whether a dated, situation-specific cover beats a generic year-end cover on carousel saves.",
       "media_url": "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-12-21/carousel_1_01.jpg",
       "notion_page_id": null,
@@ -104,7 +122,7 @@
       "ig_caption": "Two people, one fake dentist appointment.\n\nSend this to your skip-the-party accomplice.\n\n#friendshipgoals #holidayparty #situationship #zenieapp",
       "fb_caption": "Two people, one fake dentist appointment. Send this to your skip-the-party accomplice.\n\n#friendshipgoals #holidayparty #situationship #zenieapp",
       "hashtags": "#friendshipgoals #holidayparty #situationship #zenieapp",
-      "best_time": "Wednesday 7\u20139 PM PST",
+      "best_time": "Wednesday 7–9 PM PST",
       "hypothesis": "Clip of two friends dancing together depicts the relief of a shared excuse; the overlay names an exact moment (both faking plans) so it's sendable to one specific friend; expect at least 2 sends, more than any Dec meme so far (0). For ART Lab: tells us whether a friend-aimed send line lifts sends on library clips.",
       "approved": false,
       "text_style": "highlight",
@@ -143,7 +161,7 @@
       "ig_caption": "Christmas Eve, and the questions have been scheduled.\n\nSend this to the friend who's rehearsing her answers in the car.\n\n#familyholidays #quarterlifecrisis #situationship #zenieapp",
       "fb_caption": "Christmas Eve, and the questions have been scheduled. Send this to the friend who's rehearsing her answers in the car.\n\n#familyholidays #quarterlifecrisis #situationship #zenieapp",
       "hashtags": "#familyholidays #quarterlifecrisis #situationship #zenieapp",
-      "best_time": "Thursday 6\u20138 PM PST",
+      "best_time": "Thursday 6–8 PM PST",
       "hypothesis": "A text_thread card (rotating from last week's notes_app) with the holiday-questions moment on Christmas Eve and a send line, no prompt; expect more sends than last Thursday's notes card (1 reach-weighted share). For ART Lab: tells us whether a dialogue punchline outperforms a list as a send-this shape.",
       "media_url": "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-12-21/text_card_1.jpg",
       "notion_page_id": null,
@@ -157,68 +175,81 @@
     {
       "label": "Reel 3",
       "post_type": "Reel",
-      "format_slug": "made_up_study",
+      "format_slug": "trend_reel",
       "series": null,
-      "reel_style": "pov",
+      "reel_style": "battery",
       "trial_reel": true,
-      "overlay_text": "A study I just made up: 9 out of 10 people say \"I'm good, just tired\" at Christmas dinner and mean \"ask me in January\"",
-      "broll_query": "family christmas dinner table conversation",
-      "broll_alternates": [
-        "family holiday dinner table talking",
-        "christmas dinner table people laughing"
-      ],
+      "overlay_text": "The 5 stages of being home for Christmas",
       "audio_suggestion": "Hot Cocoa Swing by Peaceful Reveries: cozy holiday sound, peaking this month",
-      "ig_caption": "Christmas dinner honesty levels, ranked by a study with a sample size of me.\n\nSend this to whoever is also saying \"just tired\" today.\n\n#christmasanxiety #familyholidays #quarterlifecrisis #zenieapp",
-      "fb_caption": "Christmas dinner honesty levels, ranked by a study with a sample size of me. Send this to whoever is also saying \"just tired\" today.\n\n#christmasanxiety #familyholidays #quarterlifecrisis #zenieapp",
-      "hashtags": "#christmasanxiety #familyholidays #quarterlifecrisis #zenieapp",
-      "best_time": "Friday 6\u20138 PM PST",
-      "hypothesis": "'A study I just made up' (trend per New Engen Instagram trends, Dec 2026, listed as a current format; stage not independently confirmed) on Christmas Day footage, posted as a Trial Reel so non-followers see it first; expect reach above the 150\u2013600 recent range if the trial works. For ART Lab: tells us whether Trial Reels reach more non-followers than regular Reels.",
+      "ig_caption": "Social battery on Christmas Day, in real time.\n\nSend this to whoever is in the bathroom right now.\n\n#christmasday #socialbattery #familyholidays #quarterlifecrisis #zenieapp",
+      "fb_caption": "Social battery on Christmas Day, in real time. Send this to whoever is in the bathroom right now.\n\n#christmasday #socialbattery #familyholidays #quarterlifecrisis #zenieapp",
+      "hashtags": "#christmasday #socialbattery #familyholidays #quarterlifecrisis #zenieapp",
+      "best_time": "Friday 6–8 PM PST",
+      "hypothesis": "Replaces the made-up-study Reel (Isabel, Dec 22: random and meaningless; its footage was also a Hanukkah table under Christmas text). Rides \"5 Stages of Being\" (New Engen, Dec 2026, listed as still going strong) with one draining battery as the whole visual, posted as a Trial Reel; expect reach above the recent 150–600 range. For ART Lab: tells us whether one simple moving object explains an idea faster than text over stock footage.",
       "media_url": "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-12-21/reel_3.mp4",
       "notion_page_id": null,
       "approved": false,
-      "broll": {
-        "id": 6184969,
-        "page": "https://www.pexels.com/video/woman-eating-cakes-with-her-friends-while-chatting-on-the-table-6184969/",
-        "query": "family christmas dinner table conversation"
-      },
       "media_urls": [
         "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-12-21/reel_3.mp4"
       ],
       "skipped": false,
-      "slack_posted": true
+      "slack_posted": true,
+      "stages_title": "The 5 stages of being home for Christmas",
+      "stages": [
+        {
+          "pct": 100,
+          "text": "Hugging everyone at the door"
+        },
+        {
+          "pct": 68,
+          "text": "Explaining what I do for work, again"
+        },
+        {
+          "pct": 37,
+          "text": "\"So, are you seeing anyone?\""
+        },
+        {
+          "pct": 12,
+          "text": "Volunteering to take out the trash"
+        },
+        {
+          "pct": 1,
+          "text": "Hiding in the bathroom with my phone"
+        }
+      ],
+      "stages_end": {
+        "pct": 100,
+        "text": "In bed with leftovers"
+      }
     },
     {
       "label": "Reel 2",
       "post_type": "Reel",
       "format_slug": "quote_reel",
-      "series": "Sunday Scaries",
-      "reel_style": "quote",
+      "series": null,
+      "reel_style": "dawn",
       "quote": "Let everything happen to you: beauty and terror. Just keep going. No feeling is final.",
       "attribution": "Rainer Maria Rilke",
-      "broll_query": "rain on window night",
-      "broll_alternates": [
-        "woman walking city night lights",
-        "candle flame dark room"
-      ],
       "audio_suggestion": "Any soft piano sound: slow and quiet under the quote",
-      "ig_caption": "Sunday Scaries, the last one of 2026.\n\nWhat's the feeling you're most afraid will still be here in January?\n\nSave this for the Sunday night version of you.\n\n#sundayscaries #journalingprompts #quarterlifecrisis #zenieapp",
-      "fb_caption": "Sunday Scaries, the last one of 2026. Journal on this tonight: what's the feeling you're most afraid will still be here in January? Save this for the Sunday night version of you.\n\n#sundayscaries #journalingprompts #quarterlifecrisis #zenieapp",
-      "hashtags": "#sundayscaries #journalingprompts #quarterlifecrisis #zenieapp",
-      "best_time": "Sunday 6\u20138 PM PST",
-      "hypothesis": "A short Rilke quote Reel on moving footage (rotating from last week's finish-the-sentence card) with one specific prompt about the January fear; expect more comments from existing followers than the Dec 14 Sunday card and more reach than a static quote image. For ART Lab: tells us whether quote Reels earn more reach than static cards on a prompt-led slot.",
+      "ig_caption": "The last Sunday of 2026.\n\nWhat's one feeling from this year you were sure would never end, and then it did?\n\nSave this for the next time one feels permanent.\n\n#quotestoliveby #journalingprompts #quarterlifecrisis #selfreflection #zenieapp",
+      "fb_caption": "The last Sunday of 2026.\n\nJournal on this tonight: what's one feeling from this year you were sure would never end, and then it did?\n\nSave this for the next time one feels permanent.\n\n#quotestoliveby #journalingprompts #quarterlifecrisis #selfreflection #zenieapp",
+      "hashtags": "#quotestoliveby #journalingprompts #quarterlifecrisis #selfreflection #zenieapp",
+      "best_time": "Sunday 6–8 PM PST",
+      "hypothesis": "Same Rilke quote, new title and picture (Isabel, Dec 22: the Sunday Scaries title and the dark car footage didn't suit this Sunday). Night turns to morning as the lines appear, so the picture says what the quote says; the prompt asks about a feeling that ended. Expect more saves than the Dec 14 Sunday card. For ART Lab: tells us whether changing light with one line of text at a time earns saves.",
       "media_url": "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-12-21/reel_2.mp4",
       "notion_page_id": null,
       "approved": false,
-      "broll": {
-        "id": 15283975,
-        "page": "https://www.pexels.com/video/person-driving-a-car-on-a-rainy-night-15283975/",
-        "query": "rain on window night"
-      },
       "media_urls": [
         "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-12-21/reel_2.mp4"
       ],
       "skipped": false,
-      "slack_posted": true
+      "slack_posted": true,
+      "kicker": "The last Sunday of 2026",
+      "quote_lines": [
+        "Let everything happen to you: beauty and terror.",
+        "Just keep going.",
+        "No feeling is final."
+      ]
     },
     {
       "label": "Story 1",
@@ -227,21 +258,12 @@
       "series": "Quarter-Life Check-In",
       "frames": [
         {
-          "type": "feature",
-          "feature_label": "Reel 1",
-          "day": "Tue morning",
-          "text": "The quit-or-PTO math is real",
-          "kind": "card"
-        },
-        {
-          "type": "feature",
           "feature_label": "Carousel 1",
           "day": "Wed morning",
           "text": "For the dead week after Christmas",
-          "kind": "card"
+          "kind": "feature"
         },
         {
-          "type": "template",
           "kind": "template",
           "format": "fill_in_template",
           "day": "Wed morning",
@@ -255,31 +277,31 @@
           ]
         },
         {
-          "type": "feature",
           "feature_label": "Meme 1",
           "day": "Thu morning",
           "text": "Your skip-the-party accomplice",
-          "kind": "card"
+          "kind": "feature"
         },
         {
-          "type": "feature",
           "feature_label": "Text Card 1",
           "day": "Fri morning",
           "text": "Merry Christmas, answer ready?",
-          "kind": "card"
+          "kind": "feature"
+        },
+        {
+          "feature_label": "Reel 1",
+          "day": "Sun morning",
+          "text": "My 2026, for the record",
+          "kind": "feature"
         }
       ],
       "best_time": "Mornings, see each frame's day",
-      "hypothesis": "Sharing each feed post the morning after it goes live keeps Zenie in the Story tray Tue\u2013Fri, and the fill-in template asks followers to post on their own Story, which shows Zenie to their followers; expect any template reposts at all, since polls got none. For ART Lab: tells us whether fill-in templates get followers to post, as a way to reach new people.",
-      "media_url": "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-12-21/story_1_01.jpg",
+      "hypothesis": "Sharing each feed post the morning after it goes live keeps Zenie in the Story tray Tue–Fri, and the fill-in template asks followers to post on their own Story, which shows Zenie to their followers; expect any template reposts at all, since polls got none. For ART Lab: tells us whether fill-in templates get followers to post, as a way to reach new people.",
+      "media_url": "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-12-21/story_1_02.jpg",
       "notion_page_id": null,
       "approved": false,
       "media_urls": [
-        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-12-21/story_1_01.jpg",
-        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-12-21/story_1_02.jpg",
-        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-12-21/story_1_03.jpg",
-        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-12-21/story_1_04.jpg",
-        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-12-21/story_1_05.jpg"
+        "https://isabelhoppmann.github.io/ART-Lab-Social-Media/posts/2026-12-21/story_1_02.jpg"
       ],
       "skipped": false,
       "slack_posted": true

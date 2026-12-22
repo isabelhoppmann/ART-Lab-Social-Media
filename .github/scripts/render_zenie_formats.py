@@ -33,8 +33,8 @@ A post renders when it has no media yet, or when feedback set `needs_render`.
 A post that can't be rendered is marked skipped with a reason; it never blocks
 the rest of the week. Env: PEXELS_KEY (only needed for Reels).
 """
-import io, json, os, random, re, subprocess, sys, textwrap, traceback, urllib.parse, urllib.request, zlib
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+import math, io, json, os, random, re, subprocess, sys, textwrap, traceback, urllib.parse, urllib.request, zlib
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -544,7 +544,9 @@ def render_story(post, week, n):
     used_ids = {u.get("id") for u in load_used_broll().get("used", [])}
     photos = []
     for i, fr in enumerate(frames[:6], 1):
-        kind = (fr.get("kind") or ("photo" if fr.get("photo_query") else "card")).lower()
+        # The agent sometimes writes `type` instead of `kind`; a share must never become a card (2026-12-22).
+        kind = "feature" if fr.get("feature_label") else (
+            fr.get("kind") or fr.get("type") or ("photo" if fr.get("photo_query") else "card")).lower()
         has_sticker = bool(fr.get("sticker"))
         img = None
         pad = 100
@@ -791,7 +793,440 @@ def reel_overlay_png(post, path, faces=None):
     img.save(path, "PNG")
 
 
+# ── Notes Reel (reel_style "notes") ───────────────────────────────────────────
+# The picture IS the writing: a note typed live on a phone, item by item, each one
+# ticked off, then the title gets rewritten. No stock footage, so nothing to mismatch.
+# Fields: note_title, note_items [{label, text, typo?}], note_title_swap [old, new].
+N_BG, N_INK, N_PLUM = (253, 251, 247), (38, 28, 56), (150, 138, 168)
+N_X, N_TX, N_RIGHT, N_KEYS_Y = 72, 158, 960, 1300
+_KEY_ROWS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
+
+
+def _notes_keyboard():
+    """Static keyboard plus a pressed version of each key: (image, {char: (key_img, x, y)})."""
+    k = 2
+    img = Image.new("RGB", (W * k, (H_TALL - N_KEYS_Y) * k), (226, 217, 240))
+    d = ImageDraw.Draw(img)
+    f, small = font(SANS, 46 * k), font(SANS, 34 * k)
+    kw, kh, gap, boxes = 92, 112, 12, {}
+
+    def key(x, y, w, label, fill, fnt, dr=d):
+        dr.rounded_rectangle([x * k, (y + 4) * k, (x + w) * k, (y + kh + 4) * k], 14 * k, fill=(186, 172, 208))
+        dr.rounded_rectangle([x * k, y * k, (x + w) * k, (y + kh) * k], 14 * k, fill=fill)
+        dr.text(((x + w / 2) * k, (y + kh / 2) * k), label, font=fnt, anchor="mm",
+                fill=(255, 255, 255) if fill == VIOLET else N_INK)
+    layout = []
+    y = 28
+    for r, row in enumerate(_KEY_ROWS):
+        x = (W - (len(row) * (kw + gap) - gap)) / 2
+        for c in row:
+            layout.append((c, x, y, kw, c, f))
+            x += kw + gap
+        y += kh + 22
+    layout.append((" ", 260, y, 560, "space", small))
+    for c, x, yy, w, lab, fnt in layout:
+        key(x, yy, w, lab, (255, 255, 255), fnt)
+    for x, yy, w, lab in ((14, 28 + 2 * (kh + 22), 128, "shift"), (W - 142, 28 + 2 * (kh + 22), 128, "del"),
+                          (14, y, 234, "123"), (832, y, 234, "return")):
+        key(x, yy, w, lab, (208, 196, 226), small)
+        boxes[lab] = (x, yy, w)
+    pressed = {}
+    hot = img.copy()
+    hd = ImageDraw.Draw(hot)
+    for c, x, yy, w, lab, fnt in layout:
+        key(x, yy, w, lab, VIOLET, fnt, hd)
+        boxes[c] = (x, yy, w)
+    x, yy, w = boxes["del"]
+    key(x, yy, w, "del", VIOLET, small, hd)
+    size = (W, H_TALL - N_KEYS_Y)
+    img, hot = img.resize(size, Image.LANCZOS), hot.resize(size, Image.LANCZOS)
+    for c in list("".join(_KEY_ROWS)) + [" ", "del"]:
+        x, yy, w = boxes[c]
+        b = (int(x) - 2, int(yy) - 2, int(x + w) + 3, int(yy) + kh + 7)
+        pressed[c] = (hot.crop(b), b[0], b[1] + N_KEYS_Y)
+    return img, pressed
+
+
+def _notes_tick(scale):
+    k, r = 4, 26
+    t = Image.new("RGBA", (80 * k, 80 * k), (0, 0, 0, 0))
+    d = ImageDraw.Draw(t)
+    c = 40 * k
+    if scale <= 0:
+        d.ellipse([c - r * k, c - r * k, c + r * k, c + r * k], outline=(*LAVENDER, 255), width=4 * k)
+    else:
+        q = r * k * scale
+        d.ellipse([c - q, c - q, c + q, c + q], fill=(*VIOLET, 255))
+        d.line([(c - q * .45, c + q * .02), (c - q * .1, c + q * .38), (c + q * .5, c - q * .35)],
+               fill=(255, 255, 255, 255), width=int(5.5 * k * scale), joint="curve")
+    return t.resize((80, 80), Image.LANCZOS)
+
+
+_NOTES = {"fs": 52, "lh": 64, "title": 2}
+
+
+def _notes_fit(post):
+    """Pick the row size at which this week's title and items clear the keyboard."""
+    d = ImageDraw.Draw(Image.new("L", (1, 1)))
+    title, (old, new) = clean(post["note_title"]), post["note_title_swap"]
+    if title.count(old) != 1:
+        raise RuntimeError("note_title_swap: the old words must appear exactly once in note_title")
+    ft = font(SANS_BOLD, 82)
+    tl = max(len(wrap(d, t, ft, N_RIGHT - N_X)) for t in (title, title.replace(old, new)))
+    for fs in (52, 48, 44, 40):
+        lh, rows = int(fs * 1.24), 0
+        for it in post["note_items"]:
+            room = N_RIGHT - N_TX - d.textlength(it["label"] + " ", font=font(SANS_BOLD, fs)) - 6
+            rows += len(wrap(d, it["text"], font(SANS, fs), room)) * lh + 26
+        if 262 + tl * 96 + 84 + rows <= N_KEYS_Y:
+            _NOTES.update(fs=fs, lh=lh, title=tl)
+            return
+    raise RuntimeError("note text is too long for the screen: shorten the items")
+
+
+def notes_timeline(post, fps=30):
+    """One state per frame: (title, selected substring, [(label, text, tick_scale)], cursor, key)."""
+    title, (old, new) = clean(post["note_title"]), post["note_title_swap"]
+    _notes_fit(post)
+    frames, done = [], []
+
+    def add(n, t=title, sel="", cur=None, where=None, key=None):
+        rows = done + ([cur] if cur else [])
+        frames.extend([(t, sel, list(rows), where, key)] * n)
+
+    def type_in(text, start=0, per=.95):
+        acc = 0.0
+        for i in range(start + 1, len(text) + 1):
+            acc += per * (1.9 if text[i - 1] == " " else 1.0)
+            n = int(acc)
+            acc -= n
+            if n:
+                yield i, n, text[i - 1].lower().replace("\n", " ")
+    add(int(fps * 1.0), where="title")
+    for it in post["note_items"]:
+        lab, typo = it["label"], clean(it.get("typo", ""))
+        probe = ImageDraw.Draw(Image.new("L", (1, 1)))
+        room = N_RIGHT - N_TX - probe.textlength(lab + " ", font=font(SANS_BOLD, _NOTES["fs"])) - 6
+        text = "\n".join(wrap(probe, it["text"], font(SANS, _NOTES["fs"]), room))
+        add(4, cur=(lab, "", 0), where="row")
+        if typo:
+            for i, n, ch in type_in(typo):
+                add(n, cur=(lab, typo[:i], 0), where="row", key=ch)
+            add(int(fps * .55), cur=(lab, typo, 0), where="row")
+            for i in range(len(typo) - 1, -1, -1):
+                add(1, cur=(lab, typo[:i], 0), where="row", key="del")
+            add(5, cur=(lab, "", 0), where="row")
+        for i, n, ch in type_in(text):
+            add(n, cur=(lab, text[:i], 0), where="row", key=ch)
+        add(5, cur=(lab, text, 0), where="row")
+        for sc in (.5, .95, 1.22, 1.12, 1.0):
+            add(1, cur=(lab, text, sc))
+        done.append((lab, text, 1.0))
+        add(9)
+    add(int(fps * .35))
+    add(int(fps * .6), sel=old, where=None)
+    a, b = title.split(old)
+    for i, n, ch in type_in(new, per=1.25):
+        add(n, t=a + new[:i] + (b if i == len(new) else ""), where="swap", key=ch)
+    add(int(fps * 2.4), t=a + new + b)
+    return frames
+
+
+def notes_frame(state, kb, i, meta=""):
+    title, sel, rows, where, key = state
+    img = Image.new("RGB", (W, H_TALL), N_BG)
+    d = ImageDraw.Draw(img)
+    wordmark(d, 0, 176, VIOLET, 46, "center", W)
+    ft, fb, fl = font(SANS_BOLD, 82), font(SANS, _NOTES["fs"]), font(SANS_BOLD, _NOTES["fs"])
+    blink = (i // 15) % 2 == 0 or key
+    y = 262
+    lines = wrap(d, title, ft, N_RIGHT - N_X)
+    if sel:                                   # highlight the words about to be replaced
+        rest = sel
+        for n, ln in enumerate(lines):
+            for size in range(min(len(rest), len(ln)), 0, -1):
+                part = rest[:size]
+                if part in ln and (size == len(rest) or ln.endswith(part)):
+                    x0 = N_X + d.textlength(ln[:ln.index(part)], font=ft)
+                    d.rectangle([x0 - 4, y + n * 96 + 4, x0 + d.textlength(part, font=ft) + 4, y + n * 96 + 100],
+                                fill=LAVENDER)
+                    rest = rest[size:].strip()
+                    break
+            if not rest:
+                break
+    draw_lines(d, lines, ft, N_X, y, 96, N_INK)
+    if where in ("title", "swap") and blink:
+        cx = N_X + d.textlength(lines[-1], font=ft) + 8
+        cy = y + (len(lines) - 1) * 96
+        d.rectangle([cx, cy + 8, cx + 6, cy + 96], fill=VIOLET)
+    y += _NOTES["title"] * 96 + 84                          # fixed: rows never jump when the title reflows
+    for r, (lab, text, tick) in enumerate(rows):
+        t = _tick(tick)
+        img.paste(t, (N_X - 14, y - 8), t)
+        d.text((N_TX, y), lab, font=fl, fill=VIOLET)
+        off = d.textlength(lab + " ", font=fl) + 6
+        out = text.split("\n")
+        for ln in out:
+            d.text((N_TX + off, y), ln, font=fb, fill=N_INK)
+            y += _NOTES["lh"]
+        if where == "row" and r == len(rows) - 1 and blink:
+            cx = N_TX + off + d.textlength(out[-1], font=fb) + 5
+            d.rectangle([cx, y - _NOTES["lh"] + 2, cx + 5, y - 4], fill=VIOLET)
+        y += 26
+    if y > N_KEYS_Y:
+        raise RuntimeError("note_items run under the keyboard: shorten or drop one")
+    img.paste(kb[0], (0, N_KEYS_Y))
+    if key in kb[1]:
+        ki, kx, ky = kb[1][key]
+        img.paste(ki, (kx, ky))
+    return img
+
+
+_TICKS = {}
+
+
+def _tick(scale):
+    if scale not in _TICKS:
+        _TICKS[scale] = _notes_tick(scale)
+    return _TICKS[scale]
+
+
+# ── Battery Reel (reel_style "battery") ───────────────────────────────────────
+# "The 5 stages of being …" told as one big battery draining: the level IS the joke.
+# Fields: stages_title, stages [{pct, text}] (first is full), stages_end {pct, text} (recharging).
+B_BOX = (250, 640, 830, 1330)          # the battery body, clear of Instagram's side and bottom buttons
+
+
+def _mix(a, b, t):
+    return tuple(int(x + (y - x) * t) for x, y in zip(a, b))
+
+
+def _battery_color(pct):
+    if pct >= 50:
+        return _mix((176, 132, 226), VIOLET, (pct - 50) / 50)
+    return _mix((226, 62, 92), (176, 132, 226), pct / 50)
+
+
+def _ease(t):
+    return 1 - (1 - t) ** 3
+
+
+def battery_timeline(post, fps=30):
+    """One state per frame: (level, caption, caption_alpha, step, charging, shake)."""
+    st, end, fr = post["stages"], post["stages_end"], []
+    lvl = float(st[0]["pct"])
+    fr += [(lvl, st[0]["text"], 1.0, 1, False, 0)] * int(fps * 1.9)
+    for n, s in enumerate(st[1:], 2):
+        a = lvl
+        for i in range(1, 19):
+            t = _ease(i / 18)
+            fr.append((a + (s["pct"] - a) * t, s["text"], min(1, i / 7), n, False, 0))
+        lvl = float(s["pct"])
+        hold = int(fps * (1.0 + len(s["text"].split()) * .13))
+        low = lvl <= 5
+        fr += [(lvl, s["text"], 1.0, n, False, (i % 24 < 8) * (1 if i % 4 < 2 else -1) if low else 0)
+               for i in range(hold + (12 if low else 0))]
+    a = lvl
+    for i in range(1, 46):
+        fr.append((a + (end["pct"] - a) * _ease(i / 45), end["text"], min(1, i / 7), 0, True, 0))
+    return fr + [(float(end["pct"]), end["text"], 1.0, 0, True, 0)] * int(fps * 1.9)
+
+
+def battery_frame(post, state):
+    lvl, text, alpha, step, charging, shake = state
+    low = lvl <= 15 and not charging
+    bg = _mix(CREAM, (253, 226, 232), 1 - lvl / 15) if low else CREAM
+    img = Image.new("RGB", (W, H_TALL), bg)
+    d = ImageDraw.Draw(img)
+    f, lines, lh = fit(d, post["stages_title"], SANS_BOLD, 860, 230, 84, 60, 1.16)
+    draw_lines(d, lines, f, 0, 250, lh, N_INK, "center", W)
+    x0, y0, x1, y1 = B_BOX
+    x0, x1 = x0 + shake * 9, x1 + shake * 9
+    k = 2                                   # antialias the battery on its own small tile
+    bw, bh = x1 - x0, y1 - y0
+    t = Image.new("RGB", (bw * k, (bh + 50) * k), bg)
+    b = ImageDraw.Draw(t)
+    b.rounded_rectangle([bw * k * .34, 0, bw * k * .66, 80 * k], 22 * k, fill=N_INK)
+    b.rounded_rectangle([0, 40 * k, bw * k - 1, (bh + 50) * k - 1], 92 * k, fill=N_INK)
+    b.rounded_rectangle([18 * k, 58 * k, (bw - 18) * k, (bh + 32) * k], 76 * k, fill=(255, 255, 255))
+    inner = Image.new("L", t.size, 0)
+    ImageDraw.Draw(inner).rounded_rectangle([34 * k, 74 * k, (bw - 34) * k, (bh + 16) * k], 62 * k, fill=255)
+    top = (bh + 16) * k - (bh - 58) * k * max(lvl, 3) / 100
+    level = Image.new("L", t.size, 0)
+    ImageDraw.Draw(level).rectangle([0, top, bw * k, (bh + 50) * k], fill=255)
+    col = _battery_color(100 if charging else lvl)
+    t.paste(Image.new("RGB", t.size, col), (0, 0), ImageChops.multiply(inner, level))
+    # the number, white where the fill covers it and ink where it doesn't
+    num, fn = f"{round(lvl)}%", font(SANS_BOLD, 150 * k)
+    mask = Image.new("L", t.size, 0)
+    ImageDraw.Draw(mask).text((bw * k / 2, (bh / 2 + 45) * k), num, font=fn, fill=255, anchor="mm")
+    t.paste(Image.new("RGB", t.size, N_INK), (0, 0), mask)
+    t.paste(Image.new("RGB", t.size, (255, 255, 255)), (0, 0), ImageChops.multiply(mask, level))
+    if charging:
+        cx, cy = bw * k / 2, (bh / 2 + 235) * k
+        bolt = [(12, -74), (-40, 12), (-6, 12), (-14, 74), (40, -16), (6, -16)]
+        b.polygon([(cx + px * k * .95, cy + py * k * .95) for px, py in bolt], fill=(255, 255, 255))
+    img.paste(t.resize((bw, bh + 50), Image.LANCZOS), (x0, y0 - 50))
+    f, lines, lh = fit(d, text, SANS_SEMI, 800, 170, 66, 48, 1.2)
+    ink = _mix(bg, N_INK, alpha)
+    y = 1382
+    draw_lines(d, lines, f, 0, y, lh, ink, "center", W)
+    n = len(post["stages"])
+    for i in range(n):                      # progress dots under the title
+        cx = W / 2 + (i - (n - 1) / 2) * 44
+        on = i < step or step == 0
+        d.ellipse([cx - 9, 516, cx + 9, 534], fill=VIOLET if on else LAVENDER)
+    wordmark(d, 0, 172, VIOLET, 46, "center", W)
+    return img
+
+
+def encode_reel(images, week, n):
+    """Pipe raw frames to one ffmpeg; identical consecutive states are drawn once."""
+    rel = f"posts/{week}/reel_{n}.mp4"
+    os.makedirs(os.path.dirname(rel), exist_ok=True)
+    tmp = rel.replace(".mp4", ".part.mp4")
+    enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                            "-s", f"{W}x{H_TALL}", "-r", "30", "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
+                            "-crf", "17", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", tmp],
+                           stdin=subprocess.PIPE)
+    last, raw = None, None
+    for sig, draw in images:
+        if sig != last:
+            raw, last = draw().tobytes(), sig
+        enc.stdin.write(raw)
+    enc.stdin.close()
+    if enc.wait() != 0:
+        raise RuntimeError("ffmpeg failed on the reel")
+    os.replace(tmp, rel)
+    return [rel]
+
+
+def render_battery_reel(post, week, n):
+    post.pop("broll", None)
+    return encode_reel(((st, lambda st=st: battery_frame(post, st)) for st in battery_timeline(post)), week, n)
+
+
+def render_notes_reel(post, week, n):
+    post.pop("broll", None)
+    kb = _notes_keyboard()
+    return encode_reel((((st, (i // 15) % 2), lambda st=st, i=i: notes_frame(st, kb, i))
+                        for i, st in enumerate(notes_timeline(post))), week, n)
+
+
+# ── Dawn Reel (reel_style "dawn") ─────────────────────────────────────────────
+# A quote over a drawn sky that goes from night to morning while its lines appear.
+# Fields: quote_lines [2-3 parts], attribution, kicker.
+def render_dawn_reel(post, week, n, only=None):
+    import cv2
+    import numpy as np
+    rng = np.random.default_rng(seed_for(week, post.get("label", "")))
+    dur, fps = 12.0, 30
+    total = int(dur * fps)
+    stops = [0, .42, .68, 1]
+    night = [(24, 16, 58), (46, 30, 98), (84, 56, 142), (120, 84, 170)]
+    dawn = [(92, 66, 152), (158, 104, 178), (238, 150, 170), (255, 206, 168)]
+    ys = np.linspace(0, 1, H_TALL)
+
+    def column(cols):
+        return np.stack([np.interp(ys, stops, [c[i] for c in cols]) for i in range(3)], 1)
+    c0, c1 = column(night), column(dawn)
+    stars = np.zeros((H_TALL, W), np.uint8)
+    for _ in range(170):
+        x, y = int(rng.integers(0, W)), int(rng.integers(0, 1150))
+        if 320 < y < 780 and 90 < x < W - 90:
+            continue                                           # keep stars off the words
+        cv2.circle(stars, (x * 16, y * 16), int(rng.uniform(10, 34)), int(rng.integers(90, 235)), -1, cv2.LINE_AA, 4)
+    # misty ridges, far to near
+    ridges = []
+    xs = np.arange(-60, W + 61, 6)
+    for j, (base, amp, cn, cd) in enumerate([
+            (1250, 60, (96, 68, 150), (222, 146, 178)), (1345, 75, (74, 50, 128), (180, 112, 172)),
+            (1465, 85, (54, 35, 102), (130, 80, 156)), (1610, 95, (36, 22, 76), (84, 50, 122)),
+            (1765, 80, (22, 13, 52), (48, 27, 84))]):
+        ph = rng.uniform(0, 6.28, 4)
+        top = base - amp * (np.sin(xs / 210 + ph[0]) * .55 + np.sin(xs / 97 + ph[1]) * .28
+                            + np.sin(xs / 43 + ph[2]) * .11 + np.sin(xs / 19 + ph[3]) * .035)
+        pts = np.concatenate([np.stack([xs, top], 1), [[W + 60, H_TALL + 80], [-60, H_TALL + 80]]])
+        m = np.zeros((H_TALL, W), np.uint8)
+        cv2.fillPoly(m, [np.round(pts * 16).astype(np.int32)], 255, cv2.LINE_AA, 4)
+        fade = np.clip((np.arange(H_TALL) - base + amp) / 330, 0, 1)      # mist pools at each ridge's foot
+        ridges.append((m, cn, cd, fade, 5 + 6 * j))
+    yy, xx = np.mgrid[0:H_TALL // 4, 0:W // 4].astype(np.float32)
+    grain = rng.integers(0, 7, (H_TALL, W, 1), dtype=np.uint8).repeat(3, 2)
+
+    layers, pad = [], 96
+    probe = ImageDraw.Draw(Image.new("L", (1, 1)))
+    parts = post["quote_lines"]
+    f, _, lh = fit(probe, "\n".join(parts), SERIF_BOLD, W - 2 * pad, 640, 88, 60, 1.2)
+    y = 340
+    for j, part in enumerate(parts):
+        L = Image.new("RGBA", (W, H_TALL), (0, 0, 0, 0))
+        d = ImageDraw.Draw(L)
+        lines = wrap(d, part, f, W - 2 * pad)
+        if j == 0:
+            kicker(d, post.get("kicker"), pad, 236, (255, 255, 255, 235), 30, "center", W - 2 * pad)
+        y = draw_lines(d, lines, f, pad, y, lh, (255, 255, 255, 255), "center", W - 2 * pad) + 30
+        if j == len(parts) - 1:
+            fa = font(SERIF_ITALIC, 44)
+            t = f"– {clean(post.get('attribution', ''))}"
+            d.text(((W - d.textlength(t, font=fa)) / 2, y + 12), t, font=fa, fill=(255, 255, 255, 240))
+        sh = L.getchannel("A").resize((W // 4, H_TALL // 4)).filter(ImageFilter.GaussianBlur(5)).resize((W, H_TALL))
+        a = np.asarray(L.getchannel("A"))
+        layers.append((cv2.merge([a] * 3), cv2.merge([np.asarray(sh)] * 3)))
+    wm = Image.new("L", (W, H_TALL), 0)
+    wordmark(ImageDraw.Draw(wm), 0, 1500, 235, 46, "center", W)
+    wm = cv2.merge([np.asarray(wm)] * 3)
+    starts = [-1.0, 3.4, 5.6][:len(layers)]
+    white = np.full((H_TALL, W, 3), 255, np.uint8)
+    plum = np.full((H_TALL, W, 3), (40, 20, 70), np.uint8)
+
+    def over(img, color, alpha):
+        inv = cv2.bitwise_not(alpha)
+        return cv2.add(cv2.multiply(img, inv, scale=1 / 255), cv2.multiply(color, alpha, scale=1 / 255))
+
+    def frame(i):
+        t = i / fps
+        g = min(1, max(0, (t - .6) / 8.2))
+        g = g * g * (3 - 2 * g)
+        col = np.clip(c0 + (c1 - c0) * g, 0, 255).astype(np.uint8)
+        img = cv2.resize(col[:, None, :], (W, H_TALL), interpolation=cv2.INTER_NEAREST)
+        sv = max(0, 1 - g * 1.6)
+        if sv > 0:
+            img = cv2.add(img, cv2.merge([cv2.convertScaleAbs(stars, alpha=sv * (.92 + .08 * math.sin(t * 3)))] * 3))
+        sy = 1390 - 135 * g                                    # the sun clears the far ridge
+        r = np.sqrt((xx * 4 - 640) ** 2 + (yy * 4 - sy) ** 2)
+        halo = (np.exp(-(r / 330) ** 1.4) * 125 * g)[..., None] * np.array([1, .72, .46], np.float32)
+        img = cv2.add(img, cv2.resize(np.clip(halo, 0, 255).astype(np.uint8), (W, H_TALL), interpolation=cv2.INTER_CUBIC))
+        sun = np.zeros((H_TALL, W), np.uint8)
+        cv2.circle(sun, (640 * 16, int(sy * 16)), 82 * 16, int(255 * min(1, g * 2)), -1, cv2.LINE_AA, 4)
+        img = over(img, np.full_like(img, (255, 236, 206)), cv2.merge([sun] * 3))
+        for m, cn, cd, fade, drift in ridges:
+            base = np.array(cn) + (np.array(cd) - np.array(cn)) * g
+            mist = base + (col[1240] .astype(float) - base) * .42
+            rc = (base + (mist - base) * fade[:, None]).astype(np.uint8)
+            M = np.float32([[1, 0, 0], [0, 1, drift * (t / dur)]])
+            a = cv2.warpAffine(m, M, (W, H_TALL), borderMode=cv2.BORDER_REPLICATE)
+            img = over(img, cv2.resize(rc[:, None, :], (W, H_TALL), interpolation=cv2.INTER_NEAREST), cv2.merge([a] * 3))
+        img = cv2.add(img, grain)
+        for (a, sh), t0 in zip(layers, starts):
+            k = min(1, max(0, (t - t0) / .9))
+            if k > 0:
+                img = over(img, plum, cv2.convertScaleAbs(sh, alpha=.62 * k))
+                img = over(img, white, cv2.convertScaleAbs(a, alpha=k))
+        return over(img, white, wm)
+    if only is not None:
+        return [frame(i) for i in only]
+    post.pop("broll", None)
+    return encode_reel(((i, lambda i=i: frame(i)) for i in range(total)), week, n)
+
+
 def render_reel(post, week, n):
+    if post.get("reel_style") == "notes":
+        return render_notes_reel(post, week, n)
+    if post.get("reel_style") == "battery":
+        return render_battery_reel(post, week, n)
+    if post.get("reel_style") == "dawn":
+        return render_dawn_reel(post, week, n)
     pick = pick_broll(post)
     src = f"/tmp/zenie_broll_{n}.mp4"
     with urllib.request.urlopen(urllib.request.Request(pick["url"], headers=UA), timeout=120) as r, open(src, "wb") as f:

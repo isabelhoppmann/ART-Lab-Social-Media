@@ -78,12 +78,12 @@ Each week ships **six feed posts on six different days, plus the week's Story sh
 
 | Day (PST) | Post | Label | Why it's there |
 |---|---|---|---|
-| Mon | Reel — **Quarter-Life Check-In** series, built to be sent (no prompt) | `Reel 1` | Reach to people who don't follow Zenie yet |
+| Mon | Reel in a drawn style (Step 2G), on one of the current trend formats, built to be sent (no prompt) | `Reel 1` | Reach to people who don't follow Zenie yet |
 | Tue | Carousel — carries the week's first journaling prompt | `Carousel 1` | Saves and swipes (engagement per person reached) |
 | Wed | Meme (library clip — the week's ONLY clip of other people's footage), built to be sent | `Meme 1` | Zenie's native humor; keeps the familiar feel |
 | Thu | Text Card built to be sent (no prompt) | `Text Card 1` | Sends (shares to DMs), the strongest reach signal |
-| Fri | **Trend Reel**, posted as a **Trial Reel** (`made_up_study`, `nostalgia_pov`, `havent_done_much` or `trend_reel`), built to be sent | `Reel 3` | Tests a current trend on non-followers first (replaced the repost 2026-12-15) |
-| Sun | **Sunday Scaries** series: a finish-the-sentence Text Card, a quote Reel, or a Quote Image — carries the week's second journaling prompt | `Text Card 2`, `Reel 2` or `Quote 1` | Comments from existing followers; a recognizable weekly ritual |
+| Fri | **Trend Reel**, posted as a **Trial Reel** in a drawn style (`nostalgia_pov`, `havent_done_much` or `trend_reel`), built to be sent | `Reel 3` | Tests a current trend on non-followers first (replaced the repost 2026-12-15) |
+| Sun | **Sunday Scaries** series (no such title in holiday weeks, Step 2G): a finish-the-sentence Text Card, a quote Reel, or a Quote Image — carries the week's second journaling prompt | `Text Card 2`, `Reel 2` or `Quote 1` | Comments from existing followers; a recognizable weekly ritual |
 | Tue–Fri mornings | Story shares: Isabel shares each feed post to the Story the morning after it goes live, plus at most one fill-in template frame a week (Step 2H) | `Story 1` | Keeping Zenie in followers' Story tray most days and getting followers to post Zenie on their own Story |
 
 - **Seasonal swap:** from the first week of December to the first week of January, a `wrapped_stats` carousel may replace the Thursday Text Card once (label it `Carousel 2`, `ends_with_prompt: false`).
@@ -91,7 +91,7 @@ Each week ships **six feed posts on six different days, plus the week's Story sh
 
 - **At least one Reel every week is scheduled on Monday** (Isabel's rule, 2026-11-05): she adds the trending audio by hand while scheduling the week on Monday, so `Reel 1` always gets a Monday `best_time` (e.g. "Monday 7–9 PM PST"). A second Reel (the Sunday Scaries quote Reel) is fine on its own day.
 - Rotate the Sunday Scaries slot: if last week's was a finish-the-sentence card, use a quote (as a Reel on moving footage, or a Quote Image) this week, and vice versa. Read last week's drafts (`posts/<last Monday's date>/zenie_drafts.md`, via the same raw.githubusercontent.com URL pattern as `_raw`) to see which it was, and which Reel style and Carousel format ran.
-- Rotate the Reel style: a POV Reel one week, a quote Reel the next (the Sunday quote Reel counts). Never two quote Reels in one week.
+- `Reel 1` and `Reel 3` use different drawn styles from each other every week, and neither repeats last week's joke or list. Never two quote Reels in one week.
 - **Isabel's ratings, week of 2026-11-23:** Tue carousel ("Things no one told you about going home for the holidays"), Thu text card (notes_app "gratitude list, 11:48 PM", she loved the creative format), Fri repost and Sun quote Reel were great; Wed meme was fine but not amazing; Mon POV Reel missed (footage didn't match the text, text covered her face; see Step 2G). Keep doing what the great ones did.
 - Rotate the Carousel format across weeks: `things_no_one_told_you`, `unsent_story`, and `you_told_us` (only when there are unused Story answers — Step 2H).
 - Use the day plan above for `best_time` unless a seasonal moment (Step 0.5) is a reason to move a post. Before finalizing, sort the six feed posts by scheduled datetime and write the sequence out loud, e.g. "Mon Reel, Tue Carousel, Wed Meme, Thu Text Card, Fri Trend Reel (Trial), Sun Text Card".
@@ -220,7 +220,7 @@ Find what's trending culturally RIGHT NOW relevant to Zenie's audience (Gen Z an
 
 **Whatever you find, the post must land on journaling/reflection — see CONTENT SCOPE §1 above.** A trend is a vehicle, not the subject. Wellness and productivity trends surface constantly in these searches; borrow their phrasing, never their substance.
 
-Identify 2-3 specific formats, phrases or viral moments that are trending. Must feel current. Use them across the meme, the POV Reel and the text card, not only the meme.
+Identify 2-3 specific formats, phrases or viral moments that are trending. Must feel current. Use them across the meme, the Monday and Friday Reels and the text card, not only the meme.
 
 **REQUIRED — name the trend (Catie's 2026-08-10 feedback).** She rejected a week of memes for being generic and asked that they "pull some inspiration from" what has actually gone viral recently. So each meme must be traceable to a *named, currently-circulating* format, audio, or phrase — not a timeless "when he says X" observation. Record which trend each meme rides in `zenie_drafts.md` under the meme's heading, with a one-line note on what the trend is and roughly when it took off. If you can't name the trend, the meme isn't current enough — go back and find one.
 
@@ -836,7 +836,7 @@ Rules:
 
 `Reel 1`, **always Monday** (Isabel adds the audio while scheduling the week), **Quarter-Life Check-In** series.
 
-**Isabel's feedback on past POV Reels — follow it every week:**
+**Isabel's feedback on past Reels (stock-footage POV Reels are now retired, see 2026-12-22 below; the lessons still apply):**
 - 2026-11-16: she couldn't tell what "POV: you're doing the math on your whole year and it's still November" meant. A Reel overlay has to land for someone who has never heard of the trend it rides, so don't build one around niche trend jargon.
 - 2026-11-23: the footage didn't relate to the text enough. The overlay was about an aunt questioning you at a family holiday dinner, but the clip was one woman smiling alone at a cafe table. **The footage has to show the moment the text describes.** Write `broll_query` and both `broll_alternates` as the literal visible scene from the overlay: who is in it, what they are doing, where (e.g. text about a family dinner → "family thanksgiving dinner table conversation", not "woman smile table"). Don't describe a mood or a facial expression on its own; stock search matches those to any person anywhere. If the moment can't be filmed literally (an inner thought, a time of night), pick footage of the place or object the text names ("laptop open bed night", "phone notifications dark room"). The renderer takes one of the top three stock results without checking it against the text, so the query is the only control over what shows up.
 - 2026-11-23: the text covered the woman's face. The renderer now detects faces and moves the text off them (the agent does nothing for this), but prefer queries for footage that leaves room for text: a person seen from further back, from behind or in profile, or hands/objects, over a tight face close-up.
@@ -845,22 +845,34 @@ On weeks the Sunday Scaries slot is a quote, that quote is `Reel 2` (Sunday). Ne
 
 **`Reel 1` (Monday) has no journaling prompt** (CONTENT SCOPE §2, changed 2026-12-15): the overlay is the joke or the moment, and the caption is a reaction plus an optional send line.
 
+**Changed 2026-12-22 (Isabel rejected all three Reels of the week of 2026-12-21). This overrides anything else in this file about Reels.**
+- Monday was "not engaging, nothing to do with the new updates", with a smiling woman in a hotel bed under text about wanting to quit. Friday was "random and weird and meaningless", with Christmas text over a Hanukkah table. Nobody checks stock footage against the text, so it keeps missing.
+- **`Reel 1` and `Reel 3` never use stock footage (`reel_style: "pov"`) again.** Use a drawn style where the picture is the joke, a different one for each Reel in a week:
+  - `reel_style: "notes"`: a note typed live, ticked off line by line, then its title rewritten. Fields: `note_title`; `note_items`, exactly 5 of `{label, text, typo?}` (label = a month or time, text under 42 characters; one item may have a `typo` that gets deleted and retyped as the honest version); `note_title_swap: [old words, new words]`, where the old words appear exactly once in the title. Best for `havent_done_much` and any confession list.
+  - `reel_style: "battery"`: one big battery draining. Fields: `stages_title`; `stages`, exactly 5 of `{pct, text}` from 100 down to 1 (text under 40 characters); `stages_end: {pct: 100, text}`. Best for "The 5 stages of being …".
+  - Also set `overlay_text` to the title (Slack and the preview show it). Leave out `broll_query` and `broll_alternates`.
+- **`Reel 1` must use one of the 2026-12-15 trend formats too, not only `Reel 3`.** `pov_reel` is retired.
+- **Meaning test:** a stranger who has never heard of the trend must get it with the sound off, and it must say something true about her life. If the line needs explaining, drop it.
+- **Sunday quote Reel:** use `reel_style: "dawn"` (a night sky turning to morning) when the quote is about things passing or carrying on. Fields: `quote`, `attribution`, `quote_lines` (the same quote in 2 or 3 parts), `kicker`. Otherwise choose footage that shows what the quote says, never a dark, unreadable scene.
+- **No "Sunday Scaries" title in a week most people have off** (Christmas to New Year's Day, Thanksgiving weekend, long weekends). Set `series: null` and use a plain title such as "The last Sunday of 2026", with a prompt that fits.
+- Work out every weekday and date you mention with Python's `datetime`. The 2026-12-21 carousel said January 1, 2027 was a Thursday; it is a Friday.
+
 ### Friday trend Reel — `Reel 3`, posted as a Trial Reel (added 2026-12-15, replaces the repost)
 
-- Pick ONE trend from Step 1 that is new, rising or peaking, and use the matching format: `made_up_study` (overlay starts "A study I just made up:"), `nostalgia_pov` ("POV: it's 2016, …"), `havent_done_much` (the opening line, then one small win) or, for any other trend, `trend_reel`. Rotate the format week to week; never reuse a trend.
-- `reel_style: "pov"`, `overlay_text`, `broll_query` + two `broll_alternates` naming the literal scene (same footage rules as the POV Reel above), `audio_suggestion` (the trend's own sound when it has one).
+- Pick ONE trend from Step 1 that is new, rising or peaking, and use the matching format: `nostalgia_pov` ("POV: it's 2016, …"), `havent_done_much`, or, for any other trend, `trend_reel`. Not `made_up_study` as a Reel: Isabel found it random and meaningless (2026-12-22). Rotate the format week to week; never reuse a trend. If a trend doesn't pass the meaning test above, pick another.
+- `reel_style: "notes"` or `"battery"` with that style's fields (above), `overlay_text`, and `audio_suggestion` (the trend's own sound when it has one).
 - Set **`trial_reel: true`**. In `zenie_drafts.md`, under the Reel's heading, write: `**Post as a Trial Reel:** schedule it in the Instagram app (Meta Business Suite doesn't appear to offer Trial Reels). Instagram shows it to non-followers first; turn on sharing to followers if it does well.`
 - No journaling prompt. Caption: a searchable first line, optionally one send line, hashtags.
 - `best_time`: Friday, e.g. "Friday 6–8 PM PST". Isabel adds this Reel's audio on Monday with `Reel 1`.
 - Hypothesis must name the trend, its source and stage, and end "For ART Lab: …" (usually what a Trial Reel's non-follower reach tells us).
 
 Fields:
-- `reel_style` — `"pov"` or `"quote"`.
-- For `pov`: `overlay_text`, one line, 8–22 words, usually starting "POV:" or describing an exact moment ("me at 11pm rewriting my five-year plan for the third time this month"). It sits over footage of the moment it describes (see the feedback above), and the words still carry the joke.
+- `reel_style` — `"notes"` or `"battery"` for `Reel 1` and `Reel 3`; `"dawn"` or `"quote"` for the Sunday quote Reel. (`"pov"` is retired.)
+- For `notes`, `battery` and `dawn`: the fields listed under "Changed 2026-12-22" above.
 - For `quote`: `quote` (real, attributed, under 18 words, not in `social/used_quotes.json` — Step 2C rules) and `attribution`.
-- `broll_query` — for a **quote** Reel: 2–5 words describing calm, moving stock footage that suits the mood, e.g. "rain on window night", "woman walking city sunset", "coffee steam morning light", "notebook pen writing desk". Optional `broll_alternates`: a list of 1–2 backup queries. Footage comes from Pexels automatically; you don't pick a clip. For a **POV** Reel: 3–6 words naming the literal scene in the overlay text (see the 2026-11-23 feedback above), with two `broll_alternates` that are the same scene worded differently, never a generic calm fallback.
+- `broll_query` — only for `reel_style: "quote"`: 2–5 words naming footage that shows what the quote says and is bright enough to read, e.g. "sunrise over ocean waves", "woman walking city sunset", "coffee steam morning light". Optional `broll_alternates`: 1–2 backup queries. Footage comes from Pexels automatically; you don't pick a clip.
 - `audio_suggestion` — the name of one trending Reels sound from Step 1 that fits, and why in five words. Isabel adds the sound in the app.
-- `series`, `ig_caption`, `fb_caption`, `hashtags`, `best_time`, `hypothesis`, `format_slug` (`pov_reel` or `quote_reel`; for `Reel 3` one of `made_up_study`, `nostalgia_pov`, `havent_done_much`, `trend_reel`), and `trial_reel: true` on `Reel 3` only.
+- `series`, `ig_caption`, `fb_caption`, `hashtags`, `best_time`, `hypothesis`, `format_slug` (`quote_reel` for the Sunday quote; `nostalgia_pov`, `havent_done_much` or `trend_reel` for `Reel 1` and `Reel 3`), and `trial_reel: true` on `Reel 3` only.
 
 ---
 
@@ -874,7 +886,8 @@ Isabel posts Stories in the MORNING, and she shares each post with Instagram's o
 
 Fields:
 - `frames` — in posting order:
-  - One `"feature"` frame for each of these feed posts, if it ran this week: `Reel 1`, `Carousel 1`, `Meme 1`, `Text Card 1`. (Skip `Reel 3`: it is a Trial Reel, and sharing it to the Story would show it to followers before the trial ends. Skip the Sunday post because its morning-after falls in next week.) Each has:
+  - (Write the frame type in `kind`, never `type`: on 2026-12-21 four shares were drawn as empty cards because of this, and Isabel couldn't tell what to do with them.)
+  - One `kind: "feature"` frame for each of these feed posts, if it ran this week: `Reel 1`, `Carousel 1`, `Meme 1`, `Text Card 1`. (Skip `Reel 3`: it is a Trial Reel, and sharing it to the Story would show it to followers before the trial ends. Skip the Sunday post because its morning-after falls in next week.) Each has:
     - `feature_label`: the post's label.
     - `day`: the morning after that post goes live, written like "Wed morning". Never the same day the post goes up: it isn't live yet when Isabel posts Stories.
     - `text`: the exact short line Isabel types above the shared post (under 8 words, no arrows or "swipe"/"tap" wording, in Zenie's voice, e.g. "Your 2026 Wrapped, but for feelings"). Never leave it for her to write. Each share gets its own line.
@@ -1012,7 +1025,7 @@ N. {prompt}
 ---
 ```
 
-Use the same shape for `## Text Card N — {theme}` (with `**Card ({card_style}):**` and the card's text or messages), `## Reel N — {theme}` (with `**Style:**`, the overlay text or quote, `**Footage search:**` broll_query and `**Add this sound in the app:**` audio_suggestion), and `## Story 1 — {theme}` (with each frame's text and the sticker to add, including the slider emoji and the question box's `sticker_text` written out as `Sticker text: "…"`, no captions). For Story 1, write one line per frame in posting order: a share as `{day}: share the live {feature_label} — open it on @zenie.app → paper airplane → Add to story → type "{text}" above it`, and the slider as `{day}, right after: slider frame "{text}" — add the slider sticker with {sticker_emoji}`. A template frame is `{day}, right after: fill-in template "{text}" — post it as is; followers fill it in on their own Story`. For `Reel 3`, add the `**Post as a Trial Reel:**` line from Step 2G under its heading.
+Use the same shape for `## Text Card N — {theme}` (with `**Card ({card_style}):**` and the card's text or messages), `## Reel N — {theme}` (with `**Style:**`, the text of every line, stage or quote part, `**Footage search:**` broll_query if it has one, and `**Add this sound in the app:**` audio_suggestion), and `## Story 1 — {theme}` (with each frame's text and the sticker to add, including the slider emoji and the question box's `sticker_text` written out as `Sticker text: "…"`, no captions). For Story 1, write one line per frame in posting order: a share as `{day}: share the live {feature_label} — open it on @zenie.app → paper airplane → Add to story → type "{text}" above it`, and the slider as `{day}, right after: slider frame "{text}" — add the slider sticker with {sticker_emoji}`. A template frame is `{day}, right after: fill-in template "{text}" — post it as is; followers fill it in on their own Story`. For `Reel 3`, add the `**Post as a Trial Reel:**` line from Step 2G under its heading.
 
 ### Week-at-a-glance (after the last post section, before the footer)
 
@@ -1330,7 +1343,7 @@ Build `social/review-state.json` with the full post state: week_date, preview_ur
 
 **Every post carries `post_type`** — exactly one of `Meme`, `Carousel`, `Reel`, `Text Card`, `Quote Image`, `Story` — and a `label` from CONTENT SCOPE §3 (`Reel 1`, `Carousel 1`, `Meme 1`, `Text Card 1`, `Reel 3` for the Friday trend Reel, then `Text Card 2` / `Reel 2` / `Quote 1` for Sunday, `Carousel 2` only for a seasonal `wrapped_stats` swap, and `Story 1`), plus `best_time` and `series` when it has one.
 
-**Text Cards, Carousels, Reels and Stories (rendered by the Action — 2026-11-05):** set `media_url: null` and `notion_page_id: null`, and include exactly the fields from Steps 2E–2H (`card_style` + its text fields; `slides`; `reel_style` + `overlay_text` or `quote`/`attribution` + `broll_query` + `audio_suggestion`; `frames`). The Action renders them, fills `media_url` and `media_urls`, creates the Notion rows, and posts them to Slack.
+**Text Cards, Carousels, Reels and Stories (rendered by the Action — 2026-11-05):** set `media_url: null` and `notion_page_id: null`, and include exactly the fields from Steps 2E–2H (`card_style` + its text fields; `slides`; `reel_style` + `overlay_text` or `quote`/`attribution` + that style's own fields (`note_title`, `note_items`, `note_title_swap`; `stages_title`, `stages`, `stages_end`; `quote_lines`, `kicker`; or `broll_query` for `quote`) + `audio_suggestion`; `frames`). The Action renders them, fills `media_url` and `media_urls`, creates the Notion rows, and posts them to Slack.
 
 **Memes (library-rendered — IMPORTANT):** you did NOT render the meme MP4; GitHub Actions does. For the meme post set:
 - `meme_slug` = the library slug you chose in Step 2A
