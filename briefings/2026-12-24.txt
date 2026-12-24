@@ -1,0 +1,13 @@
+Morning Briefing December 24, 2026
+=== ROBOTICS & AI ===
+- Nvidia has invested at least $70 billion in 2026, mostly in AI-boom companies, including $58.1 billion in equity purchases through October 25 and participation in 148 funding rounds per Dealroom, CNBC reported on December 23. https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html
+- Tesla delivered its first Cybercab, a two-seater with no steering wheel or pedals, to a private customer, Elon Musk announced on X on December 23, with the vehicle priced at $29,990 plus a $299 monthly subscription while NHTSA investigates whether it meets safety standards. https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer/
+- Axibo, a Waterloo, Ontario robotics company, unveiled five humanoid prototypes built on one shared platform, reported December 23, with its 4.6-foot Junior research humanoid due to start shipping in January 2027 at no published price. https://www.humanoidsdaily.com/news/axibo-five-humanoids-one-platform-junior-january-2027
+=== RESEARCH ===
+- LatentBFM (arXiv:2612.39159, submitted December 23) is a zero-shot whole-body control model for a 29-DoF Unitree G1 that holds 270 of 300 pose goals versus 241 for UFO-192M, with the frozen policy running at 50 Hz on the physical robot. https://arxiv.org/abs/2612.39159
+- MARPLE (arXiv:2612.39169, submitted December 23) trains robot policies by predicting the next waypoint as text, and its 27B model scores 93.5% on LIBERO, 76.4% on RoboTwin Clean and 55.8% on RoboCasa-GR1, with speculative decoding speeding action generation by up to 8.95x. https://arxiv.org/abs/2612.39169
+=== FUNDING & INVESTMENT ===
+- Tokyo-based Mujin announced a $168 million Series D extension on December 22, split between $70 million in equity and $98 million in debt with customer Denso joining as a new investor, to fund its MujinOS software and robot applications for tasks that have been hard to automate. https://thenextweb.com/news/mujin-168m-series-d-extension-mujinos-physical-ai
+=== COMPETITOR WATCH ===
+- QYRO, the personal-robot brand formerly called PrimeBOT, has put US sales on hold while it waits for clarity on FCC requirements, with target North American prices of $8,000 for its Q1 humanoid and $5,000 for the T1 and a formal introduction of the new name planned at CES 2027 (January 6-9), reported December 23. https://www.humanoidsdaily.com/news/qyro-primebot-us-prices-ul-3300-certification
+#KEYS: nvidia-70b-investment-spree, tesla-cybercab-first-delivery, axibo-five-humanoids, latentbfm-humanoid-control, marple-llm-robot-policy, mujin-series-d-extension, qyro-us-sales-hold
